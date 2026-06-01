@@ -112,25 +112,10 @@ pip install networkx
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     data = 'https://raw.githubusercontent.com/itsgorain/datasets/main/networks/kpop/kpop_edgelist.csv'
-    ```
-
-    ```py
     df = pd.read_csv(data)
-    ```
-
-    ```py
     df['source'] = df['source'].str[0:16]
-    ```
-
-    ```py
     df['target'] = df['target'].str[0:16]
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -140,9 +125,6 @@ pip install networkx
 
     ```py
     df.shape[0]
-    ```
-
-    ```py
     1286
     ```
 
@@ -152,17 +134,8 @@ pip install networkx
 
     ```py
     import networkx as nx
-    ```
-
-    ```py
     G = nx.from_pandas_edgelist(df)
-    ```
-
-    ```py
     G.remove_edges_from(nx.selfloop_edges(G))
-    ```
-
-    ```py
     G.remove_node('@') # remove a junk node
     ```
 
@@ -170,9 +143,6 @@ pip install networkx
 
     ```py
     G
-    ```
-
-    ```py
     <networkx.classes.graph.Graph at 0x217dc82b4c8>
     ```
 
@@ -203,9 +173,6 @@ nx.info(G)
 
     ```py
     nx.average_clustering(G)
-    ```
-
-    ```py
     0.007409464946430933
     ```
 
@@ -215,13 +182,7 @@ nx.info(G)
 
     ```py
     from networkx.classes.function import density
-    ```
-
-    ```py
     density(G)
-    ```
-
-    ```py
     0.001830685967059492
     ```
 
@@ -239,9 +200,6 @@ nx.info(G)
 
     ```py
     nx.info(G_conn)
-    ```
-
-    ```py
     'Graph with 20 nodes and 190 edges'
     ```
 
@@ -251,17 +209,8 @@ nx.info(G)
 
     ```py
     nx.average_clustering(G_conn)
-    ```
-
-    ```py
     1.0
-    ```
-
-    ```py
     density(G_conn)
-    ```
-
-    ```py
     1.0
     ```
 
@@ -351,17 +300,8 @@ degrees
 
     ```py
     degree_df = pd.DataFrame(degrees, index=[0]).T
-    ```
-
-    ```py
     degree_df.columns = ['degrees']
-    ```
-
-    ```py
     degree_df.sort_values('degrees', inplace=True, ascending=False)
-    ```
-
-    ```py
     degree_df.head()
     ```
 
@@ -375,17 +315,8 @@ degrees
 
     ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     title = 'Top 20 Twitter Accounts by Degrees'
-    ```
-
-    ```py
     _= degree_df[0:20].plot.barh(title=title, figsize=(12,7))
-    ```
-
-    ```py
     plt.gca().invert_yaxis()
     ```
 
@@ -405,57 +336,18 @@ degrees
 
     ```py
     degcent = nx.degree_centrality(G)
-    ```
-
-    ```py
     degcent
-    ```
-
-    ```py
     {'@kmg3445t': 0.0008605851979345956,
-    ```
-
-    ```py
      '@code_kunst': 0.011187607573149742,
-    ```
-
-    ```py
      '@highgrnd': 0.0008605851979345956,
-    ```
-
-    ```py
      '@youngjay_93': 0.0008605851979345956,
-    ```
-
-    ```py
      '@sobeompark': 0.0008605851979345956,
-    ```
-
-    ```py
      '@justhiseung': 0.0008605851979345956,
-    ```
-
-    ```py
      '@hwajilla': 0.0008605851979345956,
-    ```
-
-    ```py
      '@blobyblo': 0.0034423407917383822,
-    ```
-
-    ```py
      '@minddonyy': 0.0008605851979345956,
-    ```
-
-    ```py
      '@iuiive': 0.0008605851979345956,
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
      }
     ```
 
@@ -463,17 +355,8 @@ degrees
 
     ```py
     degcent_df = pd.DataFrame(degcent, index=[0]).T
-    ```
-
-    ```py
     degcent_df.columns = ['degree_centrality']
-    ```
-
-    ```py
     degcent_df.sort_values('degree_centrality', inplace=True, ascending=False)
-    ```
-
-    ```py
     degcent_df.head()
     ```
 
@@ -487,13 +370,7 @@ degrees
 
     ```py
     title = 'Top 20 Twitter Accounts by Degree Centrality'
-    ```
-
-    ```py
     _= degcent_df[0:20].plot.barh(title=title, figsize=(12,7))
-    ```
-
-    ```py
     plt.gca().invert_yaxis()
     ```
 
@@ -517,69 +394,21 @@ degrees
 
     ```py
     betwcent = nx.betweenness_centrality(G)
-    ```
-
-    ```py
     betwcent
-    ```
-
-    ```py
     {'@kmg3445t': 0.0,
-    ```
-
-    ```py
      '@code_kunst': 0.016037572215773392,
-    ```
-
-    ```py
      '@highgrnd': 0.0,
-    ```
-
-    ```py
      '@youngjay_93': 0.0,
-    ```
-
-    ```py
      '@sobeompark': 0.0,
-    ```
-
-    ```py
      '@justhiseung': 0.0,
-    ```
-
-    ```py
      '@hwajilla': 0.0,
-    ```
-
-    ```py
      '@blobyblo': 0.02836579219003866,
-    ```
-
-    ```py
      '@minddonyy': 0.0,
-    ```
-
-    ```py
      '@iuiive': 0.0,
-    ```
-
-    ```py
      '@wgyenny': 0.0,
-    ```
-
-    ```py
      '@wondergirls': 0.0013446180439736057,
-    ```
-
-    ```py
      '@wg_lim': 0.0026862711087984274,
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
      }
     ```
 
@@ -587,17 +416,8 @@ degrees
 
     ```py
     betwcent_df = pd.DataFrame(betwcent, index=[0]).T
-    ```
-
-    ```py
     betwcent_df.columns = ['betweenness_centrality']
-    ```
-
-    ```py
     betwcent_df.sort_values('betweenness_centrality', inplace=True, ascending=False)
-    ```
-
-    ```py
     betwcent_df.head()
     ```
 
@@ -611,13 +431,7 @@ degrees
 
     ```py
     title = 'Top 20 Twitter Accounts by Betweenness Centrality'
-    ```
-
-    ```py
     _= betwcent_df[0:20].plot.barh(title=title, figsize=(12,7))
-    ```
-
-    ```py
     plt.gca().invert_yaxis()
     ```
 
@@ -639,61 +453,19 @@ degrees
 
     ```py
     closecent = nx.closeness_centrality(G)
-    ```
-
-    ```py
     closecent
-    ```
-
-    ```py
     {'@kmg3445t': 0.12710883458078617,
-    ```
-
-    ```py
      '@code_kunst': 0.15176930794223495,
-    ```
-
-    ```py
      '@highgrnd': 0.12710883458078617,
-    ```
-
-    ```py
      '@youngjay_93': 0.12710883458078617,
-    ```
-
-    ```py
      '@sobeompark': 0.12710883458078617,
-    ```
-
-    ```py
      '@justhiseung': 0.12710883458078617,
-    ```
-
-    ```py
      '@hwajilla': 0.12710883458078617,
-    ```
-
-    ```py
      '@blobyblo': 0.18711010406907921,
-    ```
-
-    ```py
      '@minddonyy': 0.12710883458078617,
-    ```
-
-    ```py
      '@iuiive': 0.12710883458078617,
-    ```
-
-    ```py
      '@wgyenny': 0.07940034854856182,
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
      }
     ```
 
@@ -701,17 +473,8 @@ degrees
 
     ```py
     closecent_df = pd.DataFrame(closecent, index=[0]).T
-    ```
-
-    ```py
     closecent_df.columns = ['closeness_centrality']
-    ```
-
-    ```py
     closecent_df.sort_values('closeness_centrality', inplace=True, ascending=False)
-    ```
-
-    ```py
     closecent_df.head()
     ```
 
@@ -725,13 +488,7 @@ degrees
 
     ```py
     title = 'Top 20 Twitter Accounts by Closeness Centrality'
-    ```
-
-    ```py
     _= closecent_df[0:20].plot.barh(title=title, figsize=(12,7))
-    ```
-
-    ```py
     plt.gca().invert_yaxis()
     ```
 
@@ -755,53 +512,17 @@ PageRank 是一个非常快速的算法，适用于大规模和小规模的网�
 
     ```py
     pagerank = nx.pagerank(G)
-    ```
-
-    ```py
     pagerank
-    ```
-
-    ```py
     {'@kmg3445t': 0.00047123124840596525,
-    ```
-
-    ```py
      '@code_kunst': 0.005226313735064201,
-    ```
-
-    ```py
      '@highgrnd': 0.00047123124840596525,
-    ```
-
-    ```py
      '@youngjay_93': 0.00047123124840596525,
-    ```
-
-    ```py
      '@sobeompark': 0.00047123124840596525,
-    ```
-
-    ```py
      '@justhiseung': 0.00047123124840596525,
-    ```
-
-    ```py
      '@hwajilla': 0.00047123124840596525,
-    ```
-
-    ```py
      '@blobyblo': 0.0014007295303692594,
-    ```
-
-    ```py
      '@minddonyy': 0.00047123124840596525,
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
      }
     ```
 
@@ -809,17 +530,8 @@ PageRank 是一个非常快速的算法，适用于大规模和小规模的网�
 
     ```py
     pagerank_df = pd.DataFrame(pagerank, index=[0]).T
-    ```
-
-    ```py
     pagerank_df.columns = ['pagerank']
-    ```
-
-    ```py
     pagerank_df.sort_values('pagerank', inplace=True, ascending=False)
-    ```
-
-    ```py
     pagerank_df.head()
     ```
 
@@ -833,13 +545,7 @@ PageRank 是一个非常快速的算法，适用于大规模和小规模的网�
 
     ```py
     title = 'Top 20 Twitter Accounts by Page Rank'
-    ```
-
-    ```py
     _= pagerank_df[0:20].plot.barh(title=title, figsize=(12,7))
-    ```
-
-    ```py
     plt.gca().invert_yaxis()
     ```
 
@@ -898,65 +604,20 @@ combined_importance_df.sort_values('pagerank', ascending=False)[0:10]
 
     ```py
     subgraph_nodes = pagerank_df[0:100].index.to_list()
-    ```
-
-    ```py
     subgraph_nodes
-    ```
-
-    ```py
     ['@b_hundred_hyun',
-    ```
-
-    ```py
      '@zanelowe',
-    ```
-
-    ```py
      '@haroobomkum',
-    ```
-
-    ```py
      '@itzailee',
-    ```
-
-    ```py
      '@spotifykr',
-    ```
-
-    ```py
      '@shxx131bi131',
-    ```
-
-    ```py
      '@thinktwicekpop',
-    ```
-
-    ```py
      '@leehi_hi',
-    ```
-
-    ```py
      '@bambam1a',
-    ```
-
-    ```py
      '@bighitent',
-    ```
-
-    ```py
      '@ericnamofficial',
-    ```
-
-    ```py
      '@twicetly',
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
      ]
     ```
 
@@ -1092,45 +753,15 @@ draw_component(G, 0, show_names=False, node_size=2)
 
     ```py
     def draw_partition(G, partition):
-    ```
-
-    ```py
         import matplotlib.cm as cm
-    ```
-
-    ```py
         import matplotlib.pyplot as plt
-    ```
-
-    ```py
         # draw the graph
-    ```
-
-    ```py
         plt.figure(3,figsize=(12,12))
-    ```
-
-    ```py
         pos = nx.spring_layout(G)
-    ```
-
-    ```py
         # color the nodes according to their partition
-    ```
-
-    ```py
         cmap = cm.get_cmap('flag', max(partition.values()) + 1)
-    ```
-
-    ```py
         nx.draw_networkx_nodes(G, pos, partition.keys(), node_size=20, cmap=cmap, node_color=list(partition.values()))
-    ```
-
-    ```py
         nx.draw_networkx_edges(G, pos, alpha=0.5, width=0.3)
-    ```
-
-    ```py
         return plt.show()
     ```
 
@@ -1138,9 +769,6 @@ draw_component(G, 0, show_names=False, node_size=2)
 
     ```py
     partition = community_louvain.best_partition(G, resolution=2)
-    ```
-
-    ```py
     draw_partition(G, partition)
     ```
 
@@ -1156,13 +784,7 @@ draw_component(G, 0, show_names=False, node_size=2)
 
     ```py
     community_df = pd.DataFrame(partition, index=[0]).T
-    ```
-
-    ```py
     community_df.columns = ['community']
-    ```
-
-    ```py
     community_df.head()
     ```
 
@@ -1214,13 +836,7 @@ draw_component(G, 0, show_names=False, node_size=2)
 
     ```py
     def get_community_nodes(commmunity_df, partition):
-    ```
-
-    ```py
         community_nodes = community_df[community_df['community']==partition].index.to_list()
-    ```
-
-    ```py
         return community_nodes
     ```
 
@@ -1228,17 +844,8 @@ draw_component(G, 0, show_names=False, node_size=2)
 
     ```py
     def draw_community(G, community_df, partition, node_size=3, show_names=False):
-    ```
-
-    ```py
         community_nodes = get_community_nodes(community_df, partition)
-    ```
-
-    ```py
         G_community = G.subgraph(community_nodes)
-    ```
-
-    ```py
         return draw_graph(G_community, node_size=node_size, show_names=show_names)
     ```
 
@@ -1268,53 +875,17 @@ draw_community(G, community_df, 1, show_names=True)
 
     ```py
     list(nx.bridges(G))
-    ```
-
-    ```py
     [('@kmg3445t', '@code_kunst'),
-    ```
-
-    ```py
      ('@code_kunst', '@highgrnd'),
-    ```
-
-    ```py
      ('@code_kunst', '@youngjay_93'),
-    ```
-
-    ```py
      ('@code_kunst', '@sobeompark'),
-    ```
-
-    ```py
      ('@code_kunst', '@justhiseung'),
-    ```
-
-    ```py
      ('@code_kunst', '@hwajilla'),
-    ```
-
-    ```py
      ('@code_kunst', '@blobyblo'),
-    ```
-
-    ```py
      ('@code_kunst', '@minddonyy'),
-    ```
-
-    ```py
      ('@code_kunst', '@iuiive'),
-    ```
-
-    ```py
      ('@code_kunst', '@eugenius887'),
-    ```
-
-    ```py
      ...
-    ```
-
-    ```py
     ]
     ```
 
@@ -1322,49 +893,16 @@ draw_community(G, community_df, 1, show_names=True)
 
     ```py
     bridges = [s[0] for s in list(nx.bridges(G))]
-    ```
-
-    ```py
     pd.Series(bridges).value_counts()[0:10]
-    ```
-
-    ```py
     @b_hundred_hyun    127
-    ```
-
-    ```py
     @zanelowe           90
-    ```
-
-    ```py
     @haroobomkum        84
-    ```
-
-    ```py
     @itzailee           78
-    ```
-
-    ```py
     @spotifykr          60
-    ```
-
-    ```py
     @shxx131bi131       57
-    ```
-
-    ```py
     @thinktwicekpop     53
-    ```
-
-    ```py
     @leehi_hi           53
-    ```
-
-    ```py
     @bambam1a           49
-    ```
-
-    ```py
     @bighitent          46
     ```
 
@@ -1372,13 +910,7 @@ draw_community(G, community_df, 1, show_names=True)
 
     ```py
     cut_bridges = pd.Series(bridges).value_counts()[0:10].index.to_list()
-    ```
-
-    ```py
     G_bridge_cut = G.copy()
-    ```
-
-    ```py
     G_bridge_cut.remove_nodes_from(cut_bridges)
     ```
 
@@ -1468,9 +1000,6 @@ G_corona = nx.k_corona(G, 1)
 
     ```py
     G_corona = nx.k_corona(G, 1)
-    ```
-
-    ```py
     G_corona = nx.k_core(G_corona, 1)
     ```
 
@@ -1490,9 +1019,6 @@ draw_graph(G_corona, show_names=True, node_size=5, font_size=12)
 
     ```py
     corona_nodes = list(G_corona.nodes)
-    ```
-
-    ```py
     corona_nodes
     ```
 
@@ -1515,9 +1041,6 @@ draw_graph(G_corona, show_names=True, node_size=5, font_size=12)
 
     ```py
     G_corona = nx.k_corona(G, 2)
-    ```
-
-    ```py
     draw_graph(G_corona, show_names=True, node_size=3)
     ```
 

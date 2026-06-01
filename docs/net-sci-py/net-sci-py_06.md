@@ -42,9 +42,6 @@
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     import networkx as nx
     ```
 
@@ -52,13 +49,7 @@
 
     ```py
     data = 'https://raw.githubusercontent.com/itsgorain/datasets/main/networks/alice/edgelist_alice_original.csv'
-    ```
-
-    ```py
     network_df = pd.read_csv(data)
-    ```
-
-    ```py
     network_df.head()
     ```
 
@@ -247,13 +238,7 @@ NodeView(('Rabbit', 'Alice', 'Longitude', 'New Zealand', "Ma'am", 'Australia', '
 
     ```py
     def show_nodes(G):
-    ```
-
-    ```py
         nodes = sorted(list(G.nodes()))
-    ```
-
-    ```py
         return ', '.join(nodes)
     ```
 
@@ -317,9 +302,6 @@ EdgeView([('Rabbit', 'Alice'), ('Rabbit', 'Mary Ann'), ('Rabbit', 'Pat'), ('Rabb
 
     ```py
     drop_nodes = ['Beautiful', 'CHAPTER V.', 'Hm', 'Improve', 'Longitude', 'Ma\'am', 'Mystery', 'Said', 'Seaography', 'Somebody', 'Soup', 'Time', 'garden_.', 'â\x80\x98I\'ll', 'â\x80\x98Keep']
-    ```
-
-    ```py
     G.remove_nodes_from(drop_nodes)
     ```
 
@@ -429,9 +411,6 @@ The Queen's Croquet-Ground      A large rose-tree stood near the entrance 
 
     ```py
     add_nodes = ['Queen of Hearts', 'Frog-Footman', 'March Hare', 'Mad Hatter', 'Card Gardener #1', 'Card Gardener #2', 'Card Gardener #3', 'King of Hearts', 'Knave of Hearts', 'Mock Turtle']
-    ```
-
-    ```py
     G.add_nodes_from(add_nodes)
     ```
 
@@ -471,53 +450,17 @@ The Queen's Croquet-Ground      A large rose-tree stood near the entrance 
 
     ```py
     add_edges = [('Alice', 'Mock Turtle'), ('King of Hearts', 'Alice'), ('King of Hearts', 'Card Gardener #1'),
-    ```
-
-    ```py
                  ('King of Hearts', 'Card Gardener #2'), ('King of Hearts', 'Card Gardener #3'),
-    ```
-
-    ```py
                  ('King of Hearts', 'Dormouse'), ('King of Hearts', 'Frog-Footman'), ('King of Hearts', 'Kings'),
-    ```
-
-    ```py
                  ('King of Hearts', 'Lizard'), ('King of Hearts', 'Mad Hatter'), ('King of Hearts', 'March Hare'),
-    ```
-
-    ```py
                  ('King of Hearts', 'Mock Turtle'), ('King of Hearts', 'Queen of Hearts'), ('King of Hearts', 'Queens'),
-    ```
-
-    ```py
                  ('King of Hearts', 'White Rabbit'), ('Knave of Hearts', 'King of Hearts'),
-    ```
-
-    ```py
                  ('Knave of Hearts', 'Queen of Hearts'),
-    ```
-
-    ```py
                  ('Queen of Hearts', 'Alice'), ('Queen of Hearts', 'Card Gardener #1'),
-    ```
-
-    ```py
                  ('Queen of Hearts', 'Card Gardener #2'), ('Queen of Hearts', 'Card Gardener #3'),
-    ```
-
-    ```py
                  ('Queen of Hearts', 'Dormouse'), ('Queen of Hearts', 'Frog-Footman'), ('Queen of Hearts', 'Kings'),
-    ```
-
-    ```py
                  ('Queen of Hearts', 'Lizard'), ('Queen of Hearts', 'Mad Hatter'), ('Queen of Hearts', 'March Hare'),
-    ```
-
-    ```py
                  ('Queen of Hearts', 'Mock Turtle'), ('Queen of Hearts', 'Queens'), ('Queen of Hearts', 'White Rabbit')]
-    ```
-
-    ```py
     G.add_edges_from(add_edges)
     ```
 
@@ -598,9 +541,6 @@ show_nodes(G)
 
     ```py
     drop_edges = [('Dormouse', 'Tillie'), ('Dormouse', 'Elsie'), ('Dormouse', 'Lacie')]
-    ```
-
-    ```py
     G.remove_edges_from(drop_edges)
     ```
 
@@ -653,9 +593,6 @@ final_network_df.to_csv(outfile, header=True, index=False)
 
     ```py
     drop_nodes = ['Alice', 'Dormouse', 'White Rabbit', 'Mad Hatter']
-    ```
-
-    ```py
     G.remove_nodes_from(drop_nodes)
     ```
 
@@ -673,17 +610,8 @@ final_network_df.to_csv(outfile, header=True, index=False)
 
     ```py
     components = list(nx.connected_components(G))
-    ```
-
-    ```py
     main_component = components[4]
-    ```
-
-    ```py
     G_sub = G.subgraph(main_component)
-    ```
-
-    ```py
     draw_graph(G_sub, show_names=True, node_size=4, edge_width = 0.5)
     ```
 

@@ -694,9 +694,6 @@ TensorFlow 通过使用**有向图**（**DG**）来体现你的计算。在这�
     print("a = %i" % a)
     b = tf.constant(3)
     print("b = %i" % b) 
-    ```
-
-    ```py
     Define constant tensors
     a = 2
     b = 3 
@@ -710,9 +707,6 @@ TensorFlow 通过使用**有向图**（**DG**）来体现你的计算。在这�
     print("a + b = %i" % c)
     d = a * b
     print("a * b = %i" % d) 
-    ```
-
-    ```py
     Running operations, without tf.Session
     a + b = 5
     a * b = 6 
@@ -723,9 +717,6 @@ TensorFlow 通过使用**有向图**（**DG**）来体现你的计算。在这�
     ```py
     c = a + b
     print("a + b = %s" % c) 
-    ```
-
-    ```py
     a + b = tf.Tensor(5, shape=(), dtype=int32) 
     ```
 
@@ -734,9 +725,6 @@ TensorFlow 通过使用**有向图**（**DG**）来体现你的计算。在这�
     ```py
     d = a*b
     print("a * b = %s" % d) 
-    ```
-
-    ```py
     a * b = tf.Tensor(6, shape=(), dtype=int32) 
     ```
 

@@ -81,9 +81,6 @@ rng = default_rng(12345)
 
     ```py
     diff_data = rng.normal(0, 1, size=100)
-    ```
-
-    ```py
     cumulative = diff_data.cumsum()
     ```
 
@@ -91,9 +88,6 @@ rng = default_rng(12345)
 
     ```py
     data_series = pd.Series(diff_data)
-    ```
-
-    ```py
     print(data_series)
     ```
 
@@ -101,17 +95,8 @@ rng = default_rng(12345)
 
     ```py
     data_frame = pd.DataFrame({
-    ```
-
-    ```py
         "diffs": data_series,
-    ```
-
-    ```py
         "cumulative": cumulative
-    ```
-
-    ```py
     })
     ```
 
@@ -192,29 +177,11 @@ rng = default_rng(12345) # seed for example
 
     ```py
     diffs = rng.normal(0, 1, size=100)
-    ```
-
-    ```py
     cumulative = diffs.cumsum()
-    ```
-
-    ```py
     data_frame = pd.DataFrame({
-    ```
-
-    ```py
         "diffs": diffs, 
-    ```
-
-    ```py
         "cumulative": cumulative
-    ```
-
-    ```py
     })
-    ```
-
-    ```py
     print(data_frame)
     ```
 
@@ -228,9 +195,6 @@ rng = default_rng(12345) # seed for example
 
     ```py
     df = pd.read_csv("sample.csv", index_col=False)
-    ```
-
-    ```py
     print(df)
     ```
 
@@ -289,29 +253,11 @@ rng = default_rng(12345)
 
     ```py
     three = rng.uniform(-0.2, 1.0, size=100)
-    ```
-
-    ```py
     three[three < 0] = np.nan
-    ```
-
-    ```py
     data_frame = pd.DataFrame({
-    ```
-
-    ```py
         "one": rng.random(size=100),
-    ```
-
-    ```py
         "two": rng.normal(0, 1, size=100).cumsum(),
-    ```
-
-    ```py
         "three": three
-    ```
-
-    ```py
     })
     ```
 
@@ -325,17 +271,8 @@ rng = default_rng(12345)
 
     ```py
     def transform_function(row):
-    ```
-
-    ```py
         if row["four"]:
-    ```
-
-    ```py
             return 0.5*row["two"]
-    ```
-
-    ```py
             return row["one"]*row["two"]
     ```
 
@@ -343,13 +280,7 @@ rng = default_rng(12345)
 
     ```py
     data_frame["five"] = data_frame.apply(
-    ```
-
-    ```py
         transform_function, axis=1)
-    ```
-
-    ```py
     print(data_frame)
     ```
 
@@ -357,9 +288,6 @@ rng = default_rng(12345)
 
     ```py
     df = data_frame.dropna()
-    ```
-
-    ```py
     print(df)
     ```
 
@@ -486,25 +414,10 @@ rng = default_rng(12345)
 
     ```py
     diffs = rng.standard_normal(size=100)
-    ```
-
-    ```py
     walk = diffs.cumsum()
-    ```
-
-    ```py
     df = pd.DataFrame({
-    ```
-
-    ```py
         "diffs": diffs,
-    ```
-
-    ```py
         "walk": walk
-    ```
-
-    ```py
     })
     ```
 
@@ -518,13 +431,7 @@ rng = default_rng(12345)
 
     ```py
     df["walk"].plot(ax=ax1, title="Random walk", color="k")
-    ```
-
-    ```py
     ax1.set_xlabel("Index")
-    ```
-
-    ```py
     ax1.set_ylabel("Value")
     ```
 
@@ -532,13 +439,7 @@ rng = default_rng(12345)
 
     ```py
     df["diffs"].plot(kind="hist", ax=ax2, 
-    ```
-
-    ```py
         title="Histogram of diffs", color="k", alpha=0.6)
-    ```
-
-    ```py
     ax2.set_xlabel("Difference")
     ```
 
@@ -583,37 +484,13 @@ rng = default_rng(12345)
 
     ```py
     uniform = rng.uniform(1, 5, size=100)
-    ```
-
-    ```py
     normal = rng.normal(1, 2.5, size=100)
-    ```
-
-    ```py
     bimodal = np.concatenate([rng.normal(0, 1, size=50), 
-    ```
-
-    ```py
         rng.normal(6, 1, size=50)])
-    ```
-
-    ```py
     df = pd.DataFrame({
-    ```
-
-    ```py
         "uniform": uniform, 
-    ```
-
-    ```py
         "normal": normal, 
-    ```
-
-    ```py
         "bimodal": bimodal
-    ```
-
-    ```py
     })
     ```
 
@@ -621,25 +498,10 @@ rng = default_rng(12345)
 
     ```py
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3,
-    ```
-
-    ```py
                                         tight_layout=True)
-    ```
-
-    ```py
     df["uniform"].plot(kind="hist",
-    ```
-
-    ```py
         title="Uniform", ax=ax1, color="k", alpha=0.6)
-    ```
-
-    ```py
     df["normal"].plot(kind="hist",
-    ```
-
-    ```py
         title="Normal", ax=ax2, color="k", alpha=0.6)
     ```
 
@@ -647,9 +509,6 @@ rng = default_rng(12345)
 
     ```py
     df["bimodal"].plot(kind="hist", title="Bimodal",
-    ```
-
-    ```py
         ax=ax3, bins=20, color="k", alpha=0.6)
     ```
 
@@ -663,49 +522,16 @@ rng = default_rng(12345)
 
     ```py
     descriptive.loc["kurtosis"] = df.kurtosis()
-    ```
-
-    ```py
     print(descriptive)
-    ```
-
-    ```py
     #             uniform      normal     bimodal
-    ```
-
-    ```py
     # count     100.000000 100.000000 100.000000
-    ```
-
-    ```py
     # mean         2.813878   1.087146   2.977682
-    ```
-
-    ```py
     # std           1.093795   2.435806   3.102760
-    ```
-
-    ```py
     # min           1.020089  -5.806040  -2.298388
-    ```
-
-    ```py
     # 25%           1.966120  -0.498995   0.069838
-    ```
-
-    ```py
     # 50%           2.599687   1.162897   3.100215
-    ```
-
-    ```py
     # 75%           3.674468   2.904759   5.877905
-    ```
-
-    ```py
     # max           4.891319   6.375775   8.471313
-    ```
-
-    ```py
     # kurtosis  -1.055983   0.061679  -1.604305
     ```
 
@@ -713,25 +539,10 @@ rng = default_rng(12345)
 
     ```py
     uniform_mean = descriptive.loc["mean", "uniform"]
-    ```
-
-    ```py
     normal_mean = descriptive.loc["mean", "normal"]
-    ```
-
-    ```py
     bimodal_mean = descriptive.loc["mean", "bimodal"]
-    ```
-
-    ```py
     ax1.vlines(uniform_mean, 0, 20, "k")
-    ```
-
-    ```py
     ax2.vlines(normal_mean, 0, 25, "k")
-    ```
-
-    ```py
     ax3.vlines(bimodal_mean, 0, 20, "k")
     ```
 
@@ -791,21 +602,9 @@ from scipy import stats
 
     ```py
     sample_data = pd.Series(
-    ```
-
-    ```py
         [172.3, 171.3, 164.7, 162.9, 172.5, 176.3, 174.8,
-    ```
-
-    ```py
         171.9,176.8, 167.8, 164.5, 179.7, 157.8, 170.6,
-    ```
-
-    ```py
         189.9, 185., 172.7, 165.5, 174.5, 171.5]
-    ```
-
-    ```py
     )
     ```
 
@@ -813,17 +612,8 @@ from scipy import stats
 
     ```py
     sample_mean = sample_data.mean()
-    ```
-
-    ```py
     sample_std = sample_data.std()
-    ```
-
-    ```py
     print(f"Mean {sample_mean}, st. dev {sample_std}")
-    ```
-
-    ```py
     # Mean 172.15, st. dev 7.473778724383846
     ```
 
@@ -831,9 +621,6 @@ from scipy import stats
 
     ```py
     N = sample_data.count()
-    ```
-
-    ```py
     std_err = sample_std/math.sqrt(N)
     ```
 
@@ -847,41 +634,14 @@ from scipy import stats
 
     ```py
     pm_95 = cv_95*std_err
-    ```
-
-    ```py
     conf_interval_95 = [sample_mean - pm_95,
-    ```
-
-    ```py
         sample_mean + pm_95]
-    ```
-
-    ```py
     pm_99 = cv_99*std_err
-    ```
-
-    ```py
     conf_interval_99 = [sample_mean - pm_99,
-    ```
-
-    ```py
         sample_mean + pm_99]
-    ```
-
-    ```py
     print("95% confidence", conf_interval_95)
-    ```
-
-    ```py
     # 95% confidence [168.65216388659374, 175.64783611340627]
-    ```
-
-    ```py
     print("99% confidence", conf_interval_99)
-    ```
-
-    ```py
     # 99% confidence [167.36884119608774, 176.93115880391227]
     ```
 
@@ -933,17 +693,8 @@ plt.rc("axes", prop_cycle=cycler(
 
     ```py
     labels1 = rng.choice(["A", "B", "C"], size=50)
-    ```
-
-    ```py
     labels2 = rng.choice([1, 2], size=50)
-    ```
-
-    ```py
     data = rng.normal(0.0, 2.0, size=50)
-    ```
-
-    ```py
     df = pd.DataFrame({"label1": labels1, "label2": labels2, "data": data})
     ```
 
@@ -951,9 +702,6 @@ plt.rc("axes", prop_cycle=cycler(
 
     ```py
     df[“first_group”] = df.groupby(“label1”)[“data”].cumsum()
-    ```
-
-    ```py
     print(df.head())
     ```
 
@@ -980,17 +728,8 @@ plt.rc("axes", prop_cycle=cycler(
 
     ```py
     df["second_group"] = grouped["data"].transform(lambda d:
-    ```
-
-    ```py
         d.rolling(2, min_periods=1).mean())
-    ```
-
-    ```py
     print(df.head())
-    ```
-
-    ```py
     print(df[df["label1"]=="C"].head())
     ```
 
@@ -1022,17 +761,8 @@ plt.rc("axes", prop_cycle=cycler(
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     df.groupby("label1")["first_group"].plot(ax=ax)
-    ```
-
-    ```py
     ax.set(title="Grouped data cumulative sums",     xlabel="Index", ylabel="value")
-    ```
-
-    ```py
     ax.legend()
     ```
 
@@ -1076,33 +806,12 @@ from scipy import stats
 
     ```py
     sample = pd.Series([
-    ```
-
-    ```py
         2.4, 2.4, 2.9, 2.6, 1.8, 2.7, 2.6, 2.4, 2.8, 
-    ```
-
-    ```py
         2.4, 2.4, 2.4, 2.7, 2.7, 2.3, 2.4, 2.4, 3.2, 
-    ```
-
-    ```py
         2.9, 2.5, 2.5, 3.2, 2\. , 2.3, 3\. , 1.5, 3.1,
-    ```
-
-    ```py
         2.5, 2.2, 2.5, 2.1,1.8, 3.1, 2.4, 3\. , 2.5,
-    ```
-
-    ```py
         2.7, 2.1, 2.3, 2.2, 2.5, 2.6, 2.5, 2.8, 2.5,
-    ```
-
-    ```py
         2.9, 2.1, 2.8, 2.1, 2.3
-    ```
-
-    ```py
     ])
     ```
 
@@ -1110,9 +819,6 @@ from scipy import stats
 
     ```py
     mu0 = 2.0
-    ```
-
-    ```py
     significance = 0.05
     ```
 
@@ -1120,13 +826,7 @@ from scipy import stats
 
     ```py
     t_statistic, p_value = stats.ttest_1samp(sample, mu0)
-    ```
-
-    ```py
     print(f"t stat: {t_statistic}, p value: {p_value}")
-    ```
-
-    ```py
     # t stat: 9.752368720068665, p value: 4.596949515944238e-13
     ```
 
@@ -1134,21 +834,9 @@ from scipy import stats
 
     ```py
     if p_value <= significance:
-    ```
-
-    ```py
         print("Reject H0 in favour of H1: mu != 2.0")
-    ```
-
-    ```py
     else:
-    ```
-
-    ```py
         print("Accept H0: mu = 2.0")
-    ```
-
-    ```py
     # Reject H0 in favour of H1: mu != 2.0
     ```
 
@@ -1199,13 +887,7 @@ rng = default_rng(12345)
 
     ```py
     current = rng.normal(4.0, 2.0, size=40)
-    ```
-
-    ```py
     process_a = rng.normal(6.2, 2.0, size=25)
-    ```
-
-    ```py
     process_b = rng.normal(4.5, 2.0, size=64)
     ```
 
@@ -1219,17 +901,8 @@ rng = default_rng(12345)
 
     ```py
     F_stat, p_value = stats.f_oneway(
-    ```
-
-    ```py
         current, process_a, process_b)
-    ```
-
-    ```py
     print(f"F stat: {F_stat}, p value: {p_value}")
-    ```
-
-    ```py
     # F stat: 9.949052026027028, p value: 9.732322721019206e-05
     ```
 
@@ -1237,21 +910,9 @@ rng = default_rng(12345)
 
     ```py
     if p_value <= significance:
-    ```
-
-    ```py
         print("Reject H0: there is a difference between means")
-    ```
-
-    ```py
     else:
-    ```
-
-    ```py
         print("Accept H0: all means equal")
-    ```
-
-    ```py
     # Reject H0: there is a difference between means
     ```
 
@@ -1294,13 +955,7 @@ rng = default_rng(12345)
 
     ```py
     sample_A = rng.uniform(2.5, 3.5, size=25)
-    ```
-
-    ```py
     sample_B = rng.uniform(3.0, 4.4, size=25)
-    ```
-
-    ```py
     sample_C = rng.uniform(3.1, 4.5, size=25)
     ```
 
@@ -1314,17 +969,8 @@ rng = default_rng(12345)
 
     ```py
     statistic, p_value = stats.kruskal(sample_A, sample_B,
-    ```
-
-    ```py
         sample_C)
-    ```
-
-    ```py
     print(f"Statistic: {statistic}, p value: {p_value}")
-    ```
-
-    ```py
     # Statistic: 40.22214736842102, p value: 1.8444703308682906e-09
     ```
 
@@ -1332,21 +978,9 @@ rng = default_rng(12345)
 
     ```py
     if p_value <= significance:
-    ```
-
-    ```py
         print("There are differences between population  medians")
-    ```
-
-    ```py
     else:
-    ```
-
-    ```py
         print("Accept H0: all medians equal")
-    ```
-
-    ```py
     # There are differences between population medians
     ```
 
@@ -1354,13 +988,7 @@ rng = default_rng(12345)
 
     ```py
     _, p_A_B = stats.ranksums(sample_A, sample_B)
-    ```
-
-    ```py
     _, p_A_C = stats.ranksums(sample_A, sample_C)
-    ```
-
-    ```py
     _, p_B_C = stats.ranksums(sample_B, sample_C)
     ```
 
@@ -1368,73 +996,22 @@ rng = default_rng(12345)
 
     ```py
     if p_A_B <= significance:
-    ```
-
-    ```py
         print("Significant differences between A and B,
-    ```
-
-    ```py
             p value", p_A_B)
-    ```
-
-    ```py
     # Significant differences between A and B, p value
-    ```
-
-    ```py
     1.0035366080480683e-07
-    ```
-
-    ```py
     if p_A_C <= significance:
-    ```
-
-    ```py
         print("Significant differences between A and C,
-    ```
-
-    ```py
             p value", p_A_C)
-    ```
-
-    ```py
     # Significant differences between A and C, p value
-    ```
-
-    ```py
     2.428534673701913e-08
-    ```
-
-    ```py
     if p_B_C <= significance:
-    ```
-
-    ```py
         print("Significant differences between B and C,
-    ```
-
-    ```py
             p value", p_B_C)
-    ```
-
-    ```py
     else:
-    ```
-
-    ```py
         print("No significant differences between B and C,
-    ```
-
-    ```py
             p value", p_B_C)
-    ```
-
-    ```py
     # No significant differences between B and C, p value
-    ```
-
-    ```py
     0.3271631660572756
     ```
 
@@ -1480,13 +1057,7 @@ rng = default_rng(12345)
 
     ```py
     date_range = pd.date_range("2020-01-01", periods=50)
-    ```
-
-    ```py
     data = rng.normal(0, 3, size=50).cumsum()
-    ```
-
-    ```py
     series = pd.Series(data, index=date_range)
     ```
 
@@ -1500,17 +1071,8 @@ rng = default_rng(12345)
 
     ```py
     fig = bk.figure(title="Time series data", 
-    ```
-
-    ```py
                            x_axis_label="date",
-    ```
-
-    ```py
                            x_axis_type="datetime",
-    ```
-
-    ```py
                            y_axis_label="value")
     ```
 

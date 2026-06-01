@@ -64,17 +64,8 @@
     ltcameroon = pd.read_csv("data/ltcountry/ltcameroon.csv")
     ltoman = pd.read_csv("data/ltcountry/ltoman.csv")
     ltcameroon.shape 
-    ```
-
-    ```py
     (48, 11) 
-    ```
-
-    ```py
     ltoman.shape 
-    ```
-
-    ```py
     (288, 10) 
     ```
 
@@ -116,35 +107,20 @@ Index(['latabs'], dtype='object')
     ```py
     ltall = pd.concat([ltcameroon, ltoman])
     ltall.country.value_counts() 
-    ```
-
-    ```py
     country
     Oman        288
     Cameroon     48
     Name: count, dtype: int64 
-    ```
-
-    ```py
     ltall[['country','station','temperature',
       'latitude','latabs']].\
       sample(5, random_state=3) 
-    ```
-
-    ```py
      country          station    temperature    latitude    latabs
     276        Oman            BAHLA          21.44      23.000       NaN
     26         Oman             DIBA          21.85      25.617       NaN
     281        Oman      RAS_AL_HADD          23.74      22.300       NaN
     15     Cameroon           GAROUA          33.91       9.336     9.336
     220        Oman      SOHAR_MAJIS          30.85      24.467       NaN 
-    ```
-
-    ```py
     ltall.groupby(['country'])['latabs'].count() 
-    ```
-
-    ```py
     country
     Cameroon    48
     Oman         0
@@ -164,18 +140,9 @@ Index(['latabs'], dtype='object')
         ltall = pd.concat([ltall, ltnew])
       return ltall
     ltall = concatfiles(['ltcameroon','ltoman']) 
-    ```
-
-    ```py
     ltcameroon has 48 rows.
     ltoman has 288 rows. 
-    ```
-
-    ```py
     ltall.country.value_counts() 
-    ```
-
-    ```py
     country
     Oman        288
     Cameroon     48
@@ -217,9 +184,6 @@ def concatallfiles():
 
     ```py
     ltall = concatallfiles() 
-    ```
-
-    ```py
     ltpoland.csv has 120 rows.
     ltcameroon.csv has 48 rows.
     ltmexico.csv has 852 rows.
@@ -238,9 +202,6 @@ def concatallfiles():
     ltall[['country','station','month',
      'temperature','latitude']].\
      sample(5, random_state=1) 
-    ```
-
-    ```py
      country               station   month   temperature   latitude
     583   Japan             TOKUSHIMA       4            16         34
     635   India   NEW_DELHI_SAFDARJUN       7            31         29
@@ -379,9 +340,6 @@ pandas 的 `groupby` 方法可以用来检查每个原始 DataFrame 中的列值
 
     ```py
     nls97.head() 
-    ```
-
-    ```py
      gender    birthmonth    birthyear  ...  \
     personid                                       ...  
     135335      Female             9         1981  ...  
@@ -397,21 +355,9 @@ pandas 的 `groupby` 方法可以用来检查每个原始 DataFrame 中的列值
     750699                NaN           NaN             4 
     781297                NaN           NaN             5 
     [5 rows x 106 columns] 
-    ```
-
-    ```py
     nls97.shape 
-    ```
-
-    ```py
     (8984, 106) 
-    ```
-
-    ```py
     nls97add.head() 
-    ```
-
-    ```py
      originalid    motherage    parentincome  \
     0             1           26              -3  
     1             2           19              -4  
@@ -424,13 +370,7 @@ pandas 的 `groupby` 方法可以用来检查每个原始 DataFrame 中的列值
     2                 -3                 12 
     3                 12                 12 
     4                 12                 12 
-    ```
-
-    ```py
     nls97add.shape 
-    ```
-
-    ```py
     (8984, 5) 
     ```
 
@@ -648,9 +588,6 @@ nlsnew = pd.merge(nls97, nls97add, left_on=['originalid'], right_on=['originalid
     ```py
     nls97weeksworked.loc[nls97weeksworked.\
       originalid.isin([2,3])] 
-    ```
-
-    ```py
      originalid    year    weeksworked
     5            2    2017             52
     6            2    2018             52
@@ -662,21 +599,9 @@ nlsnew = pd.merge(nls97, nls97add, left_on=['originalid'], right_on=['originalid
     12           3    2019              9
     13           3    2020              0
     14           3    2021              0 
-    ```
-
-    ```py
     nls97weeksworked.shape 
-    ```
-
-    ```py
     (44920, 3) 
-    ```
-
-    ```py
     nls97weeksworked.originalid.nunique() 
-    ```
-
-    ```py
     8984 
     ```
 
@@ -685,9 +610,6 @@ nlsnew = pd.merge(nls97, nls97add, left_on=['originalid'], right_on=['originalid
     ```py
     nls97colenr.loc[nls97colenr.\
       originalid.isin([2,3])] 
-    ```
-
-    ```py
      originalid    year             colenr
     1                 2    2017    1\. Not enrolled
     2                 3    2017    1\. Not enrolled
@@ -699,21 +621,9 @@ nlsnew = pd.merge(nls97, nls97add, left_on=['originalid'], right_on=['originalid
     26954             3    2020    1\. Not enrolled
     35937             2    2021    1\. Not enrolled
     35938             3    2021    1\. Not enrolled 
-    ```
-
-    ```py
     nls97colenr.shape 
-    ```
-
-    ```py
     (44920, 3) 
-    ```
-
-    ```py
     nls97colenr.originalid.nunique() 
-    ```
-
-    ```py
     8984 
     ```
 
@@ -751,9 +661,6 @@ nls97colenr.groupby(['originalid','year'])\
     ...   print(pd.crosstab(dfboth.inleft, dfboth.inright))
     ...
     checkmerge(nls97weeksworked.copy(),nls97colenr.copy(), ['originalid','year']) 
-    ```
-
-    ```py
     inright      Y
     inleft       
     Y        44920 
@@ -766,18 +673,9 @@ nls97colenr.groupby(['originalid','year'])\
       pd.merge(nls97weeksworked, nls97colenr,
       on=['originalid','year'], how="inner")
     nls97workschool.shape 
-    ```
-
-    ```py
     (44920, 4) 
-    ```
-
-    ```py
     nls97workschool.loc[nls97workschool.\
       originalid.isin([2,3])] 
-    ```
-
-    ```py
      originalid    year    weeksworked             colenr
     5            2    2017             52    1\. Not enrolled
     6            2    2018             52    1\. Not enrolled
@@ -890,9 +788,6 @@ AF		AFM00040938	34		977
     stations = countries.join(locations)
     stations[['locationid','latitude',
     ...   'stnelev','country']].head(10) 
-    ```
-
-    ```py
      locationid	latitude	stnelev  \
     countryid                                  
     AC		ACW00011604	58		18  
@@ -1078,9 +973,6 @@ checkmerge(countries.copy(), locations.copy(), "countryid")
     ```py
     cmacitations['citation'] = cmacitations.citation.str[0:15]
     cmacitations.head(10) 
-    ```
-
-    ```py
      itemid            citation
     0   94979     Perkins, August
     1   94979     Bayley, Frank W
@@ -1092,21 +984,9 @@ checkmerge(countries.copy(), locations.copy(), "countryid")
     7   94979     Cleveland Museu
     8   94979     "Special Exhibi
     9   94979     Dunlap, William 
-    ```
-
-    ```py
     cmacitations.shape 
-    ```
-
-    ```py
     (16053, 2) 
-    ```
-
-    ```py
     cmacitations.itemid.nunique() 
-    ```
-
-    ```py
     974 
     ```
 
@@ -1116,9 +996,6 @@ checkmerge(countries.copy(), locations.copy(), "countryid")
     cmacreators['creator'] = cmacreators.creator.str[0:15]
     cmacreators.loc[:,['itemid','creator','birth_year',
      'creatorid']].head(10) 
-    ```
-
-    ```py
      itemid            creator   birth_year    creatorid
     0   94979    John Singleton          1738         2409
     1  102578    William Merritt         1849         3071
@@ -1130,29 +1007,11 @@ checkmerge(countries.copy(), locations.copy(), "countryid")
     7  126769    Henri Rousseau          1844         1804
     8  149410    Paul Gauguin (F         1848         1776
     9  135299    Vincent van Gog         1853         1779 
-    ```
-
-    ```py
     cmacreators.shape 
-    ```
-
-    ```py
     (694, 8) 
-    ```
-
-    ```py
     cmacreators.itemid.nunique() 
-    ```
-
-    ```py
     618 
-    ```
-
-    ```py
     cmacreators.creatorid.nunique() 
-    ```
-
-    ```py
     486 
     ```
 
@@ -1183,9 +1042,6 @@ Name: count, dtype: int64
 
     ```py
     cmacreators.itemid.value_counts().head(10) 
-    ```
-
-    ```py
     itemid
     149386    4
     142753    3
@@ -1227,9 +1083,6 @@ Y        4277  12710
 
     ```py
     cmacitations.loc[cmacitations.itemid==124733] 
-    ```
-
-    ```py
      itemid             citation
     14533      124733      Weigel, J. A. G
     14534      124733      Winkler, Friedr
@@ -1245,14 +1098,8 @@ Y        4277  12710
     14544      124733       Schoch, Rainer,
     14545      124733      DeGrazia, Diane
     14546      124733       Dunbar, Burton 
-    ```
-
-    ```py
     cmacreators.loc[cmacreators.itemid==124733,
     ...   ['itemid','creator','birth_year','title']] 
-    ```
-
-    ```py
      itemid              creator      birth_year                title
     591  124733      Hans Hoffmann (           1545      Dead Blue Roller
     592  124733      Albrecht Dürer            1471      Dead Blue Roller 
@@ -1264,9 +1111,6 @@ Y        4277  12710
     cma = pd.merge(cmacitations, cmacreators, on=['itemid'], how="outer")
     cma.set_index("itemid", inplace=True)
     cma.loc[124733, ['citation','creator','birth_year']] 
-    ```
-
-    ```py
      citation             creator    birth_year
     itemid                                                      
     124733     Weigel, J. A. G     Hans Hoffmann (          1545
@@ -1345,9 +1189,6 @@ Y        4277  12710
     ...   print(dfboth.loc[(dfboth.inleft=='N') | \
     ...     (dfboth.inright=='N')].head(20))
     checkmerge(countries.copy(), locations.copy(), "countryid", "countryid") 
-    ```
-
-    ```py
     inright            N         Y
     inleft                        
     N                  0         1
@@ -1364,9 +1205,6 @@ Y        4277  12710
     stations = pd.merge(countries, locations, left_on=["countryid"], right_on=["countryid"], how="left")
     stations[['locationid','latitude',
     ...   'stnelev','country']].head(10) 
-    ```
-
-    ```py
      locationid      latitude      stnelev                 country
     0  ACW00011604       57.7667         18.0     Antigua and Barbuda
     1  AE000041196       25.3330         34.0    United Arab Emirates
@@ -1378,13 +1216,7 @@ Y        4277  12710
     7  AF000040930       35.3170       3366.0             Afghanistan
     8  AFM00040911       36.7000        378.0             Afghanistan
     9  AFM00040938       34.2100        977.2             Afghanistan 
-    ```
-
-    ```py
     stations.shape 
-    ```
-
-    ```py
     (27474, 7) 
     ```
 

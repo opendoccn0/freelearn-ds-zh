@@ -133,9 +133,6 @@ landtemps.shape
     ```py
     landtemps.rename(columns={'month_year':'measuredate'}, inplace=True)
     landtemps.dtypes 
-    ```
-
-    ```py
     measuredate      datetime64[ns]
     stationid        object
     avgtemp          float64
@@ -146,13 +143,7 @@ landtemps.shape
     countryid        object
     country          object
     dtype:           object 
-    ```
-
-    ```py
     landtemps.avgtemp.describe() 
-    ```
-
-    ```py
     count   85,554.00
     mean    10.92
     std     11.52
@@ -359,9 +350,6 @@ percapitaGDP.shape
 
     ```py
     percapitaGDP.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     RangeIndex: 731 entries, 0 to 730
     Data columns (total 22 columns):
@@ -471,9 +459,6 @@ dtype: object
 
     ```py
     percapitaGDP.describe() 
-    ```
-
-    ```py
      pcGDP2000  pcGDP2001  pcGDP2002  ...  pcGDP2018  \
     count        158        450        479  ...        692 
     mean       33961      38874      39621  ...      41667 
@@ -643,9 +628,6 @@ conn.close()
 
     ```py
     studentmath.dtypes 
-    ```
-
-    ```py
     studentid          object
     school             object
     sex                object
@@ -663,13 +645,7 @@ conn.close()
     gradeperiod2       int64
     gradeperiod3       int64
     dtype: object 
-    ```
-
-    ```py
     studentmath.head() 
-    ```
-
-    ```py
      studentid    school  ...      gradeperiod2    gradeperiod3
     0	001	    GP      ...	6	        6
     1	002	    GP      ...	5	        6
@@ -729,9 +705,6 @@ studentmath.set_index('studentid', inplace=True)
 
     ```py
     studentmath.count() 
-    ```
-
-    ```py
     gradeperiod1		395
     gradeperiod2		395
     gradeperiod3		395
@@ -827,24 +800,15 @@ Name: famrel, dtype: float64
     studentmath[['freetime','goout']].\
     ...   apply(pd.Series.value_counts, sort=False,
     ...   normalize=True) 
-    ```
-
-    ```py
      freetime   goout
     1:very low	0.05	    0.06
     2:low		0.16	    0.26
     3:neutral	0.40	    0.33
     4:high	0.29	    0.22
     5:very high	0.10	    0.13 
-    ```
-
-    ```py
     studentmath[['mothereducation','fathereducation']].\
     ...   apply(pd.Series.value_counts, sort=False,
     ...   normalize=True) 
-    ```
-
-    ```py
      mothereducation	fathereducation
     1:k-4			0.15			0.21
     2:5-9			0.26			0.29
@@ -1046,9 +1010,6 @@ nls97spss.columns = nls97spss.columns.\
 
     ```py
     nls97spss.dtypes 
-    ```
-
-    ```py
     pubid__yth_id_code_1997	float64
     keysex_symbol_1997		category
     keybdate_my_symbol_1997	float64
@@ -1056,13 +1017,7 @@ nls97spss.columns = nls97spss.columns.\
     hrsnight_r_sleeps_2017	float64
     cvc_wkswk_yr_all_l99	float64
     dtype: object 
-    ```
-
-    ```py
     nls97spss.head() 
-    ```
-
-    ```py
      pubid__yth_id_code_1997 keysex_symbol_1997  ...  \
     0	1	Female  ... 
     1	2	Male  ... 
@@ -1083,17 +1038,11 @@ nls97spss.columns = nls97spss.columns.\
     ```py
     nls97spss.govt_responsibility__provide_jobs_2006.\
     ...   value_counts(sort=False) 
-    ```
-
-    ```py
     Definitely should be	454
     Definitely should not be	300
     Probably should be		617
     Probably should not be	462
     Name: govt_responsibility__provide_jobs_2006, dtype: int64 
-    ```
-
-    ```py
     nls97spss.set_index('pubid__yth_id_code_1997', inplace=True) 
     ```
 
@@ -1127,9 +1076,6 @@ dtype: object
 
     ```py
     nls97stata.head() 
-    ```
-
-    ```py
      pubid__yth_id_code_1997    keysex_symbol_1997  ...  \
     0                        1                Female  ... 
     1                        2                  Male  ... 
@@ -1143,14 +1089,8 @@ dtype: object
     3                       6                       4
     4                       5                      12
     [5 rows x 42 columns] 
-    ```
-
-    ```py
     nls97stata.govt_responsibility__provide_jobs_2006.\
     ...   value_counts(sort=False) 
-    ```
-
-    ```py
     -5.0	1425
     -4.0	5665
     -2.0	56
@@ -1166,9 +1106,6 @@ dtype: object
 
     ```py
     nls97stata.min(numeric_only=True) 
-    ```
-
-    ```py
     pubid__yth_id_code_1997          1
     keybdate_my_symbol_1997          1
     keybdate_my_symbol_1997      1,980
@@ -1184,14 +1121,8 @@ dtype: object
     hrsnight_r_sleeps_2017          -5
     cvc_wkswk_yr_all_l99            -4
     dtype: float64 
-    ```
-
-    ```py
     nls97stata.replace(list(range(-9,0)), np.nan, inplace=True)
     nls97stata.min(numeric_only=True) 
-    ```
-
-    ```py
     pubid__yth_id_code_1997          1
     keybdate_my_symbol_1997          1
     keybdate_my_symbol_1997      1,980
@@ -1207,9 +1138,6 @@ dtype: object
     hrsnight_r_sleeps_2017           0
     cvc_wkswk_yr_all_l99             0
     dtype: float64 
-    ```
-
-    ```py
     nls97stata.set_index('pubid__yth_id_code_1997', inplace=True) 
     ```
 
@@ -1431,9 +1359,6 @@ Length: 42, dtype: object
     ```py
     nls97r.columns = newcols
     nls97r.dtypes 
-    ```
-
-    ```py
     personid	int64
     gender	category
     birthmonth	int64
@@ -1552,9 +1477,6 @@ import pyarrow
     landtemps.rename(columns={'month_year':'measuredate'}, inplace=True)
     landtemps.dropna(subset=['avgtemp'], inplace=True)
     landtemps.dtypes 
-    ```
-
-    ```py
     measuredate	datetime64[ns]
     stationid	object
     avgtemp	float64
@@ -1565,9 +1487,6 @@ import pyarrow
     countryid	object
     country	object
     dtype: object 
-    ```
-
-    ```py
     landtemps.set_index(['measuredate','stationid'], inplace=True) 
     ```
 

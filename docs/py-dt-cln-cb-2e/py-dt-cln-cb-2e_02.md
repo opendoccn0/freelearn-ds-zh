@@ -491,17 +491,8 @@ type                        Painting                  Painting
     ```py
     creator = camcollectionsdf[:1].creators[0]
     type(creator[0]) 
-    ```
-
-    ```py
     dict 
-    ```
-
-    ```py
     pprint.pprint(creator) 
-    ```
-
-    ```py
     [{'biography': 'Jacob Lawrence (born 1917) has been a prominent art...',
       'birth_year': '1917',
       'death_year': '2000',
@@ -510,16 +501,10 @@ type                        Painting                  Painting
       'name_in_original_language': None,
       'qualifier': None,
       'role': 'artist'}] 
-    ```
-
-    ```py
     camcollectionsdf['birthyear'] = camcollectionsdf.\
     ...   creators.apply(lambda x: x[0]['birth_year'])
     camcollectionsdf.birthyear.value_counts().\
     ...   sort_index().head() 
-    ```
-
-    ```py
     1821    18
     1886     2
     1888     1
@@ -821,9 +806,6 @@ for i in range(len(datarows)):
     landtemps = spark.read.option("header",True) \
          .csv("data/landtemps.tar.gz")
     type(landtemps) 
-    ```
-
-    ```py
     pyspark.sql.dataframe.DataFrame 
     ```
 
@@ -835,17 +817,8 @@ for i in range(len(datarows)):
 
     ```py
     landtemps.count() 
-    ```
-
-    ```py
     16904868 
-    ```
-
-    ```py
     landtemps.printSchema() 
-    ```
-
-    ```py
     root
      |-- locationid: string (nullable = true)
      |-- year: string (nullable = true)
@@ -864,9 +837,6 @@ for i in range(len(datarows)):
     ```py
     landtemps.select("station",'country','month','year','temp') \
         .show(5, False) 
-    ```
-
-    ```py
     +-------+-------------------+-----+----+-----+
     |station|country            |month|year|temp |
     +-------+-------------------+-----+----+-----+
@@ -885,9 +855,6 @@ for i in range(len(datarows)):
     landtemps = landtemps \
       .withColumn("temp",landtemps.temp.cast('float'))
     landtemps.select("temp").dtypes 
-    ```
-
-    ```py
     [('temp', 'float')] 
     ```
 
@@ -895,9 +862,6 @@ for i in range(len(datarows)):
 
     ```py
     landtemps.describe('temp').show() 
-    ```
-
-    ```py
     +-------+------------------+
     |summary|              temp|
     +-------+------------------+
@@ -917,9 +881,6 @@ for i in range(len(datarows)):
     allcandidatenews \
       .select("source","title","story_position") \
       .show(5) 
-    ```
-
-    ```py
     +--------------------+--------------------+--------------+
     |              source|               title|story_position|
     +--------------------+--------------------+--------------+
@@ -936,17 +897,8 @@ for i in range(len(datarows)):
 
     ```py
     allcandidatenews.count() 
-    ```
-
-    ```py
     60000 
-    ```
-
-    ```py
     allcandidatenews.printSchema() 
-    ```
-
-    ```py
     root
      |-- category: string (nullable = true)
      |-- date: string (nullable = true)
@@ -967,9 +919,6 @@ for i in range(len(datarows)):
     allcandidatenews \
        .describe('story_position') \
        .show() 
-    ```
-
-    ```py
     +-------+-----------------+
     |summary|   story_position|
     +-------+-----------------+
@@ -1091,17 +1040,8 @@ memory usage: 5.0+ MB
     response = requests.get("https://openaccess-api.clevelandart.org/api/artworks/?african_american_artists")
     camcollections = json.loads(response.text)
     len(camcollections['data']) 
-    ```
-
-    ```py
     778 
-    ```
-
-    ```py
     pprint.pprint(camcollections['data'][0]) 
-    ```
-
-    ```py
     {'accession_number': '2007.158',
      'catalogue_raisonne': None,
      'citations': [
@@ -1149,21 +1089,12 @@ pprint.pprint(camcollections['data'][0]['creators'])
     ...     packed = msgpack.packb(camcollections)
     ...     outfile.write(packed)
     ... 
-    ```
-
-    ```py
     1586507 
-    ```
-
-    ```py
     with open("data/camcollections.msgpack", "rb") as data_file:
     ...     msgbytes = data_file.read()
     ...
     camcollections = msgpack.unpackb(msgbytes)
     pprint.pprint(camcollections['data'][0]['creators']) 
-    ```
-
-    ```py
     [{'biography': 'Jacob Lawrence (born 1917) has been a prominent...',
       'birth_year': '1917',
       'death_year': '2000',
@@ -1222,9 +1153,6 @@ pprint.pprint(camcollections['data'][0]['creators'])
         skiprows=1,
     parse_dates=[['month','year']])
     landtemps.shape 
-    ```
-
-    ```py
     (100000, 9) 
     ```
 
@@ -1239,18 +1167,9 @@ pprint.pprint(camcollections['data'][0]['creators'])
     ```py
     tempsdelta = DeltaTable("data/temps_lake", version=0)
     type(tempsdelta) 
-    ```
-
-    ```py
     deltalake.table.DeltaTable 
-    ```
-
-    ```py
     tempsdfv1 = tempsdelta.to_pandas()
     tempsdfv1.shape 
-    ```
-
-    ```py
     (100000, 9) 
     ```
 
@@ -1265,9 +1184,6 @@ pprint.pprint(camcollections['data'][0]['creators'])
     ```py
     tempsdfv2 = DeltaTable("data/temps_lake", version=1).to_pandas()
     tempsdfv2.shape 
-    ```
-
-    ```py
     (1000, 9) 
     ```
 
@@ -1277,9 +1193,6 @@ pprint.pprint(camcollections['data'][0]['creators'])
     write_deltalake("data/temps_lake", landtemps.head(1000), mode="append")
     tempsdfv3 = DeltaTable("data/temps_lake", version=2).to_pandas()
     tempsdfv3.shape 
-    ```
-
-    ```py
     (2000, 9) 
     ```
 
@@ -1287,9 +1200,6 @@ pprint.pprint(camcollections['data'][0]['creators'])
 
     ```py
     DeltaTable("data/temps_lake", version=0).to_pandas().shape 
-    ```
-
-    ```py
     (100000, 9) 
     ```
 

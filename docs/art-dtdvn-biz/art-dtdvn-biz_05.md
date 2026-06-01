@@ -68,41 +68,14 @@
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     import numpy as np
-    ```
-
-    ```py
     import statsmodels.api as sm
-    ```
-
-    ```py
     from statsmodels.formula.api import ols
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     import seaborn as sns; sns.set(style="ticks", 
-    ```
-
-    ```py
           color_codes=True)
-    ```
-
-    ```py
     data = pd.read_csv('foodcar_data.csv',
-    ```
-
-    ```py
           parse_dates=['DATE'])
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -150,9 +123,6 @@
 
     ```py
     d = data[['SELLER','ITEM_ID','ITEM_NAME']].drop_duplicates()
-    ```
-
-    ```py
     print(d)
     ```
 
@@ -192,13 +162,7 @@
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     fig = sns.histplot(x='PRICE',data=data,hue='CAT',
-    ```
-
-    ```py
     palette=['red','blue'])
     ```
 
@@ -230,9 +194,6 @@
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     fig = sns.histplot(x='ITEM_NAME',data=data,hue='CAT', palette=['red','blue'])
     ```
 
@@ -248,9 +209,6 @@
 
     ```py
     d = data[data['CAT']==2]
-    ```
-
-    ```py
     sns.relplot(x=d['PRICE'],y=d['QUANTITY'],height=7,aspect=1.2)
     ```
 
@@ -264,13 +222,7 @@
 
     ```py
     d = data[['DATE','PRICE','QUANTITY']].sort_values( ['DATE'], ascending=True)
-    ```
-
-    ```py
     d['PRICE'] = (d['PRICE'] - d['PRICE'].mean())/((d['PRICE'].max() - d['PRICE'].min()))
-    ```
-
-    ```py
     d['QUANTITY'] = (d['QUANTITY'] - d['QUANTITY'].mean())/((d['QUANTITY'].max() - d['QUANTITY'].min()))
     ```
 
@@ -278,13 +230,7 @@
 
     ```py
     d.index = d['DATE']
-    ```
-
-    ```py
     d = d.drop(['DATE'],axis=1)
-    ```
-
-    ```py
     d.rolling(window=60).mean().plot(figsize=(20,8))
     ```
 
@@ -298,25 +244,10 @@
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     df_corr = data.drop(['DATE','SELLER','STORE'],axis=1).corr()
-    ```
-
-    ```py
     mask = np.triu(np.ones_like(df_corr, dtype=bool))
-    ```
-
-    ```py
     df_corr = df_corr.mask(mask).round(3)
-    ```
-
-    ```py
     fig, ax = plt.subplots(figsize=(12,12))
-    ```
-
-    ```py
     sns.heatmap(df_corr, annot=True,ax=ax)
     ```
 
@@ -346,13 +277,7 @@
 
     ```py
     burger_2752 = data[data['ITEM_ID']==2752].drop(['
-    ```
-
-    ```py
           ITEM_ID','ITEM_NAME'],axis=1)
-    ```
-
-    ```py
     burger_2752.head()
     ```
 
@@ -370,17 +295,8 @@
 
     ```py
     price_elasticity = model.params[1]
-    ```
-
-    ```py
     print("Price elasticity of the product: " + str(
-    ```
-
-    ```py
           price_elasticity))
-    ```
-
-    ```py
     print(model.summary())
     ```
 
@@ -394,9 +310,6 @@
 
     ```py
     fig = plt.figure(figsize=(12,8))
-    ```
-
-    ```py
     fig = sm.graphics.plot_partregress_grid(model, fig=fig)
     ```
 
@@ -408,33 +321,12 @@
 
     ```py
     def create_model_and_find_elasticity(data):
-    ```
-
-    ```py
         model = ols("QUANTITY ~ PRICE", data).fit()
-    ```
-
-    ```py
         price_elasticity = model.params[1]
-    ```
-
-    ```py
         print("Price elasticity of the product: " + str(price_elasticity))
-    ```
-
-    ```py
         print(model.summary())
-    ```
-
-    ```py
         fig = plt.figure(figsize=(12,8))
-    ```
-
-    ```py
         fig = sm.graphics.plot_partregress_grid(model, fig=fig)
-    ```
-
-    ```py
         return price_elasticity, model
     ```
 
@@ -442,37 +334,13 @@
 
     ```py
     elasticities = {}
-    ```
-
-    ```py
     models = {}
-    ```
-
-    ```py
     for item_id in data['ITEM_ID'].unique():
-    ```
-
-    ```py
       print('item_id',item_id)
-    ```
-
-    ```py
       price_elasticity, item_model = 
-    ```
-
-    ```py
         create_model_and_find_elasticity(data[data[
-    ```
-
-    ```py
         'ITEM_ID']==item_id])
-    ```
-
-    ```py
       elasticities[item_id] = price_elasticity
-    ```
-
-    ```py
       models[item_id]= item_model
     ```
 
@@ -492,29 +360,11 @@
 
     ```py
     start_price = burger_2752.PRICE.min() - 1
-    ```
-
-    ```py
     end_price = burger_2752.PRICE.max() + 10
-    ```
-
-    ```py
     test = pd.DataFrame(columns = ["PRICE", "QUANTITY"])
-    ```
-
-    ```py
     test['PRICE'] = np.arange(start_price, end_price,0.01)
-    ```
-
-    ```py
     test['QUANTITY'] = models[2752].predict(test['PRICE'])
-    ```
-
-    ```py
     test['REVENUE'] = test["PRICE"]  * test["QUANTITY"]
-    ```
-
-    ```py
     test.head()
     ```
 
@@ -526,17 +376,8 @@
 
     ```py
     test['PRICE'] = (test['PRICE']-test['PRICE'].mean())/(test['PRICE'].max()-test['PRICE'].min())
-    ```
-
-    ```py
     test['QUANTITY'] = (test['QUANTITY']-test['QUANTITY'].mean())/(test['QUANTITY'].max()-test['QUANTITY'].min())
-    ```
-
-    ```py
     test['REVENUE'] = (test['REVENUE']-test['REVENUE'].mean())/(test['REVENUE'].max()-test['REVENUE'].min())
-    ```
-
-    ```py
     test.plot(figsize=(12,8),title='Price Elasticity - Item 2752)
     ```
 
@@ -550,45 +391,15 @@
 
     ```py
     coffee_3052 = data[data['ITEM_ID']==3052]
-    ```
-
-    ```py
     start_price = coffee_3052.PRICE.min() - 1
-    ```
-
-    ```py
     end_price = coffee_3052.PRICE.max() + 10
-    ```
-
-    ```py
     test = pd.DataFrame(columns = ["PRICE", "QUANTITY"])
-    ```
-
-    ```py
     test['PRICE'] = np.arange(start_price, end_price,0.01)
-    ```
-
-    ```py
     test['QUANTITY'] = models[3052].predict(test['PRICE'])
-    ```
-
-    ```py
     test['REVENUE'] = test["PRICE"]  * test["QUANTITY"]
-    ```
-
-    ```py
     test['PRICE'] = (test['PRICE']-test['PRICE'].mean())/(test['PRICE'].max()-test['PRICE'].min())
-    ```
-
-    ```py
     test['QUANTITY'] = (test['QUANTITY']-test['QUANTITY'].mean())/(test['QUANTITY'].max()-test['QUANTITY'].min())
-    ```
-
-    ```py
     test['REVENUE'] = (test['REVENUE']-test['REVENUE'].mean())/(test['REVENUE'].max()-test['REVENUE'].min())
-    ```
-
-    ```py
     test.plot(figsize=(12,8),title='Price Elasticity - Item 3052')
     ```
 
@@ -624,25 +435,10 @@ def find_optimal_price(data, model,item_id):
 
     ```py
     optimal_price = {}
-    ```
-
-    ```py
     for item_id in data['ITEM_ID'].unique():
-    ```
-
-    ```py
       print('item_id',item_id)
-    ```
-
-    ```py
       optimal_price[item_id] = 
-    ```
-
-    ```py
         find_optimal_price(data[data['ITEM_ID']==item_id], 
-    ```
-
-    ```py
       models[item_id],item_id)
     ```
 
@@ -662,9 +458,6 @@ def find_optimal_price(data, model,item_id):
 
     ```py
     for item_id in optimal_price:
-    ```
-
-    ```py
       print(item_id,optimal_price[item_id])
     ```
 

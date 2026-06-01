@@ -83,33 +83,12 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     A = np.array([
-    ```
-
-    ```py
         [2, 1], # 2*x0 + x1 <= 6
-    ```
-
-    ```py
         [-1, -1] # -x0 - x1 <= -4
-    ```
-
-    ```py
     ])
-    ```
-
-    ```py
     b = np.array([6, -4])
-    ```
-
-    ```py
     x0_bounds = (-3, 14) # -3 <= x0 <= 14
-    ```
-
-    ```py
     x1_bounds = (2, 12)      # 2 <= x1 <= 12
-    ```
-
-    ```py
     c = np.array([1, 5])
     ```
 
@@ -117,9 +96,6 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     def func(x):
-    ```
-
-    ```py
         return np.tensordot(c, x, axes=1)
     ```
 
@@ -127,17 +103,8 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     fig = plt.figure()
-    ```
-
-    ```py
     ax = fig.add_subplot(projection="3d")
-    ```
-
-    ```py
     ax.set(xlabel="x0", ylabel="x1", zlabel="func")
-    ```
-
-    ```py
     ax.set_title("Values in Feasible region")
     ```
 
@@ -145,25 +112,10 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     X0 = np.linspace(*x0_bounds)
-    ```
-
-    ```py
     X1 = np.linspace(*x1_bounds)
-    ```
-
-    ```py
     x0, x1 = np.meshgrid(X0, X1)
-    ```
-
-    ```py
     z = func([x0, x1])
-    ```
-
-    ```py
     ax.plot_surface(x0, x1, z, cmap="gray",
-    ```
-
-    ```py
         vmax=100.0, alpha=0.3)
     ```
 
@@ -171,17 +123,8 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     Y = (b[0] - A[0, 0]*X0) / A[0, 1]
-    ```
-
-    ```py
     I = np.logical_and(Y >= x1_bounds[0], Y <= x1_bounds[1])
-    ```
-
-    ```py
     ax.plot(X0[I], Y[I], func([X0[I], Y[I]]), 
-    ```
-
-    ```py
         "k", lw=1.5, alpha=0.6)
     ```
 
@@ -189,17 +132,8 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     Y = (b[1] - A[1, 0]*X0) / A[1, 1]
-    ```
-
-    ```py
     I = np.logical_and(Y >= x1_bounds[0], Y <= x1_bounds[1])
-    ```
-
-    ```py
     ax.plot(X0[I], Y[I], func([X0[I], Y[I]]), 
-    ```
-
-    ```py
         "k", lw=1.5, alpha=0.6)
     ```
 
@@ -207,17 +141,8 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     B = np.tensordot(A, np.array([x0, x1]), axes=1)
-    ```
-
-    ```py
     II = np.logical_and(B[0, ...] <= b[0], B[1, ...] <= b[1])
-    ```
-
-    ```py
     ax.plot_trisurf(x0[II], x1[II], z[II], 
-    ```
-
-    ```py
         color="k", alpha=0.5)
     ```
 
@@ -233,13 +158,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     res = optimize.linprog(c, A_ub=A, b_ub=b,
-    ```
-
-    ```py
         bounds= (x0_bounds, x1_bounds))
-    ```
-
-    ```py
     print(res)
     ```
 
@@ -318,13 +237,7 @@ from scipy import optimize
 
     ```py
     def func(x):
-    ```
-
-    ```py
         return ((x[0] - 0.5)**2 + (
-    ```
-
-    ```py
             x[1] + 0.5)**2)*np.cos(0.5*x[0]*x[1])
     ```
 
@@ -332,13 +245,7 @@ from scipy import optimize
 
     ```py
     x_r = np.linspace(-1, 1)
-    ```
-
-    ```py
     y_r = np.linspace(-2, 2)
-    ```
-
-    ```py
     x, y = np.meshgrid(x_r, y_r)
     ```
 
@@ -352,21 +259,9 @@ from scipy import optimize
 
     ```py
     fig = plt.figure(tight_layout=True)
-    ```
-
-    ```py
     ax = fig.add_subplot(projection="3d")
-    ```
-
-    ```py
     ax.tick_params(axis="both", which="major", labelsize=9)
-    ```
-
-    ```py
     ax.set(xlabel="x", ylabel="y", zlabel="z")
-    ```
-
-    ```py
     ax.set_title("Objective function")
     ```
 
@@ -374,9 +269,6 @@ from scipy import optimize
 
     ```py
     ax.plot_surface(x, y, z, cmap="gray",
-    ```
-
-    ```py
         vmax=8.0, alpha=0.5)
     ```
 
@@ -384,9 +276,6 @@ from scipy import optimize
 
     ```py
     x0 = np.array([-0.5, 1.0])
-    ```
-
-    ```py
     ax.plot([x0[0]], [x0[1]], func(x0), "k*")
     ```
 
@@ -400,13 +289,7 @@ from scipy import optimize
 
     ```py
     result = optimize.minimize(
-    ```
-
-    ```py
         func, x0, tol=1e-6, method= "Nelder-Mead")
-    ```
-
-    ```py
     print(result)
     ```
 
@@ -474,13 +357,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
         xn = x0
-    ```
-
-    ```py
         previous = np.inf
-    ```
-
-    ```py
         grad_xn = grad(x0)
     ```
 
@@ -488,13 +365,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
         for i in range(max_iter):
-    ```
-
-    ```py
             if np.linalg.norm(xn - previous) < tol:
-    ```
-
-    ```py
                 break
     ```
 
@@ -508,9 +379,6 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
             previous = xn
-    ```
-
-    ```py
             xn = xn + 0.2*direction
     ```
 
@@ -518,9 +386,6 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
             grad_xn = grad(xn)
-    ```
-
-    ```py
             yield i, xn, func(xn), grad_xn
     ```
 
@@ -530,13 +395,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     def func(x):
-    ```
-
-    ```py
         return ((x[0] - 0.5)**2 + (
-    ```
-
-    ```py
             x[1] + 0.5)**2)*np.cos(0.5*x[0]*x[1])
     ```
 
@@ -544,13 +403,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     x_r = np.linspace(-1, 1)
-    ```
-
-    ```py
     y_r = np.linspace(-2, 2)
-    ```
-
-    ```py
     x, y = np.meshgrid(x_r, y_r)
     ```
 
@@ -564,33 +417,12 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     surf_fig = plt.figure(tight_layout=True)
-    ```
-
-    ```py
     surf_ax = surf_fig.add_subplot(projection="3d")
-    ```
-
-    ```py
     surf_ax.tick_params(axis="both", which="major",
-    ```
-
-    ```py
         labelsize=9)
-    ```
-
-    ```py
     surf_ax.set(xlabel="x", ylabel="y", zlabel="z")
-    ```
-
-    ```py
     surf_ax.set_title("Objective function")
-    ```
-
-    ```py
     surf_ax.plot_surface(x, y, z, cmap="gray", 
-    ```
-
-    ```py
         vmax=8.0, alpha=0.5)
     ```
 
@@ -598,9 +430,6 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     x0 = np.array([-0.8, 1.3])
-    ```
-
-    ```py
     surf_ax.plot([x0[0]], [x0[1]], func(x0), "k*")
     ```
 
@@ -616,33 +445,12 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     def grad(x):
-    ```
-
-    ```py
         c1 = x[0]**2 - x[0] + x[1]**2 + x[1] + 0.5
-    ```
-
-    ```py
         cos_t = np.cos(0.5*x[0]*x[1])
-    ```
-
-    ```py
         sin_t = np.sin(0.5*x[0]*x[1])
-    ```
-
-    ```py
         return np.array([
-    ```
-
-    ```py
             (2*x[0]-1)*cos_t - 0.5*x[1]*c1*sin_t,
-    ```
-
-    ```py
             (2*x[1]+1)*cos_t - 0.5*x[0]*c1*sin_t
-    ```
-
-    ```py
         ])
     ```
 
@@ -650,21 +458,9 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     cont_fig, cont_ax = plt.subplots()
-    ```
-
-    ```py
     cont_ax.set(xlabel="x", ylabel="y")
-    ```
-
-    ```py
     cont_ax.set_title("Contour plot with iterates")
-    ```
-
-    ```py
     cont_ax.contour(x, y, z, levels=25, cmap="gray",
-    ```
-
-    ```py
         vmax=8.0, opacity=0.6)
     ```
 
@@ -678,17 +474,8 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     xnm1 = x0
-    ```
-
-    ```py
     for i, xn, fxn, grad_xn in descend(func, x0, grad, bounds):
-    ```
-
-    ```py
         cont_ax.plot([xnm1[0], xn[0]], [xnm1[1], xn[1]],           	        "k*--")
-    ```
-
-    ```py
         xnm1, grad_xnm1 = xn, grad_xn
     ```
 
@@ -696,13 +483,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
     ```py
     print(f"iterations={i}")
-    ```
-
-    ```py
     print(f"min val at {xn}")
-    ```
-
-    ```py
     print(f"min func value = {fxn}")
     ```
 
@@ -820,17 +601,8 @@ from scipy.optimize import curve_fit
 
     ```py
     SIZE = 100
-    ```
-
-    ```py
     x_data = rng.uniform(-3.0, 3.0, size=SIZE)
-    ```
-
-    ```py
     noise = rng.normal(0.0, 0.8, size=SIZE)
-    ```
-
-    ```py
     y_data = 2.0*x_data**2 - 4*x_data + noise
     ```
 
@@ -838,17 +610,8 @@ from scipy.optimize import curve_fit
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.scatter(x_data, y_data)
-    ```
-
-    ```py
     ax.set(xlabel="x", ylabel="y",
-    ```
-
-    ```py
         title="Scatter plot of sample data")
     ```
 
@@ -862,9 +625,6 @@ from scipy.optimize import curve_fit
 
     ```py
     def func(x, a, b, c):
-    ```
-
-    ```py
         return a*x**2 + b*x + c
     ```
 
@@ -872,13 +632,7 @@ from scipy.optimize import curve_fit
 
     ```py
     coeffs, _ = curve_fit(func, x_data, y_data)
-    ```
-
-    ```py
     print(coeffs)
-    ```
-
-    ```py
     # [ 1.99611157 -3.97522213 0.04546998]
     ```
 
@@ -886,13 +640,7 @@ from scipy.optimize import curve_fit
 
     ```py
     x = np.linspace(-3.0, 3.0, SIZE)
-    ```
-
-    ```py
     y = func(x, coeffs[0], coeffs[1], coeffs[2])
-    ```
-
-    ```py
     ax.plot(x, y, "k--")
     ```
 
@@ -972,9 +720,6 @@ import nashpy as nash
 
     ```py
     you = np.array([[1, 3], [1, 4]])
-    ```
-
-    ```py
     colleague = np.array([[3, 2], [2, 2]])
     ```
 
@@ -988,17 +733,8 @@ import nashpy as nash
 
     ```py
     print(dilemma[[1, 0], [1, 0]])      # [1 3]
-    ```
-
-    ```py
     print(dilemma[[1, 0], [0, 1]])      # [3 2]
-    ```
-
-    ```py
     print(dilemma[[0, 1], [1, 0]])      # [1 2]
-    ```
-
-    ```py
     print(dilemma[[0, 1], [0, 1]])      # [4 2]
     ```
 
@@ -1049,21 +785,9 @@ import nashpy as nash
 
     ```py
     rps_p1 = np.array([
-    ```
-
-    ```py
         [ 0, -1, 1], # rock payoff
-    ```
-
-    ```py
         [ 1, 0, -1], # paper payoff
-    ```
-
-    ```py
         [-1, 1, 0] # scissors payoff
-    ```
-
-    ```py
     ])
     ```
 
@@ -1089,13 +813,7 @@ import nashpy as nash
 
     ```py
     for p1, p2 in equilibria:
-    ```
-
-    ```py
         print("Player 1", p1)
-    ```
-
-    ```py
         print("Player 2", p2)
     ```
 

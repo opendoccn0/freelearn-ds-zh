@@ -628,9 +628,6 @@ np.sqrt(metrics.mean_squared_error(y_test, y_pred)) # 166.95
 
     ```py
     average_bike_rental = bikes['count'].mean() average_bike_rental
-    ```
-
-    ```py
     # 191.57
     ```
 
@@ -640,13 +637,7 @@ np.sqrt(metrics.mean_squared_error(y_test, y_pred)) # 166.95
 
     ```py
     num_rows = bikes.shape[0] num_rows
-    ```
-
-    ```py
     # 10886
-    ```
-
-    ```py
     null_model_predictions = [average_bike_rental] * num_rows null_model_predictions
     ```
 
@@ -654,37 +645,13 @@ np.sqrt(metrics.mean_squared_error(y_test, y_pred)) # 166.95
 
     ```py
     [191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     ...
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824,
-    ```
-
-    ```py
     191.57413191254824]
     ```
 

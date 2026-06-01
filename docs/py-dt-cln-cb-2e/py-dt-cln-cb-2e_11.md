@@ -66,9 +66,6 @@ Our World in Data 提供了 COVID-19 公共使用数据，网址是[`ourworldind
     ...   'median_age','gdp_per_capita',
     ...   'hospital_beds_per_thousand','region']
     covidcases[dailyvars + totvars + demovars].head(2).T 
-    ```
-
-    ```py
      0               1
     casedate                        2020-03-01      2020-03-15
     new_cases                                1               6
@@ -89,17 +86,8 @@ Our World in Data 提供了 COVID-19 公共使用数据，网址是[`ourworldind
     ```py
     coviddaily = covidcases[['location'] + dailyvars]
     coviddaily.shape 
-    ```
-
-    ```py
     (36501, 4) 
-    ```
-
-    ```py
     coviddaily.head() 
-    ```
-
-    ```py
      location       casedate     new_cases     new_deaths
     0  Afghanistan     2020-03-01             1              0
     1  Afghanistan     2020-03-15             6              0
@@ -339,17 +327,8 @@ itemid
       drop_duplicates(['itemid']).\
       set_index(['itemid'])
     cmacollections.shape 
-    ```
-
-    ```py
     (986, 3) 
-    ```
-
-    ```py
     cmacollections.head() 
-    ```
-
-    ```py
      title  \
     itemid                                  
     75551                           Tulips  
@@ -370,9 +349,6 @@ itemid
 
     ```py
     cmacollections.loc[124733] 
-    ```
-
-    ```py
     title            Dead Blue Roller
     category              DR - German
     creation_date                1583
@@ -420,9 +396,6 @@ itemid
       drop_duplicates(['itemid','creator']).\
       set_index(['itemid'])
     cmacreators.loc[124733] 
-    ```
-
-    ```py
      creator        birth_year      death_year
     itemid                                                     
     124733     Hans Hoffmann (             1545            1592
@@ -468,17 +441,8 @@ itemid
       left_on=['itemid'], right_on=['itemid'], how='left')
     cmacollections.fillna({'creatorbornafter1950':'N'}, inplace=True)
     cmacollections.shape 
-    ```
-
-    ```py
     (986, 9) 
-    ```
-
-    ```py
     cmacollections.creatorbornafter1950.value_counts() 
-    ```
-
-    ```py
     creatorbornafter1950
     N    982
     Y      4
@@ -707,17 +671,8 @@ originalid
     workschool = \
       pd.merge(weeksworked, colenr, on=['originalid','year'], how="inner")
     workschool.shape 
-    ```
-
-    ```py
     (44920, 3) 
-    ```
-
-    ```py
     workschool.loc[[2,3]] 
-    ```
-
-    ```py
      year       weeksworked                colenr
     originalid                                        
     2           2017                52       1\. Not enrolled
@@ -771,9 +726,6 @@ originalid
        'colenroct19','colenroct20','colenroct21']
     nls97.loc[nls97.originalid.isin([2,3]),
       ['originalid'] + weeksworkedcols + colenrcols].T 
-    ```
-
-    ```py
     personid                     999406                151672
     originalid                        2                     3
     weeksworked17                    52                    52
@@ -942,9 +894,6 @@ weeksworkedmelted.loc[weeksworkedmelted.\
     ```py
     weeksworked = weeksworkedstacked.unstack()
     weeksworked.loc[[2,3]].T 
-    ```
-
-    ```py
     originalid          2       3
     weeksworked17      52      52
     weeksworked18      52      52

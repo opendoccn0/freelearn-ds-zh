@@ -124,57 +124,18 @@
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     import seaborn as sns
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     import statsmodels.api as sm
-    ```
-
-    ```py
     # data: Laptop spec data
-    ```
-
-    ```py
     data = pd.DataFrame([[6000, '4GB', '128GB', 3],
-    ```
-
-    ```py
                          [6000, '8GB', '512GB', 9],
-    ```
-
-    ```py
                          [8000, '4GB', '512GB', 5],
-    ```
-
-    ```py
                          [8000, '8GB', '128GB', 7],
-    ```
-
-    ```py
                          [6000, '4GB', '128GB', 4]],
-    ```
-
-    ```py
                         columns=['price', 'memory', 
-    ```
-
-    ```py
                                 'storage', 'score'])
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -188,13 +149,7 @@
 
     ```py
     X = data[[col for col in data.columns if col != 'score']]
-    ```
-
-    ```py
     y = data['score']
-    ```
-
-    ```py
     X.head()
     ```
 
@@ -208,9 +163,6 @@
 
     ```py
     X_dum = pd.get_dummies(X, columns=X.columns)
-    ```
-
-    ```py
     X_dum.head()
     ```
 
@@ -326,13 +278,7 @@ plt.show()
 
     ```py
     # Load data
-    ```
-
-    ```py
     conjoint_dat = pd.read_csv('/content/conjoint_data.csv')
-    ```
-
-    ```py
     conjoint_dat
     ```
 
@@ -346,9 +292,6 @@ plt.show()
 
     ```py
     conjoint_dat_dum = pd.get_dummies(conjoint_dat.iloc[:,:-1], columns = conjoint_dat.iloc[:,:-1].columns)
-    ```
-
-    ```py
     conjoint_dat_dum
     ```
 
@@ -362,13 +305,7 @@ plt.show()
 
     ```py
     main_effects_model_fit = sm.OLS(conjoint_dat['ranking'].astype(int), sm.add_constant(conjoint_dat_dum))
-    ```
-
-    ```py
     result = main_effects_model_fit.fit()
-    ```
-
-    ```py
     result.summary()
     ```
 
@@ -388,21 +325,9 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     data_res = pd.DataFrame({'name': result.params.keys(),
-    ```
-
-    ```py
                              'weight': result.params.values,
-    ```
-
-    ```py
                              'p_val': result.pvalues})
-    ```
-
-    ```py
     data_res = data_res[1:]
-    ```
-
-    ```py
     data_res
     ```
 
@@ -416,21 +341,9 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     xbar = np.arange(len(data_res['weight']))
-    ```
-
-    ```py
     plt.barh(xbar, data_res['weight'])
-    ```
-
-    ```py
     plt.yticks(xbar, labels=data_res['name'])
-    ```
-
-    ```py
     plt.xlabel('weight')
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -454,41 +367,14 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     from sklearn.preprocessing import StandardScaler
-    ```
-
-    ```py
     X = conjoint_dat_dum
-    ```
-
-    ```py
     y = conjoint_dat['ranking'].astype(int)
-    ```
-
-    ```py
     # The target variable will be normalized from a ranking to a 1 to 10 score
-    ```
-
-    ```py
     y = y.apply(lambda x: int(x/len(y)*10))
-    ```
-
-    ```py
     features = X.columns.values
-    ```
-
-    ```py
     scaler = StandardScaler()
-    ```
-
-    ```py
     scaler.fit(X)
-    ```
-
-    ```py
     X = pd.DataFrame(scaler.transform(X))
-    ```
-
-    ```py
     X.columns = features
     ```
 
@@ -510,33 +396,12 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     # Logistic Regression
-    ```
-
-    ```py
     from sklearn.model_selection import train_test_split
-    ```
-
-    ```py
     from sklearn.linear_model import LogisticRegression
-    ```
-
-    ```py
     from sklearn import metrics
-    ```
-
-    ```py
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.5, random_state=101)
-    ```
-
-    ```py
     # Running logistic regression model
-    ```
-
-    ```py
     model = LogisticRegression()
-    ```
-
-    ```py
     result = model.fit(X_train, y_train)
     ```
 
@@ -548,13 +413,7 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     prediction_test = model.predict(X_test)
-    ```
-
-    ```py
     # Print the prediction accuracy
-    ```
-
-    ```py
     print(metrics.mean_squared_error(y_test, prediction_test))
     ```
 
@@ -568,17 +427,8 @@ AIC 通常会寻找未发现的具有高维实际情况的模型。这表明 AIC
 
     ```py
     # To get the weights of all the variables
-    ```
-
-    ```py
     weights = pd.Series(model.coef_[0],
-    ```
-
-    ```py
                      index=X.columns.values)
-    ```
-
-    ```py
     print(weights.sort_values(ascending = False)[:10].plot(kind='bar'))
     ```
 

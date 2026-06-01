@@ -92,29 +92,11 @@ Google Analytics 将为您提供的最重要信息列在此处：
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     pd.options.display.max_rows = 20
-    ```
-
-    ```py
     pd.options.display.max_columns = 50
-    ```
-
-    ```py
     pd.options.display.precision = 2
-    ```
-
-    ```py
     df = pd.read_csv('google_analytics_clean_data.csv')
-    ```
-
-    ```py
     df["date"] = pd.to_datetime(df["date"], format="%Y%m%d") # seting the column as pandas datetime
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -197,13 +179,7 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     df['totals.transactionRevenue'] = np.log(df['totals.transactionRevenue'])
-    ```
-
-    ```py
     df['totals.transactionRevenue'].plot(figsize=(12,4))
     ```
 
@@ -229,17 +205,8 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     import matplotlib.pyplot as plt # visualization
-    ```
-
-    ```py
     data = df.groupby("fullVisitorId")["totals.transactionRevenue"].sum().reset_index()
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(12, 6))
-    ```
-
-    ```py
     fig =sns.scatterplot(x='fullVisitorId', y='totals.transactionRevenue',size=4,alpha=.8,color='red', data=data)
     ```
 
@@ -255,9 +222,6 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     top_50_customers = data.sort_values(['totals.transactionRevenue'],ascending=False).head(50)
-    ```
-
-    ```py
     top_50_customers['totals.transactionRevenue'].plot.bar(figsize=(15,6))
     ```
 
@@ -273,9 +237,6 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     global_countries = df['geoNetwork.country'].value_counts().head(20)
-    ```
-
-    ```py
     global_countries.plot.bar(figsize=(16,6))
     ```
 
@@ -291,13 +252,7 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     top_50_data = df[df.fullVisitorId.isin(top_50_customers.fullVisitorId)]
-    ```
-
-    ```py
     top_50_countries = top_50_data['geoNetwork.country'].value_counts()
-    ```
-
-    ```py
     top_50_countries.plot.bar(figsize=(12,6))
     ```
 
@@ -313,13 +268,7 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     zero_revenue_users = (data["totals.transactionRevenue"]==0).sum()
-    ```
-
-    ```py
     print("Number of unique customers with non-zero revenue: ", len(data)-zero_revenue_users, "and the ratio is: ", zero_revenue_users / len(data))
-    ```
-
-    ```py
     >>> Number of unique customers with non-zero revenue:  6876 and the ratio is:  0.9264536003080478
     ```
 
@@ -329,17 +278,8 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     const_cols = [c for c in df.columns if df[c].nunique(dropna=False)==1 ]
-    ```
-
-    ```py
     Const_cols
-    ```
-
-    ```py
     >>> ['socialEngagementType', 'totals.visits']
-    ```
-
-    ```py
     df = df.drop(const_cols, axis=1)
     ```
 
@@ -347,25 +287,10 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     drop_cols = ['sessionId','visitId','visitStartTime',
-    ```
-
-    ```py
     'geoNetwork.continent','geoNetwork.subContinent',
-    ```
-
-    ```py
     'geoNetwork.region','geoNetwork.metro',
-    ```
-
-    ```py
     'geoNetwork.city','geoNetwork.networkDomain']
-    ```
-
-    ```py
     df = df.drop(drop_cols, axis=1)
-    ```
-
-    ```py
     df.columns
     ```
 
@@ -431,33 +356,12 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     def groupby_mean(x):
-    ```
-
-    ```py
         return x.mean()
-    ```
-
-    ```py
     def groupby_count(x):
-    ```
-
-    ```py
         return x.count()
-    ```
-
-    ```py
     def purchase_duration(x):
-    ```
-
-    ```py
         return (x.max() - x.min()).days
-    ```
-
-    ```py
     def avg_frequency(x):
-    ```
-
-    ```py
         return (x.max() - x.min()).days/x.count()
     ```
 
@@ -471,17 +375,8 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     groupby_mean.__name__ = 'avg'
-    ```
-
-    ```py
     groupby_count.__name__ = 'count'
-    ```
-
-    ```py
     purchase_duration.__name__ = 'purchase_duration'
-    ```
-
-    ```py
     avg_frequency.__name__ = 'purchase_frequency'
     ```
 
@@ -489,17 +384,8 @@ sns.relplot(x='date', y='totals.transactionRevenue', data=df,kind='line',height=
 
     ```py
     summary_df = df.reset_index().groupby('fullVisitorId').agg({
-    ```
-
-    ```py
         'totals.transactionRevenue': [min, max, sum, groupby_mean, groupby_count],
-    ```
-
-    ```py
         'date': [min, max, purchase_duration, avg_frequency]
-    ```
-
-    ```py
     })
     ```
 
@@ -532,9 +418,6 @@ summary_df.describe()
 
     ```py
     summary_df = summary_df.loc[summary_
-    ```
-
-    ```py
           df['date_purchase_duration'] > 0]
     ```
 
@@ -549,37 +432,13 @@ summary_df.shape
 
     ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     ax = summary_df.groupby('totals.transactionrevenue_count').count()['totals.transactionrevenue_avg'][:20].plot(
-    ```
-
-    ```py
         kind='bar',
-    ```
-
-    ```py
         color='blue',
-    ```
-
-    ```py
         figsize=(12,7),
-    ```
-
-    ```py
         grid=True
-    ```
-
-    ```py
     )
-    ```
-
-    ```py
     ax.set_ylabel('count')
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -635,25 +494,10 @@ B2B 营销聚焦于目标，这时历史预测（通过历史数据预测我们�
 
     ```py
     from sklearn import model_selection, preprocessing, metrics
-    ```
-
-    ```py
     import lightgbm as lgb
-    ```
-
-    ```py
     # Impute 0 for missing target values
-    ```
-
-    ```py
     df["totals.transactionRevenue"].fillna(0, inplace=True)
-    ```
-
-    ```py
     y = df["totals.transactionRevenue"].values
-    ```
-
-    ```py
     id = df["fullVisitorId"].values
     ```
 
@@ -687,21 +531,9 @@ B2B 营销聚焦于目标，这时历史预测（通过历史数据预测我们�
 
     ```py
     for col in cat_cols:
-    ```
-
-    ```py
         print(col)
-    ```
-
-    ```py
         lbl = preprocessing.LabelEncoder()
-    ```
-
-    ```py
         lbl.fit(list(df[col].values.astype('str')))
-    ```
-
-    ```py
         df[col] = lbl.transform(list(df[col].values.astype('str')))
     ```
 
@@ -721,13 +553,7 @@ num_cols = ['totals.hits',
 
     ```py
     for col in num_cols:
-    ```
-
-    ```py
         print(col)
-    ```
-
-    ```py
         df[col] = df[col].astype(float)
     ```
 
@@ -735,13 +561,7 @@ num_cols = ['totals.hits',
 
     ```py
     import datetime
-    ```
-
-    ```py
     dev_df = df[df['date']<='2017-05-31']
-    ```
-
-    ```py
     val_df = df[df['date']>'2017-05-31']
     ```
 
@@ -749,9 +569,6 @@ num_cols = ['totals.hits',
 
     ```py
     dev_y = np.log1p(dev_df["totals.transactionRevenue"].values)
-    ```
-
-    ```py
     val_y = np.log1p(val_df["totals.transactionRevenue"].values)
     ```
 
@@ -759,9 +576,6 @@ num_cols = ['totals.hits',
 
     ```py
     dev_X = dev_df[cat_cols + num_cols]
-    ```
-
-    ```py
     val_X = val_df[cat_cols + num_cols]
     ```
 
@@ -791,77 +605,23 @@ LightGBM 的优点包括更快的训练速度和更高的效率：LightGBM 采�
 
     ```py
     def run_lgb(train_X, train_y, val_X, val_y):
-    ```
-
-    ```py
         params = {
-    ```
-
-    ```py
             "objective" : "regression",
-    ```
-
-    ```py
             "metric" : "rmse",
-    ```
-
-    ```py
             "num_leaves" : 50,
-    ```
-
-    ```py
             "learning_rate" : 0.1,
-    ```
-
-    ```py
             "bagging_fraction" : 0.7,
-    ```
-
-    ```py
             "feature_fraction" : 0.5,
-    ```
-
-    ```py
             "bagging_frequency" : 5,
-    ```
-
-    ```py
             "verbosity" : -1
-    ```
-
-    ```py
         }
-    ```
-
-    ```py
         lg_train = lgb.Dataset(train_X, label=train_y)
-    ```
-
-    ```py
         lg_val = lgb.Dataset(val_X, label=val_y)
-    ```
-
-    ```py
         model = lgb.train(params, lg_train , 1000, 
-    ```
-
-    ```py
         valid_sets=[lg_val ], early_stopping_rounds=100, 
-    ```
-
-    ```py
         verbose_eval=100)
-    ```
-
-    ```py
         pred_val_y = model.predict(val_X, 
-    ```
-
-    ```py
         num_iteration=model.best_iteration)
-    ```
-
-    ```py
         return model, pred_val_y
     ```
 

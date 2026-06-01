@@ -70,57 +70,18 @@
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     import datetime
-    ```
-
-    ```py
     import seaborn as sns
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     from matplotlib import colors
-    ```
-
-    ```py
     from matplotlib.colors import ListedColormap
-    ```
-
-    ```py
     from sklearn.preprocessing import LabelEncoder
-    ```
-
-    ```py
     from sklearn.preprocessing import StandardScaler
-    ```
-
-    ```py
     from sklearn.decomposition import PCA
-    ```
-
-    ```py
     from yellowbrick.cluster import KElbowVisualizer
-    ```
-
-    ```py
     from sklearn.cluster import KMeans
-    ```
-
-    ```py
     from mpl_toolkits.mplot3d import Axes3D
-    ```
-
-    ```py
     from sklearn.cluster import AgglomerativeClustering
     ```
 
@@ -128,13 +89,7 @@
 
     ```py
     pd.options.display.max_rows = 20
-    ```
-
-    ```py
     pd.options.display.max_columns = 50
-    ```
-
-    ```py
     pd.options.display.precision = 2
     ```
 
@@ -142,17 +97,8 @@
 
     ```py
     path = "data/marketing_campaign.csv"
-    ```
-
-    ```py
     data = pd.read_csv(path, sep="\t")
-    ```
-
-    ```py
     print("Data Shape", data.shape)
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -198,9 +144,6 @@
 
     ```py
     data = data.dropna()
-    ```
-
-    ```py
     print("Data Shape", data.shape)
     ```
 
@@ -214,9 +157,6 @@
 
     ```py
     str(data["Dt_Customer"].min()),str(data["Dt_Customer"].max())
-    ```
-
-    ```py
     >>>> ('2012-01-08 00:00:00', '2014-12-06 00:00:00')
     ```
 
@@ -224,9 +164,6 @@
 
     ```py
     data["Customer_For"] = data["Dt_Customer"]-data["Dt_Customer"].min()
-    ```
-
-    ```py
     data["Customer_For"] = data["Customer_For"].dt.days
     ```
 
@@ -278,9 +215,6 @@
 
     ```py
     data["Age"] = pd.to_datetime('today').year - 
-    ```
-
-    ```py
           data["Year_Birth"]
     ```
 
@@ -288,13 +222,7 @@
 
     ```py
     prod_cols = ["MntWines","MntFruits","MntMeatProducts",
-    ```
-
-    ```py
     "MntFishProducts","MntSweetProducts","MntGoldProds"]
-    ```
-
-    ```py
     data["Spent"] = data[prod_cols].sum(axis=1)
     ```
 
@@ -302,33 +230,12 @@
 
     ```py
     marital_status_dict= {"Married":"Partner",
-    ```
-
-    ```py
                           "Together":"Partner",
-    ```
-
-    ```py
                           "Absurd":"Alone",
-    ```
-
-    ```py
                           "Widow":"Alone",
-    ```
-
-    ```py
                           "YOLO":"Alone",
-    ```
-
-    ```py
                           "Divorced":"Alone",
-    ```
-
-    ```py
                           "Single":"Alone",}
-    ```
-
-    ```py
     data["Living_With"] = data["Marital_Status"].replace(marital_status_dict)
     ```
 
@@ -354,9 +261,6 @@
 
     ```py
     edu_dict = {"Basic":"Undergraduate","2n Cycle":"Undergraduate", "Graduation":"Graduate", "Master":"Postgraduate", "PhD":"Postgraduate"}
-    ```
-
-    ```py
     data["Ed_level"]=data["Education"].replace(edu_dict)
     ```
 
@@ -364,29 +268,11 @@
 
     ```py
     col_rename_dict = {"MntWines": "Wines",
-    ```
-
-    ```py
                        "MntFruits":"Fruits",
-    ```
-
-    ```py
                        "MntMeatProducts":"Meat",
-    ```
-
-    ```py
                        "MntFishProducts":"Fish",
-    ```
-
-    ```py
                        "MntSweetProducts":"Sweets",
-    ```
-
-    ```py
                        "MntGoldProds":"Gold"}
-    ```
-
-    ```py
     data = data.rename(columns=col_rename_dict)
     ```
 
@@ -394,17 +280,8 @@
 
     ```py
     to_drop = ["Marital_Status", "Dt_Customer", 
-    ```
-
-    ```py
           "Z_CostContact", "Z_Revenue", "Year_Birth", "ID"]
-    ```
-
-    ```py
     data = data.drop(to_drop, axis=1)
-    ```
-
-    ```py
     data.describe()
     ```
 
@@ -436,21 +313,9 @@ Figure 8.6: Age data
 
     ```py
     prev_len = len(data)
-    ```
-
-    ```py
     data = data[(data["Age"]<99)]
-    ```
-
-    ```py
     data = data[(data["Income"]<150000)]
-    ```
-
-    ```py
     new_len = prev_len - len(data)
-    ```
-
-    ```py
     print('Removed outliers:',new_len)
     ```
 
@@ -498,25 +363,10 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     df_corr = data.corr()
-    ```
-
-    ```py
     mask = np.triu(np.ones_like(df_corr, dtype=bool))
-    ```
-
-    ```py
     df_corr = df_corr.mask(mask).round(3)
-    ```
-
-    ```py
     fig, ax = plt.subplots(figsize=(16,16))
-    ```
-
-    ```py
     cmap = colors.ListedColormap(["#682F2F", "#9E726F", "#D6B2B1", "#B9C0C9", "#9F8A78", "#F3AB60"])
-    ```
-
-    ```py
     sns.heatmap(df_corr, cmap=cmap,annot=True,ax=ax)
     ```
 
@@ -556,9 +406,6 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     object_cols = [c for c in data.columns if data[c].dtypes == 'object']
-    ```
-
-    ```py
     print("Categorical variables in the dataset:", object_cols)
     ```
 
@@ -566,13 +413,7 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     LE = LabelEncoder()
-    ```
-
-    ```py
     for i in object_cols:
-    ```
-
-    ```py
         data[i]=data[[i]].apply(LE.fit_transform)
     ```
 
@@ -580,13 +421,7 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     scaled_ds = data.copy()
-    ```
-
-    ```py
     cols_del = ['AcceptedCmp3', 'AcceptedCmp4', 'AcceptedCmp5', 'AcceptedCmp1','AcceptedCmp2', 'Complain', 'Response']
-    ```
-
-    ```py
     scaled_ds = scaled_ds.drop(cols_del, axis=1)
     ```
 
@@ -594,17 +429,8 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     scaler = StandardScaler()
-    ```
-
-    ```py
     scaler.fit(scaled_ds)
-    ```
-
-    ```py
     scaled_ds = pd.DataFrame(scaler.transform(
-    ```
-
-    ```py
           scaled_ds),columns= scaled_ds.columns )
     ```
 
@@ -628,17 +454,8 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     pca = PCA(n_components=3)
-    ```
-
-    ```py
     PCA_ds = pca.fit_transform(scaled_ds)
-    ```
-
-    ```py
     PCA_ds = pd.DataFrame(PCA_ds, columns=([
-    ```
-
-    ```py
           "component_one","component_two", "component_three"]))
     ```
 
@@ -646,9 +463,6 @@ data["Income"].plot.hist(figsize=(12,6))
 
     ```py
     print(pca.explained_variance_ratio_)
-    ```
-
-    ```py
     >>>>[0.35092717 0.12336458 0.06470715]
     ```
 
@@ -663,29 +477,11 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     x,y,z=PCA_ds["component_one"],PCA_ds[
-    ```
-
-    ```py
           "component_two"],PCA_ds["component_three"]
-    ```
-
-    ```py
     fig = plt.figure(figsize=(10,8))
-    ```
-
-    ```py
     ax = fig.add_subplot(111, projection="3d")
-    ```
-
-    ```py
     ax.scatter(x,y,z, c="maroon", marker="o" )
-    ```
-
-    ```py
     ax.set_title("A 3D Projection Of Data In The Reduced Dimension")
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -715,17 +511,8 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     fig = plt.figure(figsize=(12,8))
-    ```
-
-    ```py
     elbow = KElbowVisualizer(KMeans(), k=(2,12), metric='distortion') # distortion: mean sum of squared distances to centers
-    ```
-
-    ```py
     elbow.fit(PCA_ds)
-    ```
-
-    ```py
     elbow.show()
     ```
 
@@ -739,17 +526,8 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     AC = AgglomerativeClustering(n_clusters=4)
-    ```
-
-    ```py
     # fit model and predict clusters
-    ```
-
-    ```py
     yhat_AC = AC.fit_predict(PCA_ds)
-    ```
-
-    ```py
     PCA_ds["Clusters"] = yhat_AC
     ```
 
@@ -763,29 +541,11 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     classes = [0,1,2,3]
-    ```
-
-    ```py
     values = PCA_ds["Clusters"]
-    ```
-
-    ```py
     colors = ListedColormap(['red','blue','green','orange'])
-    ```
-
-    ```py
     fig = plt.figure(figsize=(10,8))
-    ```
-
-    ```py
     ax = plt.subplot(projection='3d')
-    ```
-
-    ```py
     scatter = ax.scatter(x, y,z, c=values, cmap=colors)
-    ```
-
-    ```py
     plt.legend(handles=scatter.legend_elements()[0], labels=classes)
     ```
 
@@ -809,17 +569,8 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     cluster_count = PCA_ds["Clusters"].value_counts().reset_index()
-    ```
-
-    ```py
     cluster_count.columns  = ['cluster','count']
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     fig = sns.barplot(x="cluster", y="count", palette=['red','blue','green','orange'],data=cluster_count)
     ```
 
@@ -833,21 +584,9 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     f, ax = plt.subplots(figsize=(12, 8))
-    ```
-
-    ```py
     pl = sns.scatterplot(data = data,x=data["Spent"], y=data["Income"],hue=data["Clusters"], palette= colors)
-    ```
-
-    ```py
     pl.set_title("Cluster vs Income And Spending")
-    ```
-
-    ```py
     plt.legend()
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -869,13 +608,7 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     f, ax = plt.subplots(figsize=(12,6))
-    ```
-
-    ```py
     sample = data.sample(750)
-    ```
-
-    ```py
     pl = sns.swarmplot(x=sample["Clusters"], y=sample["Spent"], color= "red", alpha=0.8 ,size=3)
     ```
 
@@ -889,9 +622,6 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     f, ax = plt.subplots(figsize=(12, 6))
-    ```
-
-    ```py
     pl = sns.boxenplot(x=data["Clusters"], y=data["Spent"], palette=['red','blue','green','orange'])
     ```
 
@@ -911,21 +641,9 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     pl = sns.countplot(x=data["TotalProm "],hue=data["Clusters"], palette= ['red','blue','green','orange'])
-    ```
-
-    ```py
     pl.set_title("Total Promotions vs Cluster")
-    ```
-
-    ```py
     pl.set_xlabel("Cluster")
-    ```
-
-    ```py
     pl.set_ylabel("Count")
     ```
 
@@ -939,13 +657,7 @@ print('Total explained variance',sum(pca.explained_variance_ratio_))
 
     ```py
     f, ax = plt.subplots(figsize=(12, 6))
-    ```
-
-    ```py
     pl = sns.boxenplot(y=data["NumDealsPurchases"],x=data["Clusters"], palette= ['red','blue','green','orange'])
-    ```
-
-    ```py
     pl.set_title("Purchased Deals")
     ```
 

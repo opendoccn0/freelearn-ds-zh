@@ -331,9 +331,6 @@ rowlist[0:5]
     ```py
     ltbrazilavgs = pd.DataFrame(rowlist)
     ltbrazilavgs.head() 
-    ```
-
-    ```py
      station      avgtemp      stationcnt
     0                ALTAMIRA           28              12
     1      ALTA_FLORESTA_AERO           32               9
@@ -384,9 +381,6 @@ rowlist[0:5]
     ```py
     countrytots = coviddaily.groupby(['location'])
     type(countrytots) 
-    ```
-
-    ```py
     <class 'pandas.core.groupby.generic.DataFrameGroupBy'> 
     ```
 
@@ -419,9 +413,6 @@ Andorra                      0
 
     ```py
     countrytots.last().iloc[0:5, 0:5] 
-    ```
-
-    ```py
      iso_code       casedate     continent      new_cases  \
     location                                                 
     Afghanistan         AFG     2024-02-04          Asia            210  
@@ -436,13 +427,7 @@ Andorra                      0
     Algeria                      0 
     American Samoa               0 
     Andorra                      0 
-    ```
-
-    ```py
     type(countrytots.last()) 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'> 
     ```
 
@@ -450,9 +435,6 @@ Andorra                      0
 
     ```py
     countrytots.get_group(('Zimbabwe')).iloc[0:5, 0:5] 
-    ```
-
-    ```py
      iso_code       casedate      location     continent      new_cases
     36305 ZWE     2020-03-22      Zimbabwe        Africa              2
     36306 ZWE     2020-03-29      Zimbabwe        Africa              5
@@ -491,9 +473,6 @@ for name, group in countrytots:
 
     ```py
     countrytots.size() 
-    ```
-
-    ```py
     location
     Afghanistan              205
     Albania                  175
@@ -512,9 +491,6 @@ for name, group in countrytots:
 
     ```py
     countrytots.new_cases.describe().head(3).T 
-    ```
-
-    ```py
     location      Afghanistan      Albania      Algeria
     count                 205          175          189
     mean                1,129        1,914        1,439
@@ -524,13 +500,7 @@ for name, group in countrytots:
     50%                   432          522          723
     75%                 1,106        3,280        1,754
     max                12,314       15,405       14,774 
-    ```
-
-    ```py
     countrytots.new_cases.sum().head() 
-    ```
-
-    ```py
     location
     Afghanistan          231,539
     Albania              334,863
@@ -584,9 +554,6 @@ pandas 的`groupby` DataFrame 非常强大且易于使用。*步骤 8*展示了�
 
     ```py
     nls97.iloc[:,0:7].info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 8984 entries, 135335 to 713757
     Data columns (total 7 columns):
@@ -611,9 +578,6 @@ pandas 的`groupby` DataFrame 非常强大且易于使用。*步骤 8*展示了�
     ...   print(col, nls97[col].value_counts().\
     ...     sort_index(), sep="\n\n", end="\n\n\n")
     ... 
-    ```
-
-    ```py
     gender
     Female    4385
     Male      4599
@@ -643,9 +607,6 @@ pandas 的`groupby` DataFrame 非常强大且易于使用。*步骤 8*展示了�
     contvars = ['satmath','satverbal',
     ...   'weeksworked06','gpaoverall','childathome']
     nls97[contvars].describe() 
-    ```
-
-    ```py
      satmath   satverbal   weeksworked06   gpaoverall    childathome
     count     1,407       1,406           8,419        6,004          4,791
     mean        501         500              38          282              2
@@ -769,9 +730,6 @@ Male   0\. None              180     222    400     65
     ...  'max','std'], 'childathome':['count', 'mean',
     ...  'max', 'std']}
     nls97.groupby(['highestdegree']).agg(aggdict) 
-    ```
-
-    ```py
      weeksworked06                 \
                             count  mean   max    std  
     highestdegree                                 
@@ -794,13 +752,7 @@ Male   0\. None              180     222    400     65
     5\. Masters              379    1.9   6.0   0.9 
     6\. PhD                   33    1.9   3.0   0.8 
     7\. Professional          60    1.8   4.0   0.8 
-    ```
-
-    ```py
     nls97.groupby(['maritalstatus']).agg(aggdict) 
-    ```
-
-    ```py
      weeksworked06                 \
                           count   mean    max    std  
     maritalstatus                               
@@ -966,9 +918,6 @@ Name: weeksworked06, dtype: float64
     ```py
     nls97.groupby(['highestdegree'])['weeksworked06'].\
       apply(gettots).reset_index() 
-    ```
-
-    ```py
      highestdegree   level_1    weeksworked06
     0           0\. None       qr1                5
     1           0\. None       med               35
@@ -1092,9 +1041,6 @@ memory usage: 320.0+ bytes
       'new_cases','new_deaths']]. \
       set_index(['location','casedate']). \
       sample(10, random_state=1) 
-    ```
-
-    ```py
      new_cases  \
     location                 casedate               
     Andorra                  2020-03-15           1  
@@ -1130,9 +1076,6 @@ memory usage: 320.0+ bytes
       [['new_cases','new_deaths']].\
       sum()
     coviddailytotals.head(10) 
-    ```
-
-    ```py
      casedate  new_cases  new_deaths
     0 2023-02-05  1,385,583      69,679
     1 2023-02-12  1,247,389      10,105
@@ -1150,9 +1093,6 @@ memory usage: 320.0+ bytes
 
     ```py
     ltbrazil.head(2).T 
-    ```
-
-    ```py
      0                1
     locationid           BR000082400      BR000082704
     year                        2023             2023
@@ -1231,9 +1171,6 @@ ltbrazilavgs.head(10)
       values=['new_cases','new_deaths'], index='casedate',
       aggfunc='sum')
     coviddailytotals.head(10) 
-    ```
-
-    ```py
      new_cases  new_deaths
     casedate                        
     2023-02-05  1,385,583      69,679
@@ -1257,9 +1194,6 @@ ltbrazilavgs.head(10)
       aggfunc={'latabs':'first','elevation':'first',
       'temperature':'mean'})
     ltbrazilavgs.head(10) 
-    ```
-
-    ```py
      elevation  latabs  temperature
     station                                           
     ALTAMIRA                   112       3           28

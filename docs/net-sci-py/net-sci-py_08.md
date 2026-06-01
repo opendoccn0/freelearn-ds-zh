@@ -225,9 +225,6 @@ sorted(ego_1.nodes)
 
     ```py
     len(ego_1.nodes)
-    ```
-
-    ```py
     36
     ```
 
@@ -237,9 +234,6 @@ sorted(ego_1.nodes)
 
     ```py
     nx.info(ego_1)
-    ```
-
-    ```py
     Graph with 36 nodes and 76 edges'
     ```
 

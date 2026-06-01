@@ -79,13 +79,7 @@ def h(x):
 
     ```py
     y1 = f(x)  # evaluate f on the x points
-    ```
-
-    ```py
     y2 = g(x)  # evaluate g on the x points
-    ```
-
-    ```py
     y3 = h(x)  # evaluate h on the x points
     ```
 
@@ -255,13 +249,7 @@ iterates, errors = generate_newton_iters(2.0, 5)
 
     ```py
     fig, (ax1, ax2) = plt.subplots(1, 2, 
-    ```
-
-    ```py
     tight_layout=True) 
-    ```
-
-    ```py
     #1 row, 2 columns
     ```
 
@@ -269,17 +257,8 @@ iterates, errors = generate_newton_iters(2.0, 5)
 
     ```py
     ax1.plot(iterates, "kx")
-    ```
-
-    ```py
     ax1.set_title("Iterates")
-    ```
-
-    ```py
     ax1.set_xlabel("$i$", usetex=True)
-    ```
-
-    ```py
     ax1.set_ylabel("$x_i$", usetex=True)
     ```
 
@@ -287,17 +266,8 @@ iterates, errors = generate_newton_iters(2.0, 5)
 
     ```py
     ax2.semilogy(errors, "kx") # plot y on logarithmic scale
-    ```
-
-    ```py
     ax2.set_title("Error")
-    ```
-
-    ```py
     ax2.set_xlabel("$i$", usetex=True)
-    ```
-
-    ```py
     ax2.set_ylabel("Error")
     ```
 
@@ -431,21 +401,9 @@ y = x*x
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.plot(x, y)
-    ```
-
-    ```py
     ax.set_title("Graph of $y = x²$", usetex=True)
-    ```
-
-    ```py
     ax.set_xlabel("$x$", usetex=True)
-    ```
-
-    ```py
     ax.set_ylabel("$y$", usetex=True)
     ```
 
@@ -491,9 +449,6 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     X = np.linspace(-5, 5)
-    ```
-
-    ```py
     Y = np.linspace(-5, 5)
     ```
 
@@ -507,13 +462,7 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     z = np.exp(-((grid_x-2.)**2 + (
-    ```
-
-    ```py
         grid_y-3.)**2)/4) -  np.exp(-(
-    ```
-
-    ```py
         (grid_x+3.)**2 + (grid_y+2.)**2)/3)
     ```
 
@@ -527,13 +476,7 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     fig = plt.figure()
-    ```
-
-    ```py
     # declare 3d plot
-    ```
-
-    ```py
     ax = fig.add_subplot(projection="3d")
     ```
 
@@ -547,17 +490,8 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     ax.set_xlabel("x")
-    ```
-
-    ```py
     ax.set_ylabel("y")
-    ```
-
-    ```py
     ax.set_zlabel("z")
-    ```
-
-    ```py
     ax.set_title("Graph of the function f(x, y)")
     ```
 
@@ -571,21 +505,9 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     fig = plt.figure()  # Force a new figure
-    ```
-
-    ```py
     plt.contour(grid_x, grid_y, z, cmap="gray")
-    ```
-
-    ```py
     plt.title("Contours of f(x, y)")
-    ```
-
-    ```py
     plt.xlabel("x")
-    ```
-
-    ```py
     plt.ylabel("y")
     ```
 
@@ -611,41 +533,14 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     x = np.array([ 0.19, -0.82, 0.8 , 0.95, 0.46, 0.71,
-    ```
-
-    ```py
           -0.86, -0.55,   0.75,-0.98, 0.55, -0.17, -0.89,
-    ```
-
-    ```py
                 -0.4 , 0.48, -0.09, 1., -0.03, -0.87, -0.43])
-    ```
-
-    ```py
     y = np.array([-0.25, -0.71, -0.88, 0.55, -0.88, 0.23,
-    ```
-
-    ```py
             0.18,-0.06, 0.95, 0.04, -0.59, -0.21, 0.14, 0.94,
-    ```
-
-    ```py
                   0.51, 0.47, 0.79, 0.33, -0.85, 0.19])
-    ```
-
-    ```py
     z = np.array([-0.04, 0.44, -0.53, 0.4, -0.31,
-    ```
-
-    ```py
         0.13,-0.12, 0.03, 0.53, -0.03, -0.25, 0.03, 
-    ```
-
-    ```py
         -0.1 ,-0.29, 0.19, -0.03, 0.58, -0.01, 0.55, 
-    ```
-
-    ```py
         -0.06])
     ```
 
@@ -653,29 +548,11 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     fig = plt.figure(tight_layout=True)  # force new figure
-    ```
-
-    ```py
     ax1 = fig.add_subplot(1, 2, 1, projection="3d")  # 3d axes
-    ```
-
-    ```py
     ax1.plot_trisurf(x, y, z)
-    ```
-
-    ```py
     ax1.set_xlabel("x")
-    ```
-
-    ```py
     ax1.set_ylabel("y")
-    ```
-
-    ```py
     ax1.set_zlabel("z")
-    ```
-
-    ```py
     ax1.set_title("Approximate surface")
     ```
 
@@ -683,21 +560,9 @@ Matplotlib 还可以以多种方式绘制三维数据。显示这类数据的两
 
     ```py
     ax2 = fig.add_subplot(1, 2, 2)  # 2d axes
-    ```
-
-    ```py
     ax2.tricontour(x, y, z)
-    ```
-
-    ```py
     ax2.set_xlabel("x")
-    ```
-
-    ```py
     ax2.set_ylabel("y")
-    ```
-
-    ```py
     ax2.set_title("Approximate contours")
     ```
 

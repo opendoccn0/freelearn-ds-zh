@@ -178,9 +178,6 @@ for word in words_in_tweet: # for each word in list
 
     ```py
     THIS TWEET IS ABOUT $TWTR
-    ```
-
-    ```py
     THIS TWEET IS ABOUT $AAPL
     ```
 

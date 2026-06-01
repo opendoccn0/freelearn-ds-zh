@@ -66,21 +66,9 @@
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     import seaborn as sns
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     import os
     ```
 
@@ -88,25 +76,10 @@
 
     ```py
     pd.options.display.max_rows = 20
-    ```
-
-    ```py
     pd.options.display.max_columns = 50
-    ```
-
-    ```py
     pd.options.display.precision = 2
-    ```
-
-    ```py
     path = 'customer_churn.csv'
-    ```
-
-    ```py
     data = pd.read_csv(path)
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -156,9 +129,6 @@ data.info()
 
     ```py
     object_cols = [c for c in data.drop(['customerID'],axis=1).columns if data[c].dtype=='O']
-    ```
-
-    ```py
     object_cols
     ```
 
@@ -166,41 +136,14 @@ data.info()
 
     ```py
     yn_cols = []
-    ```
-
-    ```py
     # Iterate over the column names
-    ```
-
-    ```py
     For c in object_cols:
-    ```
-
-    ```py
       # count the unique values by accessing the column
-    ```
-
-    ```py
       val_counts = data[c].value_counts()
-    ```
-
-    ```py
       # If the count of unique values is equal to two, we assume that it's a Yes/No column
-    ```
-
-    ```py
       if len(val_counts.index)==2 and all(val_counts.index.isin(['No', 'Yes'])):
-    ```
-
-    ```py
         print(c)
-    ```
-
-    ```py
         print(data[c].value_counts().to_string())
-    ```
-
-    ```py
         yn_cols.append(c)
     ```
 
@@ -208,17 +151,8 @@ data.info()
 
     ```py
     # Iterate over the yes/no column names
-    ```
-
-    ```py
     for c in yn_cols:
-    ```
-
-    ```py
       # Normalize the column values by lowering them and mapping them to new values.
-    ```
-
-    ```py
       data[c] = data[c].str.lower().map({'yes': 1, 'no': 0})
     ```
 
@@ -248,29 +182,11 @@ data.describe()
 
     ```py
     import seaborn as sns
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     pl = sns.countplot(x=data["InternetService"],hue=data["Churn"])
-    ```
-
-    ```py
     pl.set_title("InternetService vs Churn")
-    ```
-
-    ```py
     pl.set_xlabel("InternetService")
-    ```
-
-    ```py
     pl.set_ylabel("Count")
     ```
 
@@ -284,21 +200,9 @@ data.describe()
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     pl = sns.countplot(x=data["MultipleLines"],hue=data["Churn"])
-    ```
-
-    ```py
     pl.set_title("MultipleLines vs Churn")
-    ```
-
-    ```py
     pl.set_xlabel("MultipleLines")
-    ```
-
-    ```py
     pl.set_ylabel("Count")
     ```
 
@@ -312,21 +216,9 @@ data.describe()
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     pl = sns.countplot(x=data["Contract"],hue=data["Churn"])
-    ```
-
-    ```py
     pl.set_title("Contract vs Churn")
-    ```
-
-    ```py
     pl.set_xlabel("Contract")
-    ```
-
-    ```py
     pl.set_ylabel("Count")
     ```
 
@@ -342,21 +234,9 @@ data.describe()
 
     ```py
     f, ax = plt.subplots(figsize=(10, 6))
-    ```
-
-    ```py
     pl = sns.countplot(x=data["PaymentMethod"],hue=data["Churn"])
-    ```
-
-    ```py
     pl.set_title("PaymentMethod vs Churn")
-    ```
-
-    ```py
     pl.set_xlabel("PaymentMethod")
-    ```
-
-    ```py
     pl.set_ylabel("Count")
     ```
 
@@ -390,9 +270,6 @@ data.describe()
 
     ```py
     object_cols = [c for c in data.drop(['customerID'],axis=1).columns if data[c].dtype=='O']
-    ```
-
-    ```py
     object_cols
     ```
 
@@ -400,13 +277,7 @@ data.describe()
 
     ```py
     df_dummies = pd.get_dummies(data[object_cols])
-    ```
-
-    ```py
     data = pd.concat([data.drop(object_cols+['Churn'],axis=1),df_dummies,data[['Churn']]],axis=1)
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -422,29 +293,11 @@ data.describe()
 
     ```py
     import numpy as np
-    ```
-
-    ```py
     from matplotlib import colors
-    ```
-
-    ```py
     df_corr = data.corr()
-    ```
-
-    ```py
     mask = np.triu(np.ones_like(df_corr, dtype=bool))
-    ```
-
-    ```py
     df_corr = df_corr.mask(mask).round(2)
-    ```
-
-    ```py
     fig, ax = plt.subplots(figsize=(25,25))
-    ```
-
-    ```py
     sns.heatmap(df_corr, annot=True,ax=ax)
     ```
 
@@ -460,9 +313,6 @@ data.describe()
 
     ```py
     churn_corr = data.corr()['Churn'].sort_values(ascending = False)
-    ```
-
-    ```py
     churn_corr.plot(kind='bar',figsize=(20,8))
     ```
 
@@ -482,29 +332,11 @@ data.describe()
 
     ```py
     from sklearn.preprocessing import MinMaxScaler
-    ```
-
-    ```py
     y = data['Churn'].values
-    ```
-
-    ```py
     x = data.drop(columns = ['customerID','Churn']).fillna(0)
-    ```
-
-    ```py
     scaler = MinMaxScaler(feature_range = (0,1))
-    ```
-
-    ```py
     x_scaled = scaler.fit_transform(x)
-    ```
-
-    ```py
     x_scaled = pd.DataFrame(x_scaled,columns=x.columns)
-    ```
-
-    ```py
     x_scaled.head()
     ```
 
@@ -520,33 +352,12 @@ data.describe()
 
     ```py
     from sklearn.model_selection import train_test_split
-    ```
-
-    ```py
     from sklearn.linear_model import LogisticRegression
-    ```
-
-    ```py
     from sklearn import metrics
-    ```
-
-    ```py
     x_train, x_test, y_train, y_test = train_test_split(
-    ```
-
-    ```py
           x_scaled, y, test_size=0.3, random_state=101)
-    ```
-
-    ```py
     model = LogisticRegression()
-    ```
-
-    ```py
     result = model.fit(x_train, y_train)
-    ```
-
-    ```py
     preds_lr = model.predict(x_test)
     ```
 
@@ -566,9 +377,6 @@ print(metrics.accuracy_score(y_test, preds_lr))
 
     ```py
     weights = pd.Series(model.coef_[0],index=x_scaled.columns)
-    ```
-
-    ```py
     pd.concat([weights.head(10),weights.tail(10)]).sort_values(ascending = False).plot(kind='bar',figsize=(16,6))
     ```
 
@@ -584,9 +392,6 @@ print(metrics.accuracy_score(y_test, preds_lr))
 
     ```py
     from sklearn.metrics import classification_report, confusion_matrix
-    ```
-
-    ```py
     print(confusion_matrix(y_test,preds_lr))
     ```
 
@@ -610,9 +415,6 @@ model_rf.fit(x_train, y_train)
 
     ```py
     preds_rfc = model_rf.predict(x_test)
-    ```
-
-    ```py
     print(metrics.accuracy_score(y_test, preds_rfc))
     ```
 
@@ -626,13 +428,7 @@ model_rf.fit(x_train, y_train)
 
     ```py
     importances = model_rf.feature_importances_
-    ```
-
-    ```py
     weights_rf = pd.Series(importances,index=x_scaled.columns)
-    ```
-
-    ```py
     pd.concat([weights_rf.head(10),weights.tail(10)]).sort_values(ascending = False).plot(kind='bar',figsize=(16,6))
     ```
 
@@ -658,21 +454,9 @@ print(confusion_matrix(y_test,preds_rfc))
 
     ```py
     from sklearn.svm import SVC
-    ```
-
-    ```py
     model_svm = SVC(kernel='linear')
-    ```
-
-    ```py
     model_svm.fit(x_train,y_train)
-    ```
-
-    ```py
     preds_svm = model_svm.predict(x_test)
-    ```
-
-    ```py
     metrics.accuracy_score(y_test, preds_svm)
     ```
 

@@ -88,25 +88,10 @@ rng = default_rng(12345)
 
     ```py
     x = np.linspace(0, 5, 25)
-    ```
-
-    ```py
     rng.shuffle(x)
-    ```
-
-    ```py
     trend = 2.0
-    ```
-
-    ```py
     shift = 5.0
-    ```
-
-    ```py
     y1 = trend*x + shift + rng.normal(0, 0.5, size=25)
-    ```
-
-    ```py
     y2 = trend*x + shift + rng.normal(0, 5, size=25)
     ```
 
@@ -114,37 +99,13 @@ rng = default_rng(12345)
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.scatter(x, y1, c="k", marker="x",
-    ```
-
-    ```py
         label="Good correlation")
-    ```
-
-    ```py
     ax.scatter(x, y2, c="k", marker="o",
-    ```
-
-    ```py
         label="Bad correlation")
-    ```
-
-    ```py
     ax.legend()
-    ```
-
-    ```py
     ax.set_xlabel("X"),
-    ```
-
-    ```py
     ax.set_ylabel("Y")
-    ```
-
-    ```py
     ax.set_title("Scatter plot of data with best fit lines")
     ```
 
@@ -158,9 +119,6 @@ rng = default_rng(12345)
 
     ```py
     model1 = sm.OLS(y1, pred_x).fit()
-    ```
-
-    ```py
     print(model1.summary())
     ```
 
@@ -168,9 +126,6 @@ rng = default_rng(12345)
 
     ```py
     model2 = sm.OLS(y2, pred_x).fit()
-    ```
-
-    ```py
     print(model2.summary())
     ```
 
@@ -184,9 +139,6 @@ rng = default_rng(12345)
 
     ```py
     model_y1 = model1.predict(model_x)
-    ```
-
-    ```py
     model_y2 = model2.predict(model_x)
     ```
 
@@ -194,9 +146,6 @@ rng = default_rng(12345)
 
     ```py
     ax.plot(model_x[:, 1], model_y1, 'k')
-    ```
-
-    ```py
     ax.plot(model_x[:, 1], model_y2, 'k--')
     ```
 
@@ -285,25 +234,10 @@ import statsmodels.api as sm
 
     ```py
     p_vars = pd.DataFrame({
-    ```
-
-    ```py
         "const": np.ones((100,)),
-    ```
-
-    ```py
         "X1": rng.uniform(0, 15, size=100),
-    ```
-
-    ```py
         "X2": rng.uniform(0, 25, size=100),
-    ```
-
-    ```py
         "X3": rng.uniform(5, 25, size=100)
-    ```
-
-    ```py
     })
     ```
 
@@ -311,9 +245,6 @@ import statsmodels.api as sm
 
     ```py
     residuals = rng.normal(0.0, 12.0, size=100)
-    ```
-
-    ```py
     Y = -10.0 + 5.0*p_vars["X1"] - 2.0*p_vars["X2"] +    residuals
     ```
 
@@ -321,21 +252,9 @@ import statsmodels.api as sm
 
     ```py
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, sharey=True,
-    ```
-
-    ```py
         tight_layout=True)
-    ```
-
-    ```py
     ax1.scatter(p_vars["X1"], Y, c="k")
-    ```
-
-    ```py
     ax2.scatter(p_vars["X2"], Y, c="k")
-    ```
-
-    ```py
     ax3.scatter(p_vars["X3"], Y, c="k")
     ```
 
@@ -343,29 +262,11 @@ import statsmodels.api as sm
 
     ```py
     ax1.set_title("Y against X1")
-    ```
-
-    ```py
     ax1.set_xlabel("X1")
-    ```
-
-    ```py
     ax1.set_ylabel("Y")
-    ```
-
-    ```py
     ax2.set_title("Y against X2")
-    ```
-
-    ```py
     ax2.set_xlabel("X2")
-    ```
-
-    ```py
     ax3.set_title("Y against X3")
-    ```
-
-    ```py
     ax3.set_xlabel("X3") 
     ```
 
@@ -381,9 +282,6 @@ import statsmodels.api as sm
 
     ```py
     model = sm.OLS(Y, p_vars).fit()
-    ```
-
-    ```py
     print(model.summary())
     ```
 
@@ -428,13 +326,7 @@ Notes:
 
     ```py
     second_model = sm.OLS(
-    ```
-
-    ```py
         Y, p_vars.loc[:, "const":"X2"]).fit()
-    ```
-
-    ```py
     print(second_model.summary())
     ```
 
@@ -482,37 +374,13 @@ from sklearn.metrics import classification_report
 
     ```py
     df = pd.DataFrame({
-    ```
-
-    ```py
         "var1": np.concatenate([
-    ```
-
-    ```py
             rng.normal(3.0, 1.5, size=50),
-    ```
-
-    ```py
             rng.normal(-4.0, 2.0, size=50)]),
-    ```
-
-    ```py
         "var2": rng.uniform(size=100),
-    ```
-
-    ```py
         "var3": np.concatenate([
-    ```
-
-    ```py
             rng.normal(-2.0, 2.0, size=50),
-    ```
-
-    ```py
             rng.normal(1.5, 0.8, size=50)])
-    ```
-
-    ```py
     })
     ```
 
@@ -520,9 +388,6 @@ from sklearn.metrics import classification_report
 
     ```py
     score = 4.0 + df["var1"] - df["var3"]
-    ```
-
-    ```py
     Y = score >= 0
     ```
 
@@ -530,37 +395,13 @@ from sklearn.metrics import classification_report
 
     ```py
     fig1, ax1 = plt.subplots()
-    ```
-
-    ```py
     ax1.plot(df.loc[Y, "var1"], df.loc[Y, "var3"],
-    ```
-
-    ```py
         "ko", label="True data")
-    ```
-
-    ```py
     ax1.plot(df.loc[~Y, "var1"], df.loc[~Y, "var3"],
-    ```
-
-    ```py
         "kx", label="False data")
-    ```
-
-    ```py
     ax1.legend()
-    ```
-
-    ```py
     ax1.set_xlabel("var1")
-    ```
-
-    ```py
     ax1.set_ylabel("var3")
-    ```
-
-    ```py
     ax1.set_title("Scatter plot of var3 against var1")
     ```
 
@@ -574,9 +415,6 @@ from sklearn.metrics import classification_report
 
     ```py
     model = LogisticRegression()
-    ```
-
-    ```py
     model.fit(df, Y)
     ```
 
@@ -584,45 +422,15 @@ from sklearn.metrics import classification_report
 
     ```py
     test_df = pd.DataFrame({
-    ```
-
-    ```py
         "var1": np.concatenate([
-    ```
-
-    ```py
             rng.normal(3.0, 1.5, size=50),
-    ```
-
-    ```py
             rng.normal(-4.0, 2.0, size=50)]),
-    ```
-
-    ```py
         "var2": rng.uniform(size=100),
-    ```
-
-    ```py
         "var3": np.concatenate([
-    ```
-
-    ```py
             rng.normal(-2.0, 2.0, size=50),
-    ```
-
-    ```py
             rng.normal(1.5, 0.8, size=50)])
-    ```
-
-    ```py
     })
-    ```
-
-    ```py
     test_scores = 4.0 + test_df["var1"] - test_df["var3"]
-    ```
-
-    ```py
     test_Y = test_scores >= 0
     ```
 
@@ -714,25 +522,10 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     ts_fig, ts_ax = plt.subplots()
-    ```
-
-    ```py
     sample_ts.plot(ax=ts_ax, label="Observed",
-    ```
-
-    ```py
         ls="--", alpha=0.4)
-    ```
-
-    ```py
     ts_ax.set_title("Time series data")
-    ```
-
-    ```py
     ts_ax.set_xlabel("Date")
-    ```
-
-    ```py
     ts_ax.set_ylabel("Value")
     ```
 
@@ -748,17 +541,8 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     adf_results = sm.tsa.adfuller(sample_ts)
-    ```
-
-    ```py
     adf_pvalue = adf_results[1]
-    ```
-
-    ```py
     print("Augmented Dickey-Fuller test:\nP-value:",
-    ```
-
-    ```py
         adf_pvalue)
     ```
 
@@ -768,41 +552,14 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     ap_fig, (acf_ax, pacf_ax) = plt.subplots(
-    ```
-
-    ```py
         2, 1, tight_layout=True)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_acf(sample_ts, ax=acf_ax, 
-    ```
-
-    ```py
         title="Observed autocorrelation")
-    ```
-
-    ```py
     sm.graphics.tsa.plot_pacf(sample_ts, ax=pacf_ax, 
-    ```
-
-    ```py
         title="Observed partial autocorrelation")
-    ```
-
-    ```py
     acf_ax.set_xlabel("Lags")
-    ```
-
-    ```py
     pacf_ax.set_xlabel("Lags")
-    ```
-
-    ```py
     pacf_ax.set_ylabel("Value")
-    ```
-
-    ```py
     acf_ax.set_ylabel("Value")
     ```
 
@@ -822,9 +579,6 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     arma_results = arma_model.fit()
-    ```
-
-    ```py
     print(arma_results.summary())
     ```
 
@@ -832,105 +586,30 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
                          ARMA Model Results
-    ```
-
-    ```py
     =========================================
-    ```
-
-    ```py
     Dep. Variable: y No.             Observations:         366
-    ```
-
-    ```py
     Model: ARMA(1, 1)               Log Likelihood -513.038
-    ```
-
-    ```py
     Method: css-mle S.D. of innovations        
-    ```
-
-    ```py
                                                      0.982
-    ```
-
-    ```py
     Date: Fri, 01 May 2020 AIC  1034.077
-    ```
-
-    ```py
     Time: 12:40:00              BIC  1049.687
-    ```
-
-    ```py
     Sample: 01-01-2020     HQIC  1040.280
-    ```
-
-    ```py
                 - 12-31-2020
-    ```
-
-    ```py
     ==================================================
-    ```
-
-    ```py
     coef         std       err            z  P>|z|  [0.025   0.975]
-    ```
-
-    ```py
     ---------------------------------------------------------------------
-    ```
-
-    ```py
     const  -0.0242  0.143  -0.169  0.866  -0.305  0.256
-    ```
-
-    ```py
     ar.L1.y 0.8292  0.057  14.562  0.000   0.718  0.941
-    ```
-
-    ```py
     ma.L1.y -0.5189 0.090  -5.792 0.000  -0.695  -0.343
-    ```
-
-    ```py
                                                  Roots
-    ```
-
-    ```py
     =========================================
-    ```
-
-    ```py
                         Real  Imaginary  Modulus 
-    ```
-
-    ```py
     Frequency 
-    ```
-
-    ```py
     ---------------------------------------------------------
-    ```
-
-    ```py
     AR.1        1.2059  +0.0000j  1.2059
-    ```
-
-    ```py
     0.0000
-    ```
-
-    ```py
     MA.1        1.9271  +0.0000j  1.9271
-    ```
-
-    ```py
     0.0000
-    ```
-
-    ```py
     ---------------------------------------------------
     ```
 
@@ -940,45 +619,15 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     residuals = arma_results.resid
-    ```
-
-    ```py
     rap_fig, (racf_ax, rpacf_ax) = plt.subplots(
-    ```
-
-    ```py
         2, 1, tight_layout=True)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_acf(residuals, ax=racf_ax, 
-    ```
-
-    ```py
         title="Residual autocorrelation")
-    ```
-
-    ```py
     sm.graphics.tsa.plot_pacf(residuals, ax=rpacf_ax, 
-    ```
-
-    ```py
         title="Residual partial autocorrelation")
-    ```
-
-    ```py
     racf_ax.set_xlabel("Lags")
-    ```
-
-    ```py
     rpacf_ax.set_xlabel("Lags")
-    ```
-
-    ```py
     rpacf_ax.set_ylabel("Value")
-    ```
-
-    ```py
     racf_ax.set_ylabel("Value")
     ```
 
@@ -992,13 +641,7 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     fitted = arma_results.fittedvalues
-    ```
-
-    ```py
     fitted.plot(ax=ts_ax, label="Fitted")
-    ```
-
-    ```py
     ts_ax.legend()
     ```
 
@@ -1083,9 +726,6 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     sample_ts, test_ts = generate_sample_data(
-    ```
-
-    ```py
         trend=0.2, undiff=True)
     ```
 
@@ -1093,21 +733,9 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     ts_fig, ts_ax = plt.subplots(tight_layout=True)
-    ```
-
-    ```py
     sample_ts.plot(ax=ts_ax, label="Observed")
-    ```
-
-    ```py
     ts_ax.set_title("Training time series data")
-    ```
-
-    ```py
     ts_ax.set_xlabel("Date")
-    ```
-
-    ```py
     ts_ax.set_ylabel("Value")
     ```
 
@@ -1129,33 +757,12 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     ap_fig, (acf_ax, pacf_ax) = plt.subplots(2, 1, 
-    ```
-
-    ```py
         tight_layout=True)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_acf(diffs, ax=acf_ax)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_pacf(diffs, ax=pacf_ax)
-    ```
-
-    ```py
     acf_ax.set_ylabel("Value")
-    ```
-
-    ```py
     acf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     pacf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     pacf_ax.set_ylabel("Value")
     ```
 
@@ -1169,13 +776,7 @@ plt.rc("axes", prop_cycle=cycler(c="k"))
 
     ```py
     model = sm.tsa.ARIMA(sample_ts, order=(1,1,1))
-    ```
-
-    ```py
     fitted = model.fit()
-    ```
-
-    ```py
     print(fitted.summary())
     ```
 
@@ -1220,25 +821,10 @@ Warnings:
 
     ```py
     forecast["mean"].plot(
-    ```
-
-    ```py
         ax=ts_ax, label="Forecast", ls="--")
-    ```
-
-    ```py
     ts_ax.fill_between(forecast.index,
-    ```
-
-    ```py
                        forecast["mean_ci_lower"],
-    ```
-
-    ```py
                        forecast["mean_ci_upper"],
-    ```
-
-    ```py
                        alpha=0.4)
     ```
 
@@ -1246,9 +832,6 @@ Warnings:
 
     ```py
     test_ts.plot(ax=ts_ax, label="Actual", ls="-.")
-    ```
-
-    ```py
     ts_ax.legend()
     ```
 
@@ -1294,9 +877,6 @@ from tsdata import generate_sample_data
 
     ```py
     sample_ts, test_ts = generate_sample_data(undiff=True,
-    ```
-
-    ```py
         seasonal=True)
     ```
 
@@ -1304,21 +884,9 @@ from tsdata import generate_sample_data
 
     ```py
     ts_fig, ts_ax = plt.subplots(tight_layout=True)
-    ```
-
-    ```py
     sample_ts.plot(ax=ts_ax, title="Time series",
-    ```
-
-    ```py
         label="Observed")
-    ```
-
-    ```py
     ts_ax.set_xlabel("Date")
-    ```
-
-    ```py
     ts_ax.set_ylabel("Value")
     ```
 
@@ -1332,33 +900,12 @@ from tsdata import generate_sample_data
 
     ```py
     ap_fig, (acf_ax, pacf_ax) = plt.subplots(2, 1,
-    ```
-
-    ```py
         tight_layout=True)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_acf(sample_ts, ax=acf_ax)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_pacf(sample_ts, ax=pacf_ax)
-    ```
-
-    ```py
     acf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     pacf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     acf_ax.set_ylabel("Value")
-    ```
-
-    ```py
     pacf_ax.set_ylabel("Value")
     ```
 
@@ -1374,45 +921,15 @@ from tsdata import generate_sample_data
 
     ```py
     diffs = sample_ts.diff().dropna()
-    ```
-
-    ```py
     dap_fig, (dacf_ax, dpacf_ax) = plt.subplots(
-    ```
-
-    ```py
         2, 1, tight_layout=True)
-    ```
-
-    ```py
     sm.graphics.tsa.plot_acf(diffs, ax=dacf_ax, 
-    ```
-
-    ```py
         title="Differenced ACF")
-    ```
-
-    ```py
     sm.graphics.tsa.plot_pacf(diffs, ax=dpacf_ax, 
-    ```
-
-    ```py
         title="Differenced PACF")
-    ```
-
-    ```py
     dacf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     dpacf_ax.set_xlabel("Lag")
-    ```
-
-    ```py
     dacf_ax.set_ylabel("Value")
-    ```
-
-    ```py
     dpacf_ax.set_ylabel("Value")
     ```
 
@@ -1426,17 +943,8 @@ from tsdata import generate_sample_data
 
     ```py
     model = sm.tsa.SARIMAX(sample_ts, order=(1, 1, 1), 
-    ```
-
-    ```py
         seasonal_order=(1, 0, 0, 7))
-    ```
-
-    ```py
     fitted_seasonal = model.fit()
-    ```
-
-    ```py
     print(fitted_seasonal.summary())
     ```
 
@@ -1478,13 +986,7 @@ Warnings:
 
     ```py
     forecast_result = fitted_seasonal.get_forecast(steps=50)
-    ```
-
-    ```py
     forecast_index = pd.date_range("2021-01-01", periods=50)
-    ```
-
-    ```py
     forecast = forecast_result.predicted_mean
     ```
 
@@ -1492,25 +994,10 @@ Warnings:
 
     ```py
     forecast.plot(ax=ts_ax, label="Forecasts", ls="--")
-    ```
-
-    ```py
     conf = forecast_result.conf_int()
-    ```
-
-    ```py
     ts_ax.fill_between(forecast_index, conf["lower y"],
-    ```
-
-    ```py
         conf["upper y"], alpha=0.4)
-    ```
-
-    ```py
     test_ts.plot(ax=ts_ax, label="Actual future", ls="-.")
-    ```
-
-    ```py
     ts_ax.legend()
     ```
 
@@ -1574,9 +1061,6 @@ from tsdata import generate_sample_data
 
     ```py
     sample_ts, test_ts = generate_sample_data(
-    ```
-
-    ```py
         undiffTrue,trend=0.2)
     ```
 
@@ -1584,17 +1068,8 @@ from tsdata import generate_sample_data
 
     ```py
     df_for_prophet = pd.DataFrame({
-    ```
-
-    ```py
         "ds": sample_ts.index,    # dates
-    ```
-
-    ```py
         "y": sample_ts.values    # values
-    ```
-
-    ```py
     })
     ```
 
@@ -1602,9 +1077,6 @@ from tsdata import generate_sample_data
 
     ```py
     model = Prophet()
-    ```
-
-    ```py
     model.fit(df_for_prophet)
     ```
 
@@ -1624,41 +1096,14 @@ from tsdata import generate_sample_data
 
     ```py
     fig, ax = plt.subplots(tight_layout=True)
-    ```
-
-    ```py
     sample_ts.plot(ax=ax, label="Observed", title="Forecasts", c="k")
-    ```
-
-    ```py
     forecast.plot(x="ds", y="yhat", ax=ax, c="k", 
-    ```
-
-    ```py
         label="Predicted", ls="--")
-    ```
-
-    ```py
     ax.fill_between(forecast["ds"].values, forecast["yhat_lower"].values, 
-    ```
-
-    ```py
         forecast["yhat_upper"].values, color="k", alpha=0.4)
-    ```
-
-    ```py
     test_ts.plot(ax=ax, c="k", label="Future", ls="-.")
-    ```
-
-    ```py
     ax.legend()
-    ```
-
-    ```py
     ax.set_xlabel("Date")
-    ```
-
-    ```py
     ax.set_ylabel("Value")
     ```
 
@@ -1708,13 +1153,7 @@ rng = np.random.default_rng(12345)
 
     ```py
     upper_limit = 2*np.pi
-    ```
-
-    ```py
     depth = 2
-    ```
-
-    ```py
     noise_variance = 0.1
     ```
 
@@ -1722,9 +1161,6 @@ rng = np.random.default_rng(12345)
 
     ```py
     def make_noisy(signal):
-    ```
-
-    ```py
         return signal + rng.normal(0.0, noise_variance, size=signal.shape)
     ```
 
@@ -1732,41 +1168,14 @@ rng = np.random.default_rng(12345)
 
     ```py
     def signal_a(count):
-    ```
-
-    ```py
         t = rng.exponential(
-    ```
-
-    ```py
             upper_limit/count, size=count).cumsum()
-    ```
-
-    ```py
         return t, np.column_stack(
-    ```
-
-    ```py
             [t/(1.+t)**2, 1./(1.+t)**2])
-    ```
-
-    ```py
     def signal_b(count):
-    ```
-
-    ```py
         t = rng.exponential(
-    ```
-
-    ```py
             upper_limit/count, size=count).cumsum()
-    ```
-
-    ```py
         return t, np.column_stack(
-    ```
-
-    ```py
             [np.cos(t), np.sin(t)])
     ```
 
@@ -1774,97 +1183,28 @@ rng = np.random.default_rng(12345)
 
     ```py
     params_a, true_signal_a = signal_a(100)
-    ```
-
-    ```py
     params_b, true_signal_b = signal_b(100)
-    ```
-
-    ```py
     fig, ((ax11, ax12), (ax21, ax22)) = plt.subplots(
-    ```
-
-    ```py
         2, 2,tight_layout=True)
-    ```
-
-    ```py
     ax11.plot(params_a, true_signal_a[:, 0], "k")
-    ```
-
-    ```py
     ax11.plot(params_a, true_signal_a[:, 1], "k--")
-    ```
-
-    ```py
     ax11.legend(["x", "y"])
-    ```
-
-    ```py
     ax12.plot(params_b, true_signal_b[:, 0], "k")
-    ```
-
-    ```py
     ax12.plot(params_b, true_signal_b[:, 1], "k--")
-    ```
-
-    ```py
     ax12.legend(["x", "y"])
-    ```
-
-    ```py
     ax21.plot(true_signal_a[:, 0], true_signal_a[:, 1], "k")
-    ```
-
-    ```py
     ax22.plot(true_signal_b[:, 0], true_signal_b[:, 1], "k")
-    ```
-
-    ```py
     ax11.set_title("Components of signal a")
-    ```
-
-    ```py
     ax11.set_xlabel("parameter")
-    ```
-
-    ```py
     ax11.set_ylabel("value")
-    ```
-
-    ```py
     ax12.set_title("Components of signal b")
-    ```
-
-    ```py
     ax12.set_xlabel("parameter")
-    ```
-
-    ```py
     ax12.set_ylabel("value")
-    ```
-
-    ```py
     ax21.set_title("Signal a")
-    ```
-
-    ```py
     ax21.set_xlabel("x")
-    ```
-
-    ```py
     ax21.set_ylabel("y")
-    ```
-
-    ```py
     ax22.set_title("Signal b")
-    ```
-
-    ```py
     ax22.set_xlabel("x")
-    ```
-
-    ```py
     ax22.set_ylabel("y")
     ```
 
@@ -1878,13 +1218,7 @@ rng = np.random.default_rng(12345)
 
     ```py
     signature_a = esig.stream2sig(true_signal_a, depth)
-    ```
-
-    ```py
     signature_b = esig.stream2sig(true_signal_b, depth)
-    ```
-
-    ```py
     print(signature_a, signature_b, sep="\n")
     ```
 
@@ -1899,33 +1233,12 @@ rng = np.random.default_rng(12345)
 
     ```py
     sigs_a = np.vstack([esig.stream2sig(
-    ```
-
-    ```py
         make_noisy(signal_a(
-    ```
-
-    ```py
             rng.integers(50, 100))[1]), depth)
-    ```
-
-    ```py
         for _ in range(50)])
-    ```
-
-    ```py
     sigs_b = np.vstack([esig.stream2sig(
-    ```
-
-    ```py
         make_noisy(signal_b(
-    ```
-
-    ```py
             rng.integers(50, 100))[1]), depth)
-    ```
-
-    ```py
         for _ in range(50)])
     ```
 
@@ -1933,13 +1246,7 @@ rng = np.random.default_rng(12345)
 
     ```py
     expected_sig_a = np.mean(sigs_a, axis=0)
-    ```
-
-    ```py
     expected_sig_b = np.mean(sigs_b, axis=0)
-    ```
-
-    ```py
     print(expected_sig_a, expected_sig_b, sep="\n")
     ```
 
@@ -1954,25 +1261,10 @@ rng = np.random.default_rng(12345)
 
     ```py
     print("Signal a", np.max(
-    ```
-
-    ```py
         np.abs(expected_sig_a - signature_a)))
-    ```
-
-    ```py
     print("Signal b", np.max(
-    ```
-
-    ```py
         np.abs(expected_sig_b -signature_b)))
-    ```
-
-    ```py
     print("Signal a vs signal b", np.max(
-    ```
-
-    ```py
         np.abs(expected_sig_a - expected_sig_b)))
     ```
 

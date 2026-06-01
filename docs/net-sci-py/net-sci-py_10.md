@@ -98,21 +98,9 @@ pip install networkx
 
     ```py
     import networkx as nx
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     G = nx.les_miserables_graph()
-    ```
-
-    ```py
     df = nx.to_pandas_edgelist(G)[['source', 'target']] # dropping 'weight'
-    ```
-
-    ```py
     G = nx.from_pandas_edgelist(df)
     ```
 
@@ -331,21 +319,9 @@ clf_df[['label']].sort_index().head(10)
 
     ```py
     clf_df['label'].value_counts()
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     0    66
-    ```
-
-    ```py
     1    11
-    ```
-
-    ```py
     Name: label, dtype: int64
     ```
 
@@ -355,21 +331,9 @@ clf_df[['label']].sort_index().head(10)
 
     ```py
     clf_df['label'].value_counts(normalize=True)
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     0    0.857143
-    ```
-
-    ```py
     1    0.142857
-    ```
-
-    ```py
     Name: label, dtype: float64
     ```
 
@@ -379,13 +343,7 @@ clf_df[['label']].sort_index().head(10)
 
     ```py
     X_cols = clf_df.columns[0:-1]
-    ```
-
-    ```py
     X = clf_df[X_cols]
-    ```
-
-    ```py
     y = clf_df['label'].values
     ```
 
@@ -413,9 +371,6 @@ clf_df[['label']].sort_index().head(10)
 
     ```py
     from sklearn.model_selection import train_test_split
-    ```
-
-    ```py
     X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1337, test_size=0.4)
     ```
 

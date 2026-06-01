@@ -475,9 +475,6 @@ As mentioned previously, fitness values in DEAP are represented as tuples, and t
     toolbox.register("mate", tools.cxOnePoint)
     toolbox.register("mutate", tools.mutFlipBit,\
                       indpb=1.0/ONE_MAX_LENGTH)
-    ```
-
-    ```py
 
 We are finally done with our settings and definitions. Now, we’re ready to start the genetic flow, as described in the next section.
 Evolving the solution

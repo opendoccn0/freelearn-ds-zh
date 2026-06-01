@@ -56,33 +56,12 @@ Markdown 与折扣需要区分。在零售中，折扣是根据购买者的客�
 
     ```py
     import pandas as pd # data processing
-    ```
-
-    ```py
     import matplotlib.pyplot as plt # visualization
-    ```
-
-    ```py
     import seaborn as sns # visualization
-    ```
-
-    ```py
     train=pd.read_csv("/content/train.csv", 
-    ```
-
-    ```py
           parse_dates=["Date"])
-    ```
-
-    ```py
     features=pd.read_csv("/content/features.csv", 
-    ```
-
-    ```py
           parse_dates=["Date"])
-    ```
-
-    ```py
     stores=pd.read_csv("/content/stores.csv")
     ```
 
@@ -121,13 +100,7 @@ train['Day']=train['Date'].dt.day
 
     ```py
     data = pd.concat([stores['Type'], stores['Size']], axis=1)
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(8, 6))
-    ```
-
-    ```py
     fig = sns.boxplot(x='Type', y='Size', data=data)
     ```
 
@@ -182,13 +155,7 @@ fig = sns.boxplot(x='Type', y='Weekly_Sales', data=data, showfliers=False)
 
     ```py
     data = pd.concat([train['Store'], train['Weekly_Sales'], train['Type']], axis=1)
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(25, 8))
-    ```
-
-    ```py
     fig = sns.boxplot(x='Store', y='Weekly_Sales', data=data, showfliers=False, hue="Type")
     ```
 
@@ -206,13 +173,7 @@ fig = sns.boxplot(x='Type', y='Weekly_Sales', data=data, showfliers=False)
 
     ```py
     data = pd.concat([train['Store'], train['Weekly_Sales'], train['IsHoliday']], axis=1)
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(25, 8))
-    ```
-
-    ```py
     fig = sns.boxplot(x='Store', y='Weekly_Sales', data=data, showfliers=False, hue="IsHoliday")
     ```
 
@@ -228,13 +189,7 @@ fig = sns.boxplot(x='Type', y='Weekly_Sales', data=data, showfliers=False)
 
     ```py
     data= train[['Dept','Weekly_Sales']].groupby('Dept').mean().reset_index()
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(25, 8))
-    ```
-
-    ```py
     fig = sns.barplot(x='Dept', y='Weekly_Sales', data=data)
     ```
 
@@ -250,13 +205,7 @@ fig = sns.boxplot(x='Type', y='Weekly_Sales', data=data, showfliers=False)
 
     ```py
     data = pd.concat([train['Month'], train['Weekly_Sales']], axis=1)
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(8, 6))
-    ```
-
-    ```py
     fig = sns.boxplot(x='Month', y="Weekly_Sales", data=data, showfliers=False)
     ```
 
@@ -302,13 +251,7 @@ sns.relplot(x='Week', y="Weekly_Sales", data=data, hue='Type',kind='line',height
 
     ```py
     data = pd.concat([train['Week'], train['Weekly_Sales']], axis=1)
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(20, 6))
-    ```
-
-    ```py
     fig = sns.boxplot(x='Week', y="Weekly_Sales", data=data, showfliers=False)
     ```
 
@@ -324,13 +267,7 @@ sns.relplot(x='Week', y="Weekly_Sales", data=data, hue='Type',kind='line',height
 
     ```py
     data = pd.concat([train['Date'], train[
-    ```
-
-    ```py
           'Weekly_Sales'],train['Type']], axis=1)
-    ```
-
-    ```py
     sns.relplot(x='Date', y="Weekly_Sales", data=data, hue='Type',kind='line',height=8, aspect=2.2)
     ```
 
@@ -346,13 +283,7 @@ sns.relplot(x='Week', y="Weekly_Sales", data=data, hue='Type',kind='line',height
 
     ```py
     data_store = train[['Week','Weekly_Sales']].groupby(['Week']).mean().reset_index()
-    ```
-
-    ```py
     data_store.shape
-    ```
-
-    ```py
     >>>(52, 2)
     ```
 
@@ -369,17 +300,8 @@ data_features.shape
 
     ```py
     data_store = data_store.merge(data_features,on=['Week'],how='left').fillna(.0)
-    ```
-
-    ```py
     data_store.index = data_store['Week']
-    ```
-
-    ```py
     data_store = data_store.drop(['Week'],axis=1)
-    ```
-
-    ```py
     data_store.head()
     ```
 
@@ -403,21 +325,9 @@ data_store.plot(figsize=(20,8))
 
     ```py
     data_features = features.drop(['Store','Date','MarkDown1',
-    ```
-
-    ```py
     'MarkDown2','MarkDown3','MarkDown4','MarkDown5'],axis=1).groupby(['Week']).mean().reset_index()
-    ```
-
-    ```py
     data_store = train[['Week','Weekly_Sales']].groupby(['Week']).mean().reset_index()
-    ```
-
-    ```py
     data_store = data_store.merge(data_features,on=['Week'],how='left').fillna(.0)
-    ```
-
-    ```py
     data_store.head()
     ```
 
@@ -484,13 +394,7 @@ sns.heatmap(df_corr, annot=True,ax=ax)
 
     ```py
     f, ax = plt.subplots(figsize=(20, 6))
-    ```
-
-    ```py
     data = df_corr['Weekly_Sales'].dropna().sort_values(ascending=False)
-    ```
-
-    ```py
     sns.barplot(x=data.index,y=data)
     ```
 
@@ -512,21 +416,9 @@ sns.heatmap(df_corr, annot=True,ax=ax)
 
     ```py
     from fbprophet import Prophet
-    ```
-
-    ```py
     data = train.drop(['Year','Month','Week'],axis=1).merge(features.drop(['IsHoliday','Week'],axis=1),on=['Store','Date'])
-    ```
-
-    ```py
     data = pd.concat([data.drop(['Type'],axis=1),
-    ```
-
-    ```py
           pd.get_dummies(data['Type'])],axis=1).fillna(0)
-    ```
-
-    ```py
     data['IsHoliday'] = data['IsHoliday'].astype(int)
     ```
 
@@ -540,13 +432,7 @@ sns.heatmap(df_corr, annot=True,ax=ax)
 
     ```py
     data['ds']= pd.to_datetime(data['Date'])
-    ```
-
-    ```py
     data =  data.sort_values(['ds'],ascending='True')
-    ```
-
-    ```py
     data['y']=data['Weekly_Sales']
     ```
 
@@ -572,25 +458,10 @@ x_test = data[-1000:]
 
     ```py
     model = Prophet(changepoint_prior_scale=0.05, 
-    ```
-
-    ```py
                 interval_width=0.95,
-    ```
-
-    ```py
                 growth = 'linear',
-    ```
-
-    ```py
                 seasonality_mode = 'multiplicative',
-    ```
-
-    ```py
                 weekly_seasonality=True,
-    ```
-
-    ```py
                 changepoint_range=0.9)
     ```
 
@@ -620,13 +491,7 @@ model.fit(data[['ds','y','Dept','IsHoliday','CPI',
 
     ```py
     forecast = model.predict(x_test[['ds','Dept','IsHoliday','
-    ```
-
-    ```py
     CPI','Fuel_Price','MarkDown1','MarkDown2','MarkDown3',
-    ```
-
-    ```py
     'MarkDown4','MarkDown5', 'Unemployment']])
     ```
 
@@ -645,17 +510,8 @@ print(forecast[['ds', 'yhat', 'yhat_lower',
 
     ```py
     forecast_data = pd.concat([forecast[['yhat', 
-    ```
-
-    ```py
     'yhat_lower', 'yhat_upper']],
-    ```
-
-    ```py
     x_test['y'].reset_index(drop=True)],axis=1)
-    ```
-
-    ```py
     forecast_data.rolling(window=7).mean().plot(figsize=(20,8))
     ```
 

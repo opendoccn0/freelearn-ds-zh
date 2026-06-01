@@ -108,49 +108,16 @@ pip install pytrends
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     from pytrends.request import TrendReq
-    ```
-
-    ```py
     pytrend = TrendReq()
-    ```
-
-    ```py
     #provide your search terms
-    ```
-
-    ```py
     kw_list=['bitcoin',
-    ```
-
-    ```py
              'stocks',
-    ```
-
-    ```py
              'real estate',
-    ```
-
-    ```py
              'bonds']
-    ```
-
-    ```py
     #search interest per region
-    ```
-
-    ```py
     pytrend.build_payload(kw_list, timeframe='today 12-m')
-    ```
-
-    ```py
     # Interest by Region
-    ```
-
-    ```py
     regiondf_12m = pytrend.interest_by_region()
     ```
 
@@ -160,9 +127,6 @@ pip install pytrends
 
     ```py
     # #looking at rows where all values are not equal to 0
-    ```
-
-    ```py
     regiondf_12m = regiondf_12m[regiondf_12m.sum(axis=1)!=0]
     ```
 
@@ -170,13 +134,7 @@ pip install pytrends
 
     ```py
     # visualize
-    ```
-
-    ```py
     regiondf_12m.plot(figsize=(14, 8), y=kw_list, 
-    ```
-
-    ```py
           kind ='bar')
     ```
 
@@ -194,9 +152,6 @@ pip install pytrends
 
     ```py
     regiondf_12m['bitcoin'].sort_values(ascending= False).plot(figsize=(14, 8),                              
-    ```
-
-    ```py
     y=regiondf_12m['bitcoin'].index,kind ='bar')
     ```
 
@@ -230,9 +185,6 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     regiondf_12m['stocks'].sort_values(ascending= False).plot(figsize=(14, 8),
-    ```
-
-    ```py
          y=regiondf_12m['stocks'].index,kind ='bar')
     ```
 
@@ -248,9 +200,6 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     regiondf_12m['bonds'].sort_values(ascending= False).plot(figsize=(14, 8), 
-    ```
-
-    ```py
          y=regiondf_12m['bonds'].index, kind ='bar')
     ```
 
@@ -274,21 +223,9 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     #search interest per region
-    ```
-
-    ```py
     pytrend = TrendReq()
-    ```
-
-    ```py
     pytrend.build_payload(kw_list, timeframe='today 3-m')
-    ```
-
-    ```py
     # Interest by Region
-    ```
-
-    ```py
     regiondf_3m = pytrend.interest_by_region()
     ```
 
@@ -296,9 +233,6 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     # #looking at rows where all values are not equal to 0
-    ```
-
-    ```py
     regiondf_3m = regiondf_3m[regiondf_3m.sum(axis=1)!=0]
     ```
 
@@ -306,9 +240,6 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     # visualize
-    ```
-
-    ```py
     regiondf_3m.plot(figsize=(14, 8), y=kw_list, kind ='bar')
     ```
 
@@ -324,37 +255,13 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     df = pd.DataFrame([regiondf_3m['stocks'],
-    ```
-
-    ```py
                       regiondf_12m['stocks'],
-    ```
-
-    ```py
                       regiondf_3m['bitcoin'],
-    ```
-
-    ```py
                       regiondf_12m['bitcoin'],
-    ```
-
-    ```py
                       regiondf_3m['real estate'],
-    ```
-
-    ```py
                       regiondf_12m['real estate'],
-    ```
-
-    ```py
                       regiondf_3m['bonds'],
-    ```
-
-    ```py
                       regiondf_12m['bonds']
-    ```
-
-    ```py
                       ]).T
     ```
 
@@ -364,37 +271,13 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     cols = ['stocks_3m','stocks_12m','bitcoin_3m',
-    ```
-
-    ```py
     'bitcoin_12m','real_estate_3m','real_estate_12m','bonds_3m','bonds_12m']
-    ```
-
-    ```py
     df.columns = cols
-    ```
-
-    ```py
     df['diff_stocks'] = df['stocks_12m'] - df['stocks_3m']
-    ```
-
-    ```py
     df['diff_bitcoin'] = df['bitcoin_12m'] - df['bitcoin_3m']
-    ```
-
-    ```py
     df['diff_real_estate'] = df['real_estate_12m'] - df['real_estate_3m']
-    ```
-
-    ```py
     df['diff_bonds'] = df['bonds_12m'] - df['bonds_3m']
-    ```
-
-    ```py
     # Inspect the new created columns
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -402,17 +285,8 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     n_cols = ['diff_stocks','diff_bitcoin',
-    ```
-
-    ```py
           'diff_real_estate','diff_bonds']
-    ```
-
-    ```py
     df = df[n_cols]
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -426,17 +300,8 @@ regiondf_12m['real estate'].sort_values(ascending=
 
     ```py
     # Create a mask for of the null results
-    ```
-
-    ```py
     mask = df.abs().sum(axis=1)!=0
-    ```
-
-    ```py
     df = df[mask]
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -470,9 +335,6 @@ data.plot(figsize=(14, 8),y=data.index, kind ='bar')
 
     ```py
     df['diff_bitcoin'][df['diff_bitcoin']!=0
-    ```
-
-    ```py
     ].sort_values(ascending = False).plot(figsize=(14, 8), y=df['diff_bitcoin'][df['diff_bitcoin']!=0].index,kind ='bar')
     ```
 
@@ -490,9 +352,6 @@ data.plot(figsize=(14, 8),y=data.index, kind ='bar')
 
     ```py
     df['diff_bonds'][df['diff_bonds']!=0
-    ```
-
-    ```py
     ].sort_values(ascending = False).plot(figsize=(14, 8),y = df['diff_bonds'][df['diff_bonds']!=0].index,kind ='bar')
     ```
 
@@ -579,17 +438,8 @@ d_full.head(10)
 
     ```py
     from wordcloud import WordCloud
-    ```
-
-    ```py
     from wordcloud import ImageColorGenerator
-    ```
-
-    ```py
     from wordcloud import STOPWORDS
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
     ```
 
@@ -597,9 +447,6 @@ d_full.head(10)
 
     ```py
     data = d_full[(d_full['source_query']=='stocks')&(
-    ```
-
-    ```py
           d_full['type']=='top')&(d_full['geo']=='US')]
     ```
 
@@ -607,29 +454,11 @@ d_full.head(10)
 
     ```py
     text = " ".join(i for i in data['query']).replace('stock','')
-    ```
-
-    ```py
     stopwords = set(STOPWORDS)
-    ```
-
-    ```py
     wordcloud = WordCloud(stopwords=stopwords, background_color="white").generate(text)
-    ```
-
-    ```py
     plt.figure( figsize=(12,8))
-    ```
-
-    ```py
     plt.imshow(wordcloud, interpolation='bilinear')
-    ```
-
-    ```py
     plt.axis("off")
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -659,41 +488,14 @@ d_full.head(10)
 
     ```py
     data = d_full[(d_full['source_query']=='stocks')&(
-    ```
-
-    ```py
           d_full['type']=='rising')&(d_full['geo']=='US')]
-    ```
-
-    ```py
     text = " ".join(i for i in data['query']).replace('stock','')
-    ```
-
-    ```py
     stopwords = set(STOPWORDS)
-    ```
-
-    ```py
     wordcloud = WordCloud(stopwords=stopwords, 
-    ```
-
-    ```py
           background_color="white").generate(text)
-    ```
-
-    ```py
     plt.figure( figsize=(12,8))
-    ```
-
-    ```py
     plt.imshow(wordcloud, interpolation='bilinear')
-    ```
-
-    ```py
     plt.axis("off")
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -709,41 +511,14 @@ d_full.head(10)
 
     ```py
     data = d_full[(d_full['source_query']=='bitcoin')&(
-    ```
-
-    ```py
           d_full['type']=='top')&(d_full['geo']=='NZ')]
-    ```
-
-    ```py
     text = " ".join(i for i in data['query']).replace('bitcoin','')
-    ```
-
-    ```py
     stopwords = set(STOPWORDS)
-    ```
-
-    ```py
     wordcloud = WordCloud(stopwords=stopwords, 
-    ```
-
-    ```py
           background_color="white").generate(text)
-    ```
-
-    ```py
     plt.figure( figsize=(12,8))
-    ```
-
-    ```py
     plt.imshow(wordcloud, interpolation='bilinear')
-    ```
-
-    ```py
     plt.axis("off")
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -759,41 +534,14 @@ d_full.head(10)
 
     ```py
     data = d_full[(d_full['source_query']=='bitcoin')&(
-    ```
-
-    ```py
           d_full['type']=='rising')&(d_full['geo']=='NZ')]
-    ```
-
-    ```py
     text = " ".join(i for i in data['query']).replace('bitcoin','')
-    ```
-
-    ```py
     stopwords = set(STOPWORDS)
-    ```
-
-    ```py
     wordcloud = WordCloud(stopwords=stopwords, 
-    ```
-
-    ```py
           background_color="white").generate(text)
-    ```
-
-    ```py
     plt.figure( figsize=(12,8))
-    ```
-
-    ```py
     plt.imshow(wordcloud, interpolation='bilinear')
-    ```
-
-    ```py
     plt.axis("off")
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -815,9 +563,6 @@ d_full.head(10)
 
     ```py
     query_data = d_full[(d_full['source_query']=='bitcoin' )&(d_full['type']=='rising')&(d_full['geo']=='US')]
-    ```
-
-    ```py
     query_data.head()
     ```
 
@@ -831,25 +576,10 @@ d_full.head(10)
 
     ```py
     kw_list = query_data.head()['query'].tolist() # list of keywords to get data
-    ```
-
-    ```py
     # build payload
-    ```
-
-    ```py
     pytrend.build_payload(kw_list, cat=0, timeframe='today 12-m')
-    ```
-
-    ```py
     # Interest over Time
-    ```
-
-    ```py
     data = pytrend.interest_over_time()
-    ```
-
-    ```py
     data = data.reset_index()
     ```
 
@@ -857,13 +587,7 @@ d_full.head(10)
 
     ```py
     import plotly.express as px
-    ```
-
-    ```py
     fig = px.line(data, x="date", y=kw_list, title='Keyword Web Search Interest Over Time')
-    ```
-
-    ```py
     fig.show()
     ```
 

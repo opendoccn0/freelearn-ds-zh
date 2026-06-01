@@ -289,17 +289,8 @@ pandas 有许多生成汇总统计数据的方法。我们可以分别使用`mea
     ```py
     gpaoverall = nls97.gpaoverall
     gpaoverall.mean() 
-    ```
-
-    ```py
     2.8184077281812145 
-    ```
-
-    ```py
     gpaoverall.describe() 
-    ```
-
-    ```py
     count	6,004.00
     mean	2.82
     std	0.62
@@ -309,13 +300,7 @@ pandas 有许多生成汇总统计数据的方法。我们可以分别使用`mea
     75%	3.26
     max	4.17
     Name: gpaoverall, dtype: float64 
-    ```
-
-    ```py
     gpaoverall.quantile(np.arange(0.1,1.1,0.1)) 
-    ```
-
-    ```py
     0.10	2.02
     0.20	2.31
     0.30	2.52
@@ -333,9 +318,6 @@ pandas 有许多生成汇总统计数据的方法。我们可以分别使用`mea
 
     ```py
     gpaoverall.loc[gpaoverall.between(3,3.5)].head(5) 
-    ```
-
-    ```py
     personid
     135335   3.09
     370417   3.41
@@ -343,21 +325,9 @@ pandas 有许多生成汇总统计数据的方法。我们可以分别使用`mea
     984178   3.15
     730045   3.44
     Name: gpaoverall, dtype: float64 
-    ```
-
-    ```py
     gpaoverall.loc[gpaoverall.between(3,3.5)].count() 
-    ```
-
-    ```py
     1679 
-    ```
-
-    ```py
     gpaoverall.loc[(gpaoverall<2) | (gpaoverall>4)].sample(5, random_state=10) 
-    ```
-
-    ```py
     personid
     382527   1.66
     436086   1.86
@@ -365,14 +335,8 @@ pandas 有许多生成汇总统计数据的方法。我们可以分别使用`mea
     563504   1.94
     397487   1.84
     Name: gpaoverall, dtype: float64 
-    ```
-
-    ```py
     gpaoverall.loc[gpaoverall>gpaoverall.quantile(0.99)].\
     ...   agg(['count','min','max']) 
-    ```
-
-    ```py
     count     60.00
     min       3.98
     max       4.17
@@ -447,21 +411,12 @@ nls97.loc[nls97.wageincome20 < nls97.wageincome20.quantile(0.25),'gpaoverall'].m
 
     ```py
     nls97.maritalstatus.describe() 
-    ```
-
-    ```py
     count      6675
     unique     5
     top        Married
     freq       3068
     Name: maritalstatus, dtype: object 
-    ```
-
-    ```py
     nls97.maritalstatus.value_counts() 
-    ```
-
-    ```py
     Married           3068
     Never-married     2767
     Divorced           669
@@ -912,9 +867,6 @@ def getsleepdeprivedreason(row):
     nls97['sleepdeprivedreason'] = nls97.apply(getsleepdeprivedreason, axis=1)
     nls97.sleepdeprivedreason = nls97.sleepdeprivedreason.astype('category')
     nls97.sleepdeprivedreason.value_counts() 
-    ```
-
-    ```py
     sleepdeprivedreason
     Not Sleep Deprived    5595
     Unknown               2286
@@ -1146,9 +1098,6 @@ Widowed             0     23
         np.where(nls97.highestdegree.str[0:1].\
           isin(['4','5','6','7']),"Yes","No"))
     pd.crosstab(nls97.highestdegree, nls97.receivedba) 
-    ```
-
-    ```py
     receivedba             No      Yes
     highestdegree                  
     0\. None               953        0
@@ -1260,9 +1209,6 @@ personid
     ```py
     pd.concat([nls97.weeklyhrstv.head(),\
     ...   nls97.weeklyhrstv.str.findall("\d+").head()], axis=1) 
-    ```
-
-    ```py
      weeklyhrstv             weeklyhrstv
     personid                                      
     100061     11 to 20 hours a week      [11, 20]
@@ -1547,17 +1493,8 @@ personid
 
     ```py
     (nls97['age']!=nls97['age2']).sum() 
-    ```
-
-    ```py
     0 
-    ```
-
-    ```py
     nls97.groupby(['age','age2']).size() 
-    ```
-
-    ```py
     age  age2
     39   39      1463
     40   40      1795
@@ -1619,17 +1556,8 @@ dtype: object
 
     ```py
     covidcases.casedate.nunique() 
-    ```
-
-    ```py
     214 
-    ```
-
-    ```py
     covidcases.casedate.describe() 
-    ```
-
-    ```py
     count                            36501
     mean     2021-12-16 05:41:07.954302720
     min                2020-01-05 00:00:00
@@ -1720,17 +1648,8 @@ Name: dayssincefirstcase, dtype: object
 
     ```py
     nls97sdf.chat("Show average of gpaoverall") 
-    ```
-
-    ```py
     2.8184077281812128 
-    ```
-
-    ```py
     nls97sdf.chat("Show average for each weeks worked column") 
-    ```
-
-    ```py
      Average Weeks Worked
                       0
     weeksworked00 26.42
@@ -1762,9 +1681,6 @@ Name: dayssincefirstcase, dtype: object
 
     ```py
     nls97sdf.chat("Show satmath average by gender") 
-    ```
-
-    ```py
      Female   Male
     0  486.65 516.88 
     ```
@@ -1775,9 +1691,6 @@ Name: dayssincefirstcase, dtype: object
     nls97sdf = nls97sdf.chat("Set childnum to child at home plus child not at home")
     nls97sdf[['childnum','childathome','childnotathome']].\
       sample(5, random_state=1) 
-    ```
-
-    ```py
      childnum  childathome  childnotathome
     personid                                      
     211230        2.00         2.00            0.00
@@ -1792,9 +1705,6 @@ Name: dayssincefirstcase, dtype: object
     ```py
     nls97sdf = nls97sdf.chat("evermarried is 'No' when maritalstatus is 'Never-married', else 'Yes'")
     nls97sdf.groupby(['evermarried','maritalstatus']).size() 
-    ```
-
-    ```py
     evermarried  maritalstatus
     No           Never-married    2767
     Yes          Divorced          669
@@ -1809,9 +1719,6 @@ Name: dayssincefirstcase, dtype: object
     ```py
     nls97sdf = nls97sdf.chat("if maritalstatus is 'Never-married' set evermarried2 to 'No', otherwise 'Yes'")
     nls97sdf.groupby(['evermarried2','maritalstatus']).size() 
-    ```
-
-    ```py
     evermarried2  maritalstatus
     No            Never-married    2767
     Yes           Divorced          669
@@ -1833,9 +1740,6 @@ Name: dayssincefirstcase, dtype: object
 
     ```py
     nls97sdf.gpaenglish.describe() 
-    ```
-
-    ```py
     count   5,798
     mean      273
     std        74
@@ -1845,14 +1749,8 @@ Name: dayssincefirstcase, dtype: object
     75%       323
     max       418
     Name: gpaenglish, dtype: float64 
-    ```
-
-    ```py
     nls97sdf = nls97sdf.chat("set missing gpaenglish to the average")
     nls97sdf.gpaenglish.describe() 
-    ```
-
-    ```py
     count   8,984
     mean      273
     std        59
@@ -1872,18 +1770,9 @@ Name: dayssincefirstcase, dtype: object
       drop_duplicates(['location'], keep='first')
     firstcase.set_index('location', inplace=True)
     firstcase.shape 
-    ```
-
-    ```py
     (231, 67) 
-    ```
-
-    ```py
     firstcase[['iso_code','continent','casedate',
       'total_cases','new_cases']].head(2).T 
-    ```
-
-    ```py
     location       Afghanistan        Albania
     iso_code               AFG            ALB
     continent             Asia         Europe
@@ -1898,18 +1787,9 @@ Name: dayssincefirstcase, dtype: object
     covidcasessdf = SmartDataframe(covidcases, config={"llm": llm})
     firstcasesdf = covidcasessdf.chat("Show first casedate and location and other values for each country.")
     firstcasesdf.shape 
-    ```
-
-    ```py
     (231, 7) 
-    ```
-
-    ```py
     firstcasesdf[['location','continent','casedate',
       'total_cases','new_cases']].head(2).T 
-    ```
-
-    ```py
     iso_code                  ABW             AFG
     location                Aruba     Afghanistan
     continent       North America            Asia

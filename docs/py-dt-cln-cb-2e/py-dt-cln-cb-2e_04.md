@@ -98,9 +98,6 @@ max         103,436,829     1,127,152         763,475            6,508
     ```py
     covidtotalsonly.quantile(np.arange(0.0, 1.1, 0.1),
        numeric_only=True) 
-    ```
-
-    ```py
      total_cases  total_deaths  total_cases_pm  total_deaths_pm
     0.0           4.0           0.0           354.5              0.0
     0.1       8,359.0          31.0         3,138.6             32.9
@@ -1530,9 +1527,6 @@ PandasAI 库发展迅速，自从我开始编写这本书以来，一些内容�
 
     ```py
     covidtotalssdf.chat("Show total cases per million for 7 highest values and 7 lowest values of total cases per million sorted by total cases per million") 
-    ```
-
-    ```py
      iso_code                       location             total_cases_pm
     190      SVN                       Slovenia                    639,408
     67       FRO                 Faeroe Islands                    652,484
@@ -1556,9 +1550,6 @@ PandasAI 库发展迅速，自从我开始编写这本书以来，一些内容�
 
     ```py
     covidtotalssdf.chat("Show total cases per million for locations with highest total cases per million in each region") 
-    ```
-
-    ```py
      location       total_cases_pm
     region                                              
     Caribbean                       Martinique              626,793
@@ -1583,9 +1574,6 @@ PandasAI 库发展迅速，自从我开始编写这本书以来，一些内容�
 
     ```py
     covidtotalssdf.chat("Show total cases per million and total deaths per million for locations with high total_cases_pm and low total_deaths_pm") 
-    ```
-
-    ```py
      location       total_cases_pm  total_deaths_pm
     30            Brunei              763,475              396
     46      Cook Islands              422,910              117

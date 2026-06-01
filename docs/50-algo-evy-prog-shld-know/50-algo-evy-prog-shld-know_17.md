@@ -767,9 +767,6 @@ CA 利用这些信息创建包含用户身份和公钥的数字证书。该证�
     loaded model = load(filename_destination)
     result = loaded_model.score(X_test, y_test)
     print(result) 
-    ```
-
-    ```py
     0.9473684210526315 
     ```
 

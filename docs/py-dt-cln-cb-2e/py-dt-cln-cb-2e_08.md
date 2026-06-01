@@ -83,17 +83,8 @@
 
     ```py
     nls97.shape[0] 
-    ```
-
-    ```py
     8984 
-    ```
-
-    ```py
     X_train.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 6288 entries, 639330 to 166002
     Data columns (total 6 columns):
@@ -107,13 +98,7 @@
      5   gpaoverall  4237 non-null   float64
     dtypes: float64(6)
     memory usage: 343.9 KB 
-    ```
-
-    ```py
     y_train.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 6288 entries, 639330 to 166002
     Data columns (total 1 columns):
@@ -128,9 +113,6 @@
 
     ```py
     X_test.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 2696 entries, 624557 to 201518
     Data columns (total 6 columns):
@@ -144,13 +126,7 @@
      5   gpaoverall  1767 non-null   float64
     dtypes: float64(6)
     memory usage: 147.4 KB 
-    ```
-
-    ```py
     y_test.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 2696 entries, 624557 to 201518
     Data columns (total 1 columns):
@@ -224,9 +200,6 @@
 
     ```py
     X_train.corr() 
-    ```
-
-    ```py
      satverbal  satmath  gpascience  \
     satverbal        1.00     0.74        0.42  
     satmath          0.74     1.00        0.47  
@@ -283,9 +256,6 @@ memory usage: 294.8 KB
       train_test_split(ltpoland[feature_cols],\
       ltpoland[['temperature']], test_size=0.3, random_state=0)
     X_train.sample(5, random_state=99) 
-    ```
-
-    ```py
      year  month  latabs  latitude  elevation  longitude   country
     station                                   
     SIEDLCE    2023     11      52        52        152         22   Poland
@@ -293,33 +263,15 @@ memory usage: 294.8 KB
     BALICE     2023      1      50        50        241         20   Poland
     BALICE     2023      7      50        50        241         20   Poland
     BIALYSTOK  2023     11      53        53        151         23   Poland 
-    ```
-
-    ```py
     X_train.year.value_counts() 
-    ```
-
-    ```py
     year
     2023    84
     Name: count, dtype: int64 
-    ```
-
-    ```py
     X_train.country.value_counts() 
-    ```
-
-    ```py
     country
     Poland    84
     Name: count, dtype: int64 
-    ```
-
-    ```py
     (X_train.latitude!=X_train.latabs).sum() 
-    ```
-
-    ```py
     0 
     ```
 
@@ -331,9 +283,6 @@ memory usage: 294.8 KB
     X_train_tr = tr.transform(X_train)
     X_test_tr = tr.transform(X_test)
     X_train_tr.head() 
-    ```
-
-    ```py
      month  latabs  latitude  elevation  longitude
     station                                                
     OKECIE         1      52        52        110         21
@@ -350,9 +299,6 @@ memory usage: 294.8 KB
     tr.fit(X_train_tr)
     X_train_tr = tr.transform(X_train_tr)
     X_train_tr.head() 
-    ```
-
-    ```py
      month  latabs  elevation  longitude
     station                                      
     OKECIE         1      52        110         21
@@ -423,9 +369,6 @@ X_demo_train, X_demo_test, y_demo_train, y_demo_test =  \
     pd.get_dummies(X_demo_train,
       columns=['gender','maritalstatus'], dtype=float).\
       head(2).T 
-    ```
-
-    ```py
      606986             764231
     colenroct99      3\. 4-year college    1\. Not enrolled
     gender_Female                    1                  0
@@ -451,9 +394,6 @@ X_demo_train, X_demo_test, y_demo_train, y_demo_test =  \
     pd.get_dummies(X_demo_train,
       columns=['gender','maritalstatus'], dtype=float,
       drop_first=True).head(2).T 
-    ```
-
-    ```py
      606986           764231
     colenroct99           3\. 4-year college  1\. Not enrolled
     gender_Male                           0                1
@@ -474,9 +414,6 @@ X_demo_train, X_demo_test, y_demo_train, y_demo_test =  \
     X_demo_train_ohe = ohe.transform(X_demo_train)
     X_demo_test_ohe = ohe.transform(X_demo_test)
     X_demo_train_ohe.filter(regex='gen|mar', axis="columns").head(2).T 
-    ```
-
-    ```py
      606986   764231
     gender_Female                   1        0
     maritalstatus_Never-married     1        0
@@ -518,18 +455,9 @@ NLS 数据集中的大学入学特征可以视为顺序特征。其值从 *1. �
     ```py
     X_demo_train.colenroct99.\
       sort_values().unique() 
-    ```
-
-    ```py
     array(['1\. Not enrolled', '2\. 2-year college ', '3\. 4-year college'],
           dtype=object) 
-    ```
-
-    ```py
     X_demo_train.head() 
-    ```
-
-    ```py
      gender  maritalstatus        colenroct99
     606986  Female  Never-married  3\. 4-year college
     764231    Male        Married    1\. Not enrolled
@@ -558,36 +486,21 @@ NLS 数据集中的大学入学特征可以视为顺序特征。其值从 *1. �
 
     ```py
     X_demo_train_enc.head() 
-    ```
-
-    ```py
      gender  maritalstatus  colenroct99
     606986  Female  Never-married            2
     764231    Male        Married            0
     673419    Male  Never-married            2
     185535    Male        Married            0
     903011    Male  Never-married            0 
-    ```
-
-    ```py
     X_demo_train.colenroct99.value_counts().\
       sort_index() 
-    ```
-
-    ```py
      colenroct99
     1\. Not enrolled       2843
     2\. 2-year college      137
     3\. 4-year college      324
     Name: count, dtype: int64 
-    ```
-
-    ```py
     X_demo_train_enc.colenroct99.value_counts().\
       sort_index() 
-    ```
-
-    ```py
      colenroct99
     0              2843
     1               137
@@ -673,9 +586,6 @@ Name: count, dtype: int64
     covidtotals_ohe = ohe.fit_transform(covidtotals)
     covidtotals_ohe.filter(regex='location|region',
       axis="columns").sample(5, random_state=2).T 
-    ```
-
-    ```py
      31        157        2     170     78
     location                Bulgaria  Palestine  Algeria  Russia  Ghana
     region_Eastern Europe          1          0        0       1      0
@@ -700,9 +610,6 @@ Name: count, dtype: int64
      groupby(['col_0','col_1','col_2','col_3','col_4',
        'col_5','region2']).\
      size().reset_index(name="count") 
-    ```
-
-    ```py
      col_0  col_1  col_2  col_3  col_4  col_5          region2  count
     0      0      0      0      0      0      1        Caribbean      9
     1      0      0      0      0      0      1   Central Africa     10
@@ -763,13 +670,7 @@ Name: count, dtype: int64
 
     ```py
     y_train.total_cases.skew() 
-    ```
-
-    ```py
     6.092053479609332 
-    ```
-
-    ```py
     plt.hist(y_train.total_cases)
     plt.title("Total COVID-19 Cases (in millions)")
     plt.xlabel('Cases')
@@ -791,13 +692,7 @@ Name: count, dtype: int64
     tf = vt.LogTransformer(variables = ['total_cases'])
     y_train_tf = tf.fit_transform(y_train)
     y_train_tf.total_cases.skew() 
-    ```
-
-    ```py
     0.09944093918837159 
-    ```
-
-    ```py
     plt.hist(y_train_tf.total_cases)
     plt.title("Total COVID-19 Cases (log transformation)")
     plt.xlabel('Cases')
@@ -819,13 +714,7 @@ Name: count, dtype: int64
     tf = vt.BoxCoxTransformer(variables = ['total_cases'])
     y_train_tf = tf.fit_transform(y_train)
     y_train_tf.total_cases.skew() 
-    ```
-
-    ```py
     0.010531307863482307 
-    ```
-
-    ```py
     plt.hist(y_train_tf.total_cases)
     plt.title("Total COVID-19 Cases (Box Cox transformation)")
     plt.xlabel('Cases')
@@ -906,9 +795,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
       labels=[0,1,2,3,4,5,6,7,8,9])
     y_train.total_cases_group.value_counts().\
       sort_index() 
-    ```
-
-    ```py
      total_cases_group
     0    14
     1    13
@@ -940,9 +826,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     bintransformer = efd(q=10, variables=['total_cases'])
     y_train_bins, y_test_bins = runtransform(bintransformer, y_train, y_test)
     y_train_bins.total_cases.value_counts().sort_index() 
-    ```
-
-    ```py
      total_cases
     0    14
     1    13
@@ -965,9 +848,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     bintransformer = ewd(bins=10, variables=['total_cases'])
     y_train_bins, y_test_bins = runtransform(bintransformer, y_train, y_test)
     y_train_bins.total_cases.value_counts().sort_index() 
-    ```
-
-    ```py
      total_cases
     0    122
     1      2
@@ -988,9 +868,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
       join(y_train)
     y_train_bins.groupby("total_cases_group")["total_cases"].\
       agg(['min','max']) 
-    ```
-
-    ```py
      min           max
     total_cases_group                     
     0                      5,085     8,633,769
@@ -1024,9 +901,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
       pd.DataFrame(kbins.fit_transform(y_train),
       columns=['total_cases'], index=y_train.index)
     y_train_bins.total_cases.value_counts().sort_index() 
-    ```
-
-    ```py
      total_cases
     0    57
     1    19
@@ -1045,19 +919,10 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
 
     ```py
     y_train.total_cases.agg(['skew','kurtosis']) 
-    ```
-
-    ```py
     skew        6.092
     kurtosis   45.407
     Name: total_cases, dtype: float64 
-    ```
-
-    ```py
     y_train_bins.total_cases.agg(['skew','kurtosis']) 
-    ```
-
-    ```py
     skew       1.504
     kurtosis   2.281
     Name: total_cases, dtype: float64 
@@ -1070,9 +935,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     y_train.join(y_train_bins).\
       groupby(['total_cases_bin'])['total_cases'].\
       agg(['min','max','size']) 
-    ```
-
-    ```py
      min        max  size
     total_cases_bin                           
     0                    5,085    272,010    57
@@ -1143,9 +1005,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     X_train_mms = pd.DataFrame(scaler.fit_transform(X_train),
       columns=X_train.columns, index=X_train.index)
     X_train_mms.describe() 
-    ```
-
-    ```py
      population  total_deaths  aged_65_older  life_expectancy
     count          131.00        131.00         131.00           131.00
     mean             0.03          0.05           0.34             0.65
@@ -1164,9 +1023,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     X_train_ss = pd.DataFrame(scaler.fit_transform(X_train),
       columns=X_train.columns, index=X_train.index)
     X_train_ss.describe() 
-    ```
-
-    ```py
      population  total_deaths  aged_65_older  life_expectancy
     count         131.00        131.00         131.00           131.00
     mean           -0.00         -0.00          -0.00             0.00
@@ -1191,9 +1047,6 @@ Box-Cox 变换的 lambda 是 -0.02。作为比较，具有高斯分布特征的 
     X_train_rs = pd.DataFrame(scaler.fit_transform(X_train),
       columns=X_train.columns, index=X_train.index)
     X_train_rs.describe() 
-    ```
-
-    ```py
      population    total_deaths    aged_65_older    life_expectancy
     count         131.00          131.00           131.00             131.00
     mean            1.29            1.51             0.22              -0.16

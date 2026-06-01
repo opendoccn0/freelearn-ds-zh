@@ -73,13 +73,7 @@ from matplotlib.collections import PatchCollection
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     outer = Circle((0.0, 0.0), 1.0, zorder=0, fc="k")
-    ```
-
-    ```py
     ax.add_patch(outer)
     ```
 
@@ -87,25 +81,10 @@ from matplotlib.collections import PatchCollection
 
     ```py
     col = PatchCollection(
-    ```
-
-    ```py
         (Circle((x, y), r) for x, y, r in data),
-    ```
-
-    ```py
         facecolor="white", zorder=1, linewidth=0.2,
-    ```
-
-    ```py
         ls="-", ec="k"
-    ```
-
-    ```py
     )
-    ```
-
-    ```py
     ax.add_collection(col)
     ```
 
@@ -113,13 +92,7 @@ from matplotlib.collections import PatchCollection
 
     ```py
     ax.set_xlim((-1.1, 1.1))
-    ```
-
-    ```py
     ax.set_ylim((-1.1, 1.1))
-    ```
-
-    ```py
     ax.set_axis_off()
     ```
 
@@ -184,13 +157,7 @@ from shapely.geometry import Polygon, Point
 
     ```py
     polygon = Polygon(
-    ```
-
-    ```py
         [(0, 2), (-1, 1), (-0.5, -1), (0.5, -1), (1, 1)],
-    ```
-
-    ```py
     )
     ```
 
@@ -198,29 +165,11 @@ from shapely.geometry import Polygon, Point
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     poly_patch = mpl.patches.Polygon(
-    ```
-
-    ```py
         polygon.exterior.coords,
-    ```
-
-    ```py
         ec=(0,0,0,1), fc=(0.5,0.5,0.5,0.4))
-    ```
-
-    ```py
     ax.add_patch(poly_patch)
-    ```
-
-    ```py
     ax.set(xlim=(-1.05, 1.05), ylim=(-1.05, 2.05))
-    ```
-
-    ```py
     ax.set_axis_off()
     ```
 
@@ -228,9 +177,6 @@ from shapely.geometry import Polygon, Point
 
     ```py
     p1 = Point(0.0, 0.0)
-    ```
-
-    ```py
     p2 = Point(-1.0, -0.75)
     ```
 
@@ -238,17 +184,8 @@ from shapely.geometry import Polygon, Point
 
     ```py
     ax.plot(0.0, 0.0, "k*")
-    ```
-
-    ```py
     ax.annotate("p1", (0.0, 0.0), (0.05, 0.0))
-    ```
-
-    ```py
     ax.plot(-0.8, -0.75, "k*")
-    ```
-
-    ```py
     ax.annotate("p2", (-0.8, -0.75), (-0.8 + 0.05, -0.75))
     ```
 
@@ -256,13 +193,7 @@ from shapely.geometry import Polygon, Point
 
     ```py
     print("p1 inside polygon?", polygon.contains(p1))  # True
-    ```
-
-    ```py
     print("p2 inside polygon?", polygon.contains(p2)) 
-    ```
-
-    ```py
     # False
     ```
 
@@ -326,13 +257,7 @@ from skimage.feature import canny
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.imshow(edges, cmap="gray_r")
-    ```
-
-    ```py
     ax.set_axis_off()
     ```
 
@@ -383,29 +308,11 @@ from shapely.ops import triangulate
 
     ```py
     polygon = Polygon(
-    ```
-
-    ```py
         [(2.0, 1.0), (2.0, 1.5), (-4.0, 1.5), (-4.0, 0.5),
-    ```
-
-    ```py
         (-3.0, -1.5), (0.0, -1.5), (1.0, -2.0), (1.0,-0.5),
-    ```
-
-    ```py
         (0.0, -1.0), (-0.5, -1.0), (-0.5, 1.0)],
-    ```
-
-    ```py
         holes=[np.array([[-1.5, -0.5], [-1.5, 0.5],
-    ```
-
-    ```py
         [-2.5, 0.5], [-2.5, -0.5]])]
-    ```
-
-    ```py
     )
     ```
 
@@ -413,37 +320,13 @@ from shapely.ops import triangulate
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     plt_poly = mpl.patches.Polygon(polygon.exterior.coords,
-    ```
-
-    ```py
         ec=(0,0,0,1), fc=(0.5,0.5,0.5,0.4), zorder=0)
-    ```
-
-    ```py
     ax.add_patch(plt_poly)
-    ```
-
-    ```py
     plt_hole = mpl.patches.Polygon(
-    ```
-
-    ```py
         polygon.interiors[0].coords, ec="k", fc="w")
-    ```
-
-    ```py
     ax.add_patch(plt_hole)
-    ```
-
-    ```py
     ax.set(xlim=(-4.05, 2.05), ylim=(-2.05, 1.55))
-    ```
-
-    ```py
     ax.set_axis_off()
     ```
 
@@ -463,9 +346,6 @@ from shapely.ops import triangulate
 
     ```py
     filtered = filter(lambda p: polygon.contains(p),
-    ```
-
-    ```py
         triangles)
     ```
 
@@ -473,17 +353,8 @@ from shapely.ops import triangulate
 
     ```py
     patches = map(lambda p: mpl.patches.Polygon(
-    ```
-
-    ```py
         p.exterior.coords), filtered)
-    ```
-
-    ```py
     col = mpl.collections.PatchCollection(
-    ```
-
-    ```py
         patches, fc="none", ec="k")
     ```
 
@@ -568,13 +439,7 @@ from shapely.geometry import MultiPoint
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.plot(raw_points[:, 0], raw_points[:, 1], "kx")
-    ```
-
-    ```py
     ax.set_axis_off()
     ```
 
@@ -600,13 +465,7 @@ from shapely.geometry import MultiPoint
 
     ```py
     patch = mpl.patches.Polygon(
-    ```
-
-    ```py
         convex_hull.exterior.coords,
-    ```
-
-    ```py
         ec=(0,0,0,1), fc=(0.5,0.5,0.5,0.4), lw=1.2)
     ```
 
@@ -652,21 +511,9 @@ import numpy as np
 
     ```py
     class Bezier:
-    ```
-
-    ```py
         def __init__(self, *points):
-    ```
-
-    ```py
             self.points = points
-    ```
-
-    ```py
             self.nodes = n = len(points) - 1
-    ```
-
-    ```py
             self.degree = l = points[0].size
     ```
 
@@ -674,9 +521,6 @@ import numpy as np
 
     ```py
     self.coeffs = [binom(n, i)*p.reshape(
-    ```
-
-    ```py
         (l, 1)) for i, p in enumerate(points)]
     ```
 
@@ -684,9 +528,6 @@ import numpy as np
 
     ```py
         def __call__(self, t):
-    ```
-
-    ```py
             n = self.nodes
     ```
 
@@ -700,9 +541,6 @@ import numpy as np
 
     ```py
             vals = [c @ (t**i)*(1-t)**(n-i) for i,
-    ```
-
-    ```py
                c in enumerate(self.coeffs)]
     ```
 
@@ -716,17 +554,8 @@ import numpy as np
 
     ```py
     p1 = np.array([0.0, 0.0])
-    ```
-
-    ```py
     p2 = np.array([0.0, 1.0])
-    ```
-
-    ```py
     p3 = np.array([1.0, 1.0])
-    ```
-
-    ```py
     p4 = np.array([1.0, 3.0])
     ```
 
@@ -734,21 +563,9 @@ import numpy as np
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.plot([0.0, 0.0, 1.0, 1.0],
-    ```
-
-    ```py
          [0.0, 1.0, 1.0, 3.0], "*--k")
-    ```
-
-    ```py
     ax.set(xlabel="x", ylabel="y",
-    ```
-
-    ```py
         title="Bezier curve with 4 nodes, degree 3")
     ```
 
@@ -762,9 +579,6 @@ import numpy as np
 
     ```py
     t = np.linspace(0, 1)
-    ```
-
-    ```py
     v = b_curve(t)
     ```
 

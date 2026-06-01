@@ -734,9 +734,6 @@ Non—trainable params: 0
         validation_split=0.2,
         verbose=1            
     ) 
-    ```
-
-    ```py
     Epoch 1/3
     79/79 [==============================] - 75s 924ms/step - loss: 0.5757 - accuracy: 0.7060 - val_loss: 0.4365 - val_accuracy: 0.8222
     Epoch 2/3

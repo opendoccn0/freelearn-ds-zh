@@ -203,17 +203,8 @@ article.nlp()
 
     ```py
     title = article.title
-    ```
-
-    ```py
     title
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'After Raising $2.8M to Make Wishes Come True for Sick Kids, The 'Night of a Million Lights' Holiday Tour is Back'
     ```
 
@@ -221,17 +212,8 @@ article.nlp()
 
     ```py
     text = article.text
-    ```
-
-    ```py
     text[0:500]
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'The Night of A Million Lights is back—the holiday spectacular that delights thousands of visitors and raises millions to give sick children and their weary families a vacation.\n\n'Give Kids The World Village' has launched their second annual holiday lights extravaganza, running until Jan. 2\n\nIlluminating the Central Florida skyline, the 52-night open house will once again provide the public with a rare glimpse inside Give Kids The World Village, an 89-acre, whimsical nonprofit resort that provide'
     ```
 
@@ -239,21 +221,9 @@ article.nlp()
 
     ```py
     summary = article.summary
-    ```
-
-    ```py
     summary
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'The Night of A Million Lights is back—the holiday spectacular that delights thousands of visitors and raises millions to give sick children and their weary families a vacation.\nWhat began as an inventive pandemic pivot for Give Kids The World has evolved into Central Florida's most beloved new holiday tradition.\n"Last year's event grossed $2.8 million to make wishes come true for children struggling with illness and their families," spokesperson Cindy Elliott told GNN.\nThe 
-    ```
-
-    ```py
     display features 1.25M linear feet of lights, including 3.2 million lights that were donated by Walt Disney World.\nAll proceeds from Night of a Million Lights will support Give Kids The World, rated Four Stars by Charity Navigator 15 years in a row.'
     ```
 
@@ -261,17 +231,8 @@ article.nlp()
 
     ```py
     language = article.meta_lang
-    ```
-
-    ```py
     language
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'en'
     ```
 
@@ -279,73 +240,22 @@ article.nlp()
 
     ```py
     keywords = article.keywords
-    ```
-
-    ```py
     keywords
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     ['million',
-    ```
-
-    ```py
      'kids',
-    ```
-
-    ```py
      'children',
-    ```
-
-    ```py
      'lights',
-    ```
-
-    ```py
      'world',
-    ```
-
-    ```py
      'true',
-    ```
-
-    ```py
      'tour',
-    ```
-
-    ```py
      'wishes',
-    ```
-
-    ```py
      'sick',
-    ```
-
-    ```py
      'raising',
-    ```
-
-    ```py
      'night',
-    ```
-
-    ```py
      'village',
-    ```
-
-    ```py
      'guests',
-    ```
-
-    ```py
      'holiday',
-    ```
-
-    ```py
      'wish']
     ```
 
@@ -353,17 +263,8 @@ article.nlp()
 
     ```py
     image = article.meta_img
-    ```
-
-    ```py
     image
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'https://www.goodnewsnetwork.org/wp-content/uploads/2021/12/Christmas-disply-Night-of-a-Million-Lights-released.jpg'
     ```
 
@@ -383,17 +284,8 @@ article.nlp()
 
     ```py
     from newspaper import Config
-    ```
-
-    ```py
     config = Config()
-    ```
-
-    ```py
     config.browser_user_agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 12.0; rv:95.0) Gecko/20100101 Firefox/95.0'
-    ```
-
-    ```py
     config.request_timeout = 3
     ```
 
@@ -401,9 +293,6 @@ article.nlp()
 
     ```py
     import time
-    ```
-
-    ```py
     time.sleep(1)
     ```
 
@@ -417,85 +306,25 @@ article.nlp()
 
     ```py
     import spacy
-    ```
-
-    ```py
     nlp = spacy.load("en_core_web_md")
-    ```
-
-    ```py
     def extract_entities(text):
-    ```
-
-    ```py
         doc = nlp(text)
-    ```
-
-    ```py
         sentences = list(doc.sents)
-    ```
-
-    ```py
         entities = []
-    ```
-
-    ```py
         for sentence in sentences:
-    ```
-
-    ```py
             sentence_entities = []
-    ```
-
-    ```py
             sent_doc = nlp(sentence.text)
-    ```
-
-    ```py
             for ent in sent_doc.ents:
-    ```
-
-    ```py
                 if ent.label_ in ['PERSON', 'ORG', 'GPE']:
-    ```
-
-    ```py
                     entity = ent.text.strip()
-    ```
-
-    ```py
                     if "'s" in entity:
-    ```
-
-    ```py
                         cutoff = entity.index("'s")
-    ```
-
-    ```py
                         entity = entity[:cutoff]
-    ```
-
-    ```py
                     if entity != '':
-    ```
-
-    ```py
                         sentence_entities.append(entity)
-    ```
-
-    ```py
             sentence_entities = list(set(sentence_entities))
-    ```
-
-    ```py
             if len(sentence_entities) > 1:
-    ```
-
-    ```py
                 entities.append(sentence_entities)
-    ```
-
-    ```py
         return entities
     ```
 
@@ -503,17 +332,8 @@ article.nlp()
 
     ```py
     entities = extract_entities(text)
-    ```
-
-    ```py
     entities
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     [['Night', 'USA'],  ['Florida', 'Kissimmee'],  ['GNN', 'Cindy Elliott'],  ['the Centers for Disease Control and Prevention', 'CDC'],  ['Florida', 'Santa'],  ['Disney World', 'Central Florida']]
     ```
 
@@ -523,49 +343,16 @@ article.nlp()
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     def get_network_data(entities):
-    ```
-
-    ```py
         final_sources = []
-    ```
-
-    ```py
         final_targets = []
-    ```
-
-    ```py
         for row in entities:
-    ```
-
-    ```py
             source = row[0]
-    ```
-
-    ```py
             targets = row[1:]
-    ```
-
-    ```py
             for target in targets:
-    ```
-
-    ```py
                 final_sources.append(source)
-    ```
-
-    ```py
                 final_targets.append(target)
-    ```
-
-    ```py
         df = pd.DataFrame({'source':final_sources, 'target':final_targets})
-    ```
-
-    ```py
         return df
     ```
 
@@ -573,9 +360,6 @@ article.nlp()
 
     ```py
     network_df = get_network_data(entities)
-    ```
-
-    ```py
     network_df.head()
     ```
 
@@ -670,21 +454,9 @@ df.head()
 
     ```py
     text = df['text'][1]
-    ```
-
-    ```py
     entities = extract_entities(text)
-    ```
-
-    ```py
     network_df = get_network_data(entities)
-    ```
-
-    ```py
     G = nx.from_pandas_edgelist(network_df)
-    ```
-
-    ```py
     draw_graph(G, show_names=True, node_size=4, edge_width=1, font_size=12)
     ```
 
@@ -700,21 +472,9 @@ df.head()
 
     ```py
     text = df['text'][3]
-    ```
-
-    ```py
     entities = extract_entities(text)
-    ```
-
-    ```py
     network_df = get_network_data(entities)
-    ```
-
-    ```py
     G = nx.from_pandas_edgelist(network_df)
-    ```
-
-    ```py
     draw_graph(G, show_names=True, node_size=4, edge_width=1, font_size=12)
     ```
 
@@ -806,9 +566,6 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     bearer_token = 'your_bearer_token'
-    ```
-
-    ```py
     twitter_api = Api(bearer_token=bearer_token)
     ```
 
@@ -822,13 +579,7 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     def get_user_id(twitter_api, username):
-    ```
-
-    ```py
         user_data = twitter_api.get_users(usernames=username)
-    ```
-
-    ```py
         return user_data.data[0].id
     ```
 
@@ -836,29 +587,11 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     def get_timeline(twitter_api, username):
-    ```
-
-    ```py
         tweet_fields = ['created_at', 'text', 'lang']
-    ```
-
-    ```py
         user_id = get_user_id(twitter_api, username)
-    ```
-
-    ```py
         timeline_data = twitter_api.get_timelines(user_id, return_json=True, max_results=100, tweet_fields=tweet_fields)
-    ```
-
-    ```py
         df = pd.DataFrame(timeline_data['data'])
-    ```
-
-    ```py
         df.drop('id', axis=1, inplace=True)
-    ```
-
-    ```py
         return df
     ```
 
@@ -868,9 +601,6 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     df = get_timeline(twitter_api, 'officialsanta')
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -886,37 +616,13 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     def wrangle_and_enrich(df):
-    ```
-
-    ```py
         # give some space for splitting, sometimes things get smashed together
-    ```
-
-    ```py
         df['text'] = df['text'].str.replace('http', ' http')
-    ```
-
-    ```py
         df['text'] = df['text'].str.replace('@', ' @')
-    ```
-
-    ```py
         df['text'] = df['text'].str.replace('#', ' #')
-    ```
-
-    ```py
         # enrich dataframe with user mentions and hashtags
-    ```
-
-    ```py
         df['users'] = df['text'].apply(lambda tweet: [clean_user(token) for token in tweet.split() if token.startswith('@')])
-    ```
-
-    ```py
         df['tags'] = df['text'].apply(lambda tweet: [clean_hashtag(token) for token in tweet.split() if token.startswith('#')])
-    ```
-
-    ```py
         return df
     ```
 
@@ -924,13 +630,7 @@ Twitter 是一个非常适合 NLP 项目的宝藏。它是一个非常活跃的�
 
     ```py
     df = get_timeline(twitter_api, 'officialsanta')
-    ```
-
-    ```py
     df = wrangle_and_enrich(df)
-    ```
-
-    ```py
     df.head()
     ```
 

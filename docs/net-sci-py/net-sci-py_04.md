@@ -199,17 +199,8 @@ links[0:10]
 
     ```py
     import pandas as pd
-    ```
-
-    ```py
     url = 'https://en.wikipedia.org/wiki/Social_network_analysis'
-    ```
-
-    ```py
     data = pd.read_html(url)
-    ```
-
-    ```py
     type(data)
     ```
 
@@ -253,17 +244,8 @@ data[1]
 
     ```py
     url = 'https://en.wikipedia.org/wiki/Crime_in_Oregon'
-    ```
-
-    ```py
     data = pd.read_html(url)
-    ```
-
-    ```py
     df = data[1]
-    ```
-
-    ```py
     df.tail()
     ```
 
@@ -293,85 +275,25 @@ data[1]
 
     ```py
     from nltk.corpus import gutenberg
-    ```
-
-    ```py
     gutenberg.fileids()
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     ['austen-emma.txt',
-    ```
-
-    ```py
      'austen-persuasion.txt',
-    ```
-
-    ```py
      'austen-sense.txt',
-    ```
-
-    ```py
      'bible-kjv.txt',
-    ```
-
-    ```py
      'blake-poems.txt',
-    ```
-
-    ```py
      'bryant-stories.txt',
-    ```
-
-    ```py
      'burgess-busterbrown.txt',
-    ```
-
-    ```py
      'carroll-alice.txt',
-    ```
-
-    ```py
      'chesterton-ball.txt',
-    ```
-
-    ```py
      'chesterton-brown.txt',
-    ```
-
-    ```py
      'chesterton-thursday.txt',
-    ```
-
-    ```py
      'edgeworth-parents.txt',
-    ```
-
-    ```py
      'melville-moby_dick.txt',
-    ```
-
-    ```py
      'milton-paradise.txt',
-    ```
-
-    ```py
      'shakespeare-caesar.txt',
-    ```
-
-    ```py
      'shakespeare-hamlet.txt',
-    ```
-
-    ```py
      'shakespeare-macbeth.txt',
-    ```
-
-    ```py
      'whitman-leaves.txt']
     ```
 
@@ -381,21 +303,9 @@ data[1]
 
     ```py
     file = 'blake-poems.txt'
-    ```
-
-    ```py
     data = gutenberg.raw(file)
-    ```
-
-    ```py
     data[0:600]
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     '[Poems by William Blake 1789]\n\n \nSONGS OF INNOCENCE AND OF EXPERIENCE\nand THE BOOK of THEL\n\n\n SONGS OF INNOCENCE\n \n \n INTRODUCTION\n \n Piping down the valleys wild,\n   Piping songs of pleasant glee,\n On a cloud I saw a child,\n   And he laughing said to me:\n \n "Pipe a song about a Lamb!"\n   So I piped with merry cheer.\n "Piper, pipe that song again;"\n   So I piped: he wept to hear.\n \n "Drop thy pipe, thy happy pipe;\n   Sing thy songs of happy cheer:!"\n So I sang the same again,\n   While he wept with joy to hear.\n \n "Piper, sit thee down and write\n   In a book, that all may read."\n So he vanish\'d'
     ```
 
@@ -603,9 +513,6 @@ PoS 标注是一个过程，它将文本中的单词标记为相应的词性。�
 
     ```py
     url = 'https://www.gutenberg.org/files/5200/5200-0.txt'
-    ```
-
-    ```py
     text = requests.get(url).text
     ```
 
@@ -615,9 +522,6 @@ PoS 标注是一个过程，它将文本中的单词标记为相应的词性。�
 
     ```py
     cutoff = text.index('One morning')
-    ```
-
-    ```py
     text = text[cutoff:]
     ```
 
@@ -627,9 +531,6 @@ PoS 标注是一个过程，它将文本中的单词标记为相应的词性。�
 
     ```py
     cutoff = text.rindex('*** END OF THE PROJECT GUTENBERG EBOOK METAMORPHOSIS ***')
-    ```
-
-    ```py
     text = text[:cutoff]
     ```
 
@@ -660,57 +561,18 @@ One morning, when Gregor Samsa woke from troubled dreams, he found  himself tr
 
     ```py
     def get_data():
-    ```
-
-    ```py
         url = 'https://www.gutenberg.org/files/5200/5200-0.txt'
-    ```
-
-    ```py
         text = requests.get(url).text
-    ```
-
-    ```py
         # strip header junk
-    ```
-
-    ```py
         cutoff = text.index('One morning')
-    ```
-
-    ```py
         text = text[cutoff:]
-    ```
-
-    ```py
         # strip footer junk
-    ```
-
-    ```py
         cutoff = text.rindex('*** END OF THE PROJECT GUTENBERG EBOOK METAMORPHOSIS ***')
-    ```
-
-    ```py
         text = text[:cutoff]
-    ```
-
-    ```py
         # pre-processing to clean the text
-    ```
-
-    ```py
         text = text.replace('\r', ' ').replace('\n', ' ')
-    ```
-
-    ```py
         text = text.replace('â\x80\x99', '\'').replace('â\x80\x9c', '"')\
-    ```
-
-    ```py
          .replace('â\x80\x9d', '""').replace('â\x80\x94', ' ')
-    ```
-
-    ```py
         return text
     ```
 
@@ -718,17 +580,8 @@ One morning, when Gregor Samsa woke from troubled dreams, he found  himself tr
 
     ```py
     text = get_data()
-    ```
-
-    ```py
     text
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     'One morning, when Gregor Samsa woke from troubled dreams, he found  himself transformed in his bed into a horrible vermin. He lay on his  armour-like back, and if he lifted his head a little he could see his  brown belly, slightly domed and divided by arches into stiff sections.  The bedding was hardly able to cover it and seemed ready to slide off  any moment. His many legs, pitifully thin compared with the size of the  rest of him, waved about helplessly as he looked.    "What\'s happened to me?"" he thought'
     ```
 

@@ -112,13 +112,7 @@ import pint
 
     ```py
     print(distance.to("miles"))
-    ```
-
-    ```py
     print(distance.to_base_units())
-    ```
-
-    ```py
     print(distance.to_base_units().to_compact())
     ```
 
@@ -134,21 +128,9 @@ import pint
 
     ```py
     @ureg.wraps(ureg.meter, ureg.second)
-    ```
-
-    ```py
     def calc_depth(dropping_time):
-    ```
-
-    ```py
         # s = u*t + 0.5*a*t*t
-    ```
-
-    ```py
         # u = 0, a = 9.81
-    ```
-
-    ```py
         return 0.5*9.81*dropping_time*dropping_time
     ```
 
@@ -156,13 +138,7 @@ import pint
 
     ```py
     depth = calc_depth(0.05 * ureg.minute)
-    ```
-
-    ```py
     print("Depth", depth)
-    ```
-
-    ```py
     # Depth 44.144999999999996 meter
     ```
 
@@ -202,9 +178,6 @@ from uncertainties import ufloat, umath
 
     ```py
     seconds = ufloat(3.0, 0.4)
-    ```
-
-    ```py
     print(seconds)      # 3.0+/-0.4
     ```
 
@@ -212,9 +185,6 @@ from uncertainties import ufloat, umath
 
     ```py
     depth = 0.5*9.81*seconds*seconds
-    ```
-
-    ```py
     print(depth)      # 44+/-12
     ```
 
@@ -222,17 +192,8 @@ from uncertainties import ufloat, umath
 
     ```py
     other_depth = ufloat(44, 12)
-    ```
-
-    ```py
     time = umath.sqrt(2.0*other_depth/9.81)
-    ```
-
-    ```py
     print("Estimated time", time)
-    ```
-
-    ```py
     # Estimated time 3.0+/-0.4
     ```
 
@@ -294,17 +255,8 @@ import xarray as xr
 
     ```py
     dates = pd.date_range("2020-01-01", periods=365, name="date")
-    ```
-
-    ```py
     locations = list(range(25))
-    ```
-
-    ```py
     steps = rng.normal(0, 1, size=(365,25))
-    ```
-
-    ```py
     accumulated = np.add.accumulate(steps)
     ```
 
@@ -312,21 +264,9 @@ import xarray as xr
 
     ```py
     data_array = xr.Dataset({
-    ```
-
-    ```py
         "steps": (("date", "location"), steps),
-    ```
-
-    ```py
         "accumulated": (("date", "location"), accumulated)     },
-    ```
-
-    ```py
         {"location": locations, "date": dates}
-    ```
-
-    ```py
     )
     ```
 
@@ -354,17 +294,8 @@ accumulated (date, location) float64 -1.424 1.264 -0.8707 ... 8.935 -3.525
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     means["accumulated"].to_dataframe().plot(ax=ax)
-    ```
-
-    ```py
     ax.set(title="Mean accumulated values", 
-    ```
-
-    ```py
         xlabel="date", ylabel="value")
     ```
 
@@ -386,9 +317,6 @@ accumulated (date, location) float64 -1.424 1.264 -0.8707 ... 8.935 -3.525
 
     ```py
     new_data = xr.load_dataset("data.nc")
-    ```
-
-    ```py
     print(new_data)
     ```
 
@@ -441,13 +369,7 @@ import matplotlib.pyplot as plt
 
     ```py
     world = geopandas.read_file(
-    ```
-
-    ```py
         geopandas.datasets.get_path("naturalearth_lowres")
-    ```
-
-    ```py
     )
     ```
 
@@ -455,13 +377,7 @@ import matplotlib.pyplot as plt
 
     ```py
     cities = geopandas.read_file(
-    ```
-
-    ```py
         geopandas.datasets.get_path("naturalearth_cities")
-    ```
-
-    ```py
     )
     ```
 
@@ -469,9 +385,6 @@ import matplotlib.pyplot as plt
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     geoplot.polyplot(world, ax=ax, alpha=0.7)
     ```
 
@@ -479,9 +392,6 @@ import matplotlib.pyplot as plt
 
     ```py
     geoplot.pointplot(cities, ax=ax, fc="k", marker="2")
-    ```
-
-    ```py
     ax.axis((-180, 180, -90, 90))
     ```
 
@@ -517,29 +427,11 @@ Jupyter notebook 是一种流行的工具，广泛用于编写科学计算和数
 
     ```py
     import matplotlib.pyplot as plt
-    ```
-
-    ```py
     from numpy.random import default_rng
-    ```
-
-    ```py
     rng = default_rng(12345)
-    ```
-
-    ```py
     uniform_data = rng.uniform(-5, 5, size=(2, 100))
-    ```
-
-    ```py
     fig, ax = plt.subplots(tight_layout=True)
-    ```
-
-    ```py
     ax.scatter(uniform_data[0, :], uniform_data[1, :])
-    ```
-
-    ```py
     ax.set(title="Scatter plot", xlabel="x", ylabel="y")
     ```
 
@@ -600,9 +492,6 @@ import cerberus
 
     ```py
     float_schema = {"type": "float", "coerce": float, 
-    ```
-
-    ```py
         "min": -1.0, "max": 1.0}
     ```
 
@@ -610,41 +499,14 @@ import cerberus
 
     ```py
     item_schema = {
-    ```
-
-    ```py
         "type": "dict",
-    ```
-
-    ```py
         "schema": {
-    ```
-
-    ```py
             "id": {"type": "string"},
-    ```
-
-    ```py
             "number": {"type": "integer",
-    ```
-
-    ```py
             "coerce": int},
-    ```
-
-    ```py
         "lower": float_schema,
-    ```
-
-    ```py
         "upper": float_schema,
-    ```
-
-    ```py
         }
-    ```
-
-    ```py
     }
     ```
 
@@ -652,25 +514,10 @@ import cerberus
 
     ```py
     schema = {
-    ```
-
-    ```py
         "rows": {
-    ```
-
-    ```py
             "type": "list",
-    ```
-
-    ```py
             "schema": item_schema
-    ```
-
-    ```py
         }
-    ```
-
-    ```py
     }
     ```
 
@@ -684,13 +531,7 @@ import cerberus
 
     ```py
     with open("sample.csv") as f:
-    ```
-
-    ```py
         dr = csv.DictReader(f)
-    ```
-
-    ```py
         document = {"rows": list(dr)}
     ```
 
@@ -710,9 +551,6 @@ import cerberus
 
     ```py
     for row_n, errs in errors.items():
-    ```
-
-    ```py
                 print(f"row {row_n}: {errs}")
     ```
 
@@ -786,25 +624,10 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     # mandelbrot/cython_mandel.pyx
-    ```
-
-    ```py
     import numpy as np
-    ```
-
-    ```py
     cimport numpy as np
-    ```
-
-    ```py
     cimport cython
-    ```
-
-    ```py
     ctypedef Py_ssize_t Int
-    ```
-
-    ```py
     ctypedef np.float64_t Double
     ```
 
@@ -812,21 +635,9 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     cdef int in_mandel(Double cx, Double cy, int max_iter):
-    ```
-
-    ```py
         cdef Double x = cx
-    ```
-
-    ```py
         cdef Double y = cy
-    ```
-
-    ```py
         cdef Double x2, y2
-    ```
-
-    ```py
         cdef Int i
     ```
 
@@ -834,33 +645,12 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
         for i in range(max_iter):
-    ```
-
-    ```py
             x2 = x**2
-    ```
-
-    ```py
             y2 = y**2
-    ```
-
-    ```py
             if (x2 + y2) >= 4:
-    ```
-
-    ```py
                 return i
-    ```
-
-    ```py
             y = 2.0*x*y + cy
-    ```
-
-    ```py
             x = x2 - y2 + cx
-    ```
-
-    ```py
         return max_iter
     ```
 
@@ -868,13 +658,7 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     @cython.boundscheck(False)
-    ```
-
-    ```py
     @cython.wraparound(False)
-    ```
-
-    ```py
     def compute_mandel(int N_x, int N_y, int N_iter):
     ```
 
@@ -882,17 +666,8 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
         cdef double xlim_l = -2.5
-    ```
-
-    ```py
         cdef double xlim_u = 0.5
-    ```
-
-    ```py
         cdef double ylim_l = -1.2
-    ```
-
-    ```py
         cdef double ylim_u = 1.2
     ```
 
@@ -900,29 +675,11 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
         cdef np.ndarray x_vals = np.linspace(xlim_l,
-    ```
-
-    ```py
             xlim_u, N_x, dtype=np.float64)
-    ```
-
-    ```py
         cdef np.ndarray y_vals = np.linspace(ylim_l,
-    ```
-
-    ```py
             ylim_u, N_y, dtype=np.float64)
-    ```
-
-    ```py
         cdef np.ndarray height = np.empty(
-    ```
-
-    ```py
             (N_x, N_y),dtype=np.int64)
-    ```
-
-    ```py
         cdef Int i, j
     ```
 
@@ -930,21 +687,9 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
         for i in range(N_x):
-    ```
-
-    ```py
             for j in range(N_y):
-    ```
-
-    ```py
                 height[i, j] = in_mandel(
-    ```
-
-    ```py
                     xx_vals[i], y_vals[j], N_iter)
-    ```
-
-    ```py
             return height
     ```
 
@@ -952,17 +697,8 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     # mandelbrot/setup.py
-    ```
-
-    ```py
     import numpy as np
-    ```
-
-    ```py
     from setuptools import setup, Extension
-    ```
-
-    ```py
     from Cython.Build import cythonize
     ```
 
@@ -970,29 +706,11 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     hybrid = Extension(
-    ```
-
-    ```py
         "hybrid_mandel",
-    ```
-
-    ```py
         sources=["python_mandel.py"],
-    ```
-
-    ```py
         include_dirs=[np.get_include()],
-    ```
-
-    ```py
         define_macros=[("NPY_NO_DEPRECATED_API",
-    ```
-
-    ```py
             "NPY_1_7_API_VERSION")]
-    ```
-
-    ```py
     )
     ```
 
@@ -1000,29 +718,11 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     cython = Extension(
-    ```
-
-    ```py
         "cython_mandel",
-    ```
-
-    ```py
         sources=["cython_mandel.pyx"],
-    ```
-
-    ```py
         include_dirs=[np.get_include()],
-    ```
-
-    ```py
         define_macros=[("NPY_NO_DEPRECATED_API",
-    ```
-
-    ```py
             "NPY_1_7_API_VERSION")]
-    ```
-
-    ```py
     )
     ```
 
@@ -1030,25 +730,10 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     extensions = [hybrid, cython]
-    ```
-
-    ```py
     setup(
-    ```
-
-    ```py
         ext_modules = cythonize(
-    ```
-
-    ```py
             extensions, compiler_directives={
-    ```
-
-    ```py
     		    "language_level": "3"}),
-    ```
-
-    ```py
     )
     ```
 
@@ -1064,17 +749,8 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     # run.py
-    ```
-
-    ```py
     from time import time
-    ```
-
-    ```py
     from functools import wraps
-    ```
-
-    ```py
     import matplotlib.pyplot as plt
     ```
 
@@ -1082,25 +758,10 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     from mandelbrot.python_mandel import compute_mandel
-    ```
-
-    ```py
                 as compute_mandel_py
-    ```
-
-    ```py
     from mandelbrot.hybrid_mandel import compute_mandel
-    ```
-
-    ```py
                 as compute_mandel_hy
-    ```
-
-    ```py
     from mandelbrot.cython_mandel import compute_mandel
-    ```
-
-    ```py
                 as compute_mandel_cy
     ```
 
@@ -1108,41 +769,14 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     def timer(func, name):
-    ```
-
-    ```py
     	@wraps(func)
-    ```
-
-    ```py
     	def wrapper(*args, **kwargs):
-    ```
-
-    ```py
     		t_start = time()
-    ```
-
-    ```py
     		val = func(*args, **kwargs)
-    ```
-
-    ```py
     		t_end = time()
-    ```
-
-    ```py
     		print(f"Time taken for {name}:
-    ```
-
-    ```py
     			{t_end - t_start}")
-    ```
-
-    ```py
     		return val
-    ```
-
-    ```py
     	return wrapper
     ```
 
@@ -1150,25 +784,10 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     mandel_py = timer(compute_mandel_py, "Python")
-    ```
-
-    ```py
     mandel_hy = timer(compute_mandel_hy, "Hybrid")
-    ```
-
-    ```py
     mandel_cy = timer(compute_mandel_cy, "Cython")
-    ```
-
-    ```py
     Nx = 320
-    ```
-
-    ```py
     Ny = 240
-    ```
-
-    ```py
     steps = 255
     ```
 
@@ -1176,13 +795,7 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     mandel_py(Nx, Ny, steps)
-    ```
-
-    ```py
     mandel_hy(Nx, Ny, steps)
-    ```
-
-    ```py
     vals = mandel_cy(Nx, Ny, steps)
     ```
 
@@ -1190,13 +803,7 @@ y_vals = np.linspace(ylim_l, ylim_u,
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.imshow(vals.T, extent=(-2.5, 0.5, -1.2, 1.2))
-    ```
-
-    ```py
     plt.show()
     ```
 
@@ -1270,9 +877,6 @@ import dask.dataframe as dd
 
     ```py
     data = dd.read_csv("sample.csv", dtype={
-    ```
-
-    ```py
         "number":"object"})
     ```
 
@@ -1280,9 +884,6 @@ import dask.dataframe as dd
 
     ```py
     sum_data = data.lower + data.upper
-    ```
-
-    ```py
     print(sum_data)
     ```
 
@@ -1301,9 +902,6 @@ Dask Name: add, 4 graph layers
 
     ```py
     result = sum_data.compute()
-    ```
-
-    ```py
     print(result.head())
     ```
 
@@ -1322,9 +920,6 @@ dtype:  float64
 
     ```py
     means = data[["lower", "upper"]].mean().compute()
-    ```
-
-    ```py
     print(means)
     ```
 
@@ -1412,9 +1007,6 @@ def get_data():
 
     ```py
     data.to_csv("data.csv")
-    ```
-
-    ```py
     labels.to_csv("labels.csv")
     ```
 
@@ -1422,9 +1014,6 @@ def get_data():
 
     ```py
     X_train, X_test, y_train, y_test = train_test_split(
-    ```
-
-    ```py
         data,labels, test_size=0.2, random_state=23456)
     ```
 
@@ -1432,17 +1021,8 @@ def get_data():
 
     ```py
     X_train.index.to_series().to_csv("train_index.csv",
-    ```
-
-    ```py
         index=False, header=False)
-    ```
-
-    ```py
     X_test.index.to_series().to_csv("test_index.csv",
-    ```
-
-    ```py
         index=False, header=False)
     ```
 
@@ -1450,9 +1030,6 @@ def get_data():
 
     ```py
     classifier = DecisionTreeClassifier(random_state=34567)
-    ```
-
-    ```py
     classifer.fit(X_train, y_train)
     ```
 
@@ -1460,21 +1037,9 @@ def get_data():
 
     ```py
     feat_importance = pd.DataFrame(
-    ```
-
-    ```py
     	classifier.feature_importances_,
-    ```
-
-    ```py
     	index=classifier.feature_names_in_,
-    ```
-
-    ```py
     	columns=["Importance"])
-    ```
-
-    ```py
     feat_importance.to_csv("feature_importance.csv")
     ```
 
@@ -1482,9 +1047,6 @@ def get_data():
 
     ```py
     train_predictions = classifier.predict(X_train)
-    ```
-
-    ```py
     test_predictions = classifier.predict(X_test)
     ```
 
@@ -1492,25 +1054,10 @@ def get_data():
 
     ```py
     pd.Series(train_predictions,index=X_train.index,
-    ```
-
-    ```py
         name="Predicted label").to_csv(
-    ```
-
-    ```py
     		"train_predictions.csv")
-    ```
-
-    ```py
     pd.Series(test_predictions,index=X_test.index,
-    ```
-
-    ```py
         name="Predicted label").to_csv(
-    ```
-
-    ```py
     		"test_predictions.csv")
     ```
 
@@ -1518,57 +1065,18 @@ def get_data():
 
     ```py
     fig, (ax1, ax2) = plt.subplots(1, 2, tight_layout=True)
-    ```
-
-    ```py
     ax1.set_title("Confusion matrix for training data")
-    ```
-
-    ```py
     ax2.set_title("Confusion matrix for test data")
-    ```
-
-    ```py
     ConfusionMatrixDisplay.from_predictions(
-    ```
-
-    ```py
     	y_train, train_predictions,
-    ```
-
-    ```py
     	ax=ax1 cmap="Greys", colorbar=False)
-    ```
-
-    ```py
     ConfusionMatrixDisplay.from_predictions(
-    ```
-
-    ```py
     	y_test, test_predictions,
-    ```
-
-    ```py
     	ax=ax2 cmap="Greys", colorbar=False)
-    ```
-
-    ```py
     print(f"Train accuracy {accuracy_score(y_train, train_predictions)}",
-    ```
-
-    ```py
     	f"Test accuracy {accuracy_score(y_test, test_predictions)}",
-    ```
-
-    ```py
     	sep="\n")
-    ```
-
-    ```py
     # Train accuracy 1.0
-    ```
-
-    ```py
     # Test accuracy 0.65
     ```
 

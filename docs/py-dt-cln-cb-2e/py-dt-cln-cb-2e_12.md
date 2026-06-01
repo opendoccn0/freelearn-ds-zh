@@ -488,9 +488,6 @@ bd.getcnts(nls97,
     bd.getcnts(nls97,
       ['maritalstatus','colenroct20'],
       "colenroct20.str[0:1]=='1'") 
-    ```
-
-    ```py
      maritalstatus       colenroct00   catcnt    totcnt    percent
     0         Divorced   1\. Not enrolled      560       669       0.84
     3          Married   1\. Not enrolled     2264      3068       0.74
@@ -839,9 +836,6 @@ ca.adjmeans(coviddaily, 'location','new_cases','casedate')
 
     ```py
     ca.adjmeans(coviddaily, 'location','new_cases','casedate', 5000) 
-    ```
-
-    ```py
      byvar     avgvar     sumvar     byvarcnt
     0             Afghanistan      1,129    231,539          205
     1                 Albania      1,855    322,772          174
@@ -1591,9 +1585,6 @@ birthyear                     1917           1899
 
     ```py
     nls97.originalid.head(7) 
-    ```
-
-    ```py
     0    1
     1    2
     2    3
@@ -1602,15 +1593,9 @@ birthyear                     1917           1899
     5    6
     6    7
     Name: originalid, dtype: int64 
-    ```
-
-    ```py
     nls97.loc[nls97.originalid==2,"originalid"] = 1
     nls97.loc[nls97.originalid.between(3,7), "originalid"] = np.nan
     nls97.originalid.head(7) 
-    ```
-
-    ```py
     0    1.0
     1    1.0
     2    NaN
@@ -1619,9 +1604,6 @@ birthyear                     1917           1899
     5    NaN
     6    NaN
     Name: originalid, dtype: float64 
-    ```
-
-    ```py
     nls97["highestgradecompleted"] = nls97.highestgradecompleted.replace(95, np.nan) 
     ```
 
@@ -1731,9 +1713,6 @@ birthyear                     1917           1899
     print("Mean Absolute Error: %.2f, R-squared: %.2f" %
       (scores['test_neg_mean_absolute_error'].mean(),
       scores['test_r2'].mean())) 
-    ```
-
-    ```py
     Mean Absolute Error: -2.53, R-squared: 0.82 
     ```
 
@@ -1880,9 +1859,6 @@ ttr=TransformedTargetRegressor(regressor=pipe1,
     print("Mean Absolute Error: %.2f, R-squared: %.2f" %
       (scores['test_neg_mean_absolute_error'].mean(),
       scores['test_r2'].mean())) 
-    ```
-
-    ```py
     Mean Absolute Error: -32899.64, R-squared: 0.16 
     ```
 

@@ -84,13 +84,7 @@ from community import community_louvain
 
     ```py
     import networkx as nx
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     G = nx.les_miserables_graph()
     ```
 
@@ -100,13 +94,7 @@ from community import community_louvain
 
     ```py
     df = nx.to_pandas_edgelist(G)[['source', 'target']]
-    ```
-
-    ```py
     # dropping 'weight'
-    ```
-
-    ```py
     G = nx.from_pandas_edgelist(df)
     ```
 
@@ -123,73 +111,22 @@ nx.info(G)
 
     ```py
     def draw_graph(G, show_names=False, node_size=1, font_size=10, edge_width=0.5):
-    ```
-
-    ```py
         import numpy as np
-    ```
-
-    ```py
         from IPython.display import SVG
-    ```
-
-    ```py
         from sknetwork.visualization import svg_graph
-    ```
-
-    ```py
         from sknetwork.data import Bunch
-    ```
-
-    ```py
         from sknetwork.ranking import PageRank
-    ```
-
-    ```py
         adjacency = nx.to_scipy_sparse_matrix(G, nodelist= None, dtype=None, weight='weight', format='csr')
-    ```
-
-    ```py
         names = np.array(list(G.nodes()))
-    ```
-
-    ```py
         graph = Bunch()
-    ```
-
-    ```py
         graph.adjacency = adjacency
-    ```
-
-    ```py
         graph.names = np.array(names)
-    ```
-
-    ```py
         pagerank = PageRank()
-    ```
-
-    ```py
         scores = pagerank.fit_transform(adjacency)
-    ```
-
-    ```py
         if show_names:
-    ```
-
-    ```py
             image = svg_graph(graph.adjacency, font_size = font_size , node_size=node_size, names=graph.names, width=700, height=500, scores=scores, edge_width = edge_width)
-    ```
-
-    ```py
         else:
-    ```
-
-    ```py
             image = svg_graph(graph.adjacency, node_size = node_size, width=700, height=500, scores = scores, edge_width=edge_width)
-    ```
-
-    ```py
         return SVG(image)
     ```
 
@@ -237,9 +174,6 @@ nx.info(G)
 
     ```py
     G_copy = G.copy()
-    ```
-
-    ```py
     G_copy.remove_nodes_from(['Valjean', 'Marius', 'Fantine', 'Cosette', 'Bamatabois'])
     ```
 
@@ -263,13 +197,7 @@ nx.info(G)
 
     ```py
     components = list(nx.connected_components(G_copy))
-    ```
-
-    ```py
     len(components)
-    ```
-
-    ```py
     10
     ```
 
@@ -279,17 +207,8 @@ NetworkX 说有 `10` 个连通组件，但孤立节点除了可能与自身连�
 
     ```py
     G_copy = nx.k_core(G_copy, 1)
-    ```
-
-    ```py
     components = list(nx.connected_components(G_copy))
-    ```
-
-    ```py
     len(components)
-    ```
-
-    ```py
     4
     ```
 
@@ -299,13 +218,7 @@ NetworkX 说有 `10` 个连通组件，但孤立节点除了可能与自身连�
 
     ```py
     community = components[0]
-    ```
-
-    ```py
     G_community = G_copy.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -321,13 +234,7 @@ NetworkX 说有 `10` 个连通组件，但孤立节点除了可能与自身连�
 
     ```py
     community = components[1]
-    ```
-
-    ```py
     G_community = G_copy.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=4)
     ```
 
@@ -343,13 +250,7 @@ NetworkX 说有 `10` 个连通组件，但孤立节点除了可能与自身连�
 
     ```py
     community = components[2]
-    ```
-
-    ```py
     G_community = G_copy.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=4)
     ```
 
@@ -365,13 +266,7 @@ NetworkX 说有 `10` 个连通组件，但孤立节点除了可能与自身连�
 
     ```py
     community = components[3]
-    ```
-
-    ```py
     G_community = G_copy.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=4)
     ```
 
@@ -423,45 +318,15 @@ Louvain 方法的创始人能够在一个包含数亿个节点和超过十亿条
 
     ```py
     def draw_partition(G, partition):
-    ```
-
-    ```py
         import matplotlib.cm as cm
-    ```
-
-    ```py
         import matplotlib.pyplot as plt
-    ```
-
-    ```py
         # draw the graph
-    ```
-
-    ```py
         plt.figure(3,figsize=(12,12))
-    ```
-
-    ```py
         pos = nx.spring_layout(G)
-    ```
-
-    ```py
         # color the nodes according to their partition
-    ```
-
-    ```py
         cmap = cm.get_cmap('jet', max(partition.values()) + 1)
-    ```
-
-    ```py
         nx.draw_networkx_nodes(G, pos, partition.keys(), node_size=40, cmap=cmap, node_color = list(partition.values()))
-    ```
-
-    ```py
         nx.draw_networkx_edges(G, pos, alpha=0.5, width = 0.3)
-    ```
-
-    ```py
         return plt.show()
     ```
 
@@ -469,9 +334,6 @@ Louvain 方法的创始人能够在一个包含数亿个节点和超过十亿条
 
     ```py
     partition = community_louvain.best_partition(G, resolution=1)
-    ```
-
-    ```py
     draw_partition(G, partition)
     ```
 
@@ -487,57 +349,18 @@ Louvain 方法的创始人能够在一个包含数亿个节点和超过十亿条
 
     ```py
     partition
-    ```
-
-    ```py
     {'Napoleon': 1,
-    ```
-
-    ```py
      'Myriel': 1,
-    ```
-
-    ```py
      'MlleBaptistine': 1,
-    ```
-
-    ```py
      'MmeMagloire': 1,
-    ```
-
-    ```py
      'CountessDeLo': 1,
-    ```
-
-    ```py
      'Geborand': 1,
-    ```
-
-    ```py
       …
-    ```
-
-    ```py
      'Grantaire': 0,
-    ```
-
-    ```py
      'Child1': 0,
-    ```
-
-    ```py
      'Child2': 0,
-    ```
-
-    ```py
      'BaronessT': 2,
-    ```
-
-    ```py
      'MlleVaubois': 2,
-    ```
-
-    ```py
      'MotherPlutarch': 0}
     ```
 
@@ -581,41 +404,14 @@ from networkx.algorithms.community.label_propagation import label_propagation_co
 
     ```py
     communities = list(communities)
-    ```
-
-    ```py
     communities[0]
-    ```
-
-    ```py
     {'Champtercier',
-    ```
-
-    ```py
      'Count',
-    ```
-
-    ```py
      'CountessDeLo',
-    ```
-
-    ```py
      'Cravatte',
-    ```
-
-    ```py
      'Geborand',
-    ```
-
-    ```py
      'Myriel',
-    ```
-
-    ```py
      'Napoleon',
-    ```
-
-    ```py
      'OldMan'}
     ```
 
@@ -625,13 +421,7 @@ from networkx.algorithms.community.label_propagation import label_propagation_co
 
     ```py
     community = communities[1]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -647,13 +437,7 @@ from networkx.algorithms.community.label_propagation import label_propagation_co
 
     ```py
     community = communities[2]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -669,13 +453,7 @@ from networkx.algorithms.community.label_propagation import label_propagation_co
 
     ```py
     community = communities[3]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -727,9 +505,6 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     communities = girvan_newman(G)
-    ```
-
-    ```py
     communities = list(communities)
     ```
 
@@ -737,9 +512,6 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     len(communities)
-    ```
-
-    ```py
     76
     ```
 
@@ -757,13 +529,7 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     community = communities[0]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -779,13 +545,7 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     community = communities[1]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -801,13 +561,7 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     community = communities[2]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -823,13 +577,7 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     community = communities[3]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 
@@ -845,13 +593,7 @@ Girvan-Newman 算法通过尽可能少地切割边来识别社区，从而将网
 
     ```py
     community = communities[4]
-    ```
-
-    ```py
     G_community = G.subgraph(community)
-    ```
-
-    ```py
     draw_graph(G_community, show_names=True, node_size=5)
     ```
 

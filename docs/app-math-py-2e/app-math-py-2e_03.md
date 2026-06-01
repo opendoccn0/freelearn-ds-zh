@@ -90,33 +90,12 @@ python3.10 -m pip install sympy jaxlib jax sympy diffrax
 
     ```py
     class Polynomial:
-    ```
-
-    ```py
         """Basic polynomial class"""
-    ```
-
-    ```py
         def __init__(self, coeffs):
-    ```
-
-    ```py
            self.coeffs = coeffs
-    ```
-
-    ```py
         def __repr__(self):
-    ```
-
-    ```py
            return f"Polynomial({repr(self.coeffs)})"
-    ```
-
-    ```py
         def __call__(self, x):
-    ```
-
-    ```py
           return sum(coeff*x**i for i, coeff in enumerate(    	        self.coeffs))
     ```
 
@@ -124,21 +103,9 @@ python3.10 -m pip install sympy jaxlib jax sympy diffrax
 
     ```py
         def differentiate(self):
-    ```
-
-    ```py
           """Differentiate the polynomial and return the derivative"""
-    ```
-
-    ```py
             coeffs = [i*c for i, c in enumerate(
-    ```
-
-    ```py
                 self.coeffs[1:], start=1)]
-    ```
-
-    ```py
             return Polynomial(coeffs)
     ```
 
@@ -146,25 +113,10 @@ python3.10 -m pip install sympy jaxlib jax sympy diffrax
 
     ```py
         def integrate(self, constant=0):
-    ```
-
-    ```py
           """Integrate the polynomial and return the integral"""
-    ```
-
-    ```py
             coeffs = [float(constant)]
-    ```
-
-    ```py
             coeffs += [c/i for i, c in enumerate(
-    ```
-
-    ```py
                 self.coeffs, start=1)]
-    ```
-
-    ```py
             return Polynomial(coeffs)
     ```
 
@@ -172,21 +124,9 @@ python3.10 -m pip install sympy jaxlib jax sympy diffrax
 
     ```py
     p = Polynomial([1, -2, 1])
-    ```
-
-    ```py
     p.differentiate()
-    ```
-
-    ```py
     # Polynomial([-2, 2])
-    ```
-
-    ```py
     p.integrate(constant=1)
-    ```
-
-    ```py
     # Polynomial([1.0, 1.0, -1.0, 0.3333333333])
     ```
 
@@ -260,9 +200,6 @@ import sympy
 
     ```py
     fp = sympy.simplify(sympy.diff(f))
-    ```
-
-    ```py
     print(fp)  # (-x**2 + 4*x - 2)*exp(3 - x)
     ```
 
@@ -270,9 +207,6 @@ import sympy
 
     ```py
     fp2 = (2*x - 2)*sympy.exp(3 - x) - (
-    ```
-
-    ```py
         x**2 - 2*x)*sympy.exp(3 - x)
     ```
 
@@ -286,9 +220,6 @@ import sympy
 
     ```py
     F = sympy.integrate(fp, x)
-    ```
-
-    ```py
     print(F)  # (x**2 - 2*x)*exp(3 - x)
     ```
 
@@ -361,13 +292,7 @@ SciPy 包含用于求解方程的例程（以及许多其他功能）。求根�
 
     ```py
     from math import exp
-    ```
-
-    ```py
     def f(x):
-    ```
-
-    ```py
       return x*(x - 2)*exp(3 - x)
     ```
 
@@ -375,9 +300,6 @@ SciPy 包含用于求解方程的例程（以及许多其他功能）。求根�
 
     ```py
     def fp(x):
-    ```
-
-    ```py
       return -(x**2 - 4*x + 2)*exp(3 - x)
     ```
 
@@ -385,9 +307,6 @@ SciPy 包含用于求解方程的例程（以及许多其他功能）。求根�
 
     ```py
     optimize.newton(f, 1, fprime=fp) # Using the Newton-Raphson method
-    ```
-
-    ```py
     # 2.0
     ```
 
@@ -395,9 +314,6 @@ SciPy 包含用于求解方程的例程（以及许多其他功能）。求根�
 
     ```py
     optimize.newton(f, 1., x1=1.5) # Using x1 = 1.5 and the secant method
-    ```
-
-    ```py
     # 1.9999999999999862
     ```
 
@@ -486,9 +402,6 @@ from scipy import integrate
 
     ```py
     def erf_integrand(t):
-    ```
-
-    ```py
         return np.exp(-t**2)
     ```
 
@@ -498,9 +411,6 @@ from scipy import integrate
 
     ```py
     val_quad, err_quad = integrate.quad(erf_integrand, -1.0, 1.0)
-    ```
-
-    ```py
     # (1.493648265624854, 1.6582826951881447e-14)
     ```
 
@@ -510,17 +420,8 @@ from scipy import integrate
 
     ```py
     val_quadr, err_quadr =
-    ```
-
-    ```py
         integrate.quadrature(
-    ```
-
-    ```py
             erf_integrand, -1.0, 1.0)
-    ```
-
-    ```py
     # (1.4936482656450039, 7.459897144457273e-10)
     ```
 
@@ -616,9 +517,6 @@ def true_solution(t):
 
     ```py
     t_vals = sol.t
-    ```
-
-    ```py
     T_vals = sol.y[0, :]
     ```
 
@@ -626,21 +524,9 @@ def true_solution(t):
 
     ```py
     fig, (ax1, ax2) = plt.subplots(1, 2, tight_layout=True)
-    ```
-
-    ```py
     ax1.plot(t_vals, T_valsm "k")
-    ```
-
-    ```py
     ax1.set_xlabel("$t$")
-    ```
-
-    ```py
     ax1.set_ylabel("$T$")
-    ```
-
-    ```py
     ax1.set_title("Solution of the cooling equation")
     ```
 
@@ -656,17 +542,8 @@ def true_solution(t):
 
     ```py
     ax2.semilogy(t_vals, err, "k")
-    ```
-
-    ```py
     ax2.set_xlabel("$t$")
-    ```
-
-    ```py
     ax2.set_ylabel("Error")
-    ```
-
-    ```py
     ax2.set_title("Error in approximation")
     ```
 
@@ -749,13 +626,7 @@ def euler(func, t_range, y0, step_size):
 
     ```py
     def predator_prey_system(t, y):
-    ```
-
-    ```py
         return np.array([5*y[0] - 0.1*y[0]*y[1],
-    ```
-
-    ```py
             0.1*y[1]*y[0] - 6*y[1]])
     ```
 
@@ -763,13 +634,7 @@ def euler(func, t_range, y0, step_size):
 
     ```py
     p = np.linspace(0, 100, 25)
-    ```
-
-    ```py
     w = np.linspace(0, 100, 25)
-    ```
-
-    ```py
     P, W = np.meshgrid(p, w)
     ```
 
@@ -783,21 +648,9 @@ def euler(func, t_range, y0, step_size):
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.quiver(P, W, dp, dw)
-    ```
-
-    ```py
     ax.set_title("Population dynamics for two competing species")
-    ```
-
-    ```py
     ax.set_xlabel("P")
-    ```
-
-    ```py
     ax.set_ylabel("W")
     ```
 
@@ -819,25 +672,10 @@ def euler(func, t_range, y0, step_size):
 
     ```py
     from scipy import integrate
-    ```
-
-    ```py
     t_range = (0.0, 5.0)
-    ```
-
-    ```py
     sol = integrate.solve_ivp(predator_prey_system,
-    ```
-
-    ```py
                               t_range,
-    ```
-
-    ```py
                               initial_conditions,
-    ```
-
-    ```py
                               max_step=0.01)
     ```
 
@@ -845,13 +683,7 @@ def euler(func, t_range, y0, step_size):
 
     ```py
     ax.plot(initial_conditions[0],
-    ```
-
-    ```py
         initial_conditions[1], "ko")
-    ```
-
-    ```py
     ax.plot(sol.y[0, :], sol.y[1, :], "k", linewidth=0.5)
     ```
 
@@ -923,13 +755,7 @@ from mpl_toolkits import mplot3d
 
     ```py
     alpha = 1
-    ```
-
-    ```py
     x0 = 0 # Left hand x limit
-    ```
-
-    ```py
     xL = 2 # Right hand x limit
     ```
 
@@ -937,13 +763,7 @@ from mpl_toolkits import mplot3d
 
     ```py
     N = 10
-    ```
-
-    ```py
     x = np.linspace(x0, xL, N+1)
-    ```
-
-    ```py
     h = (xL - x0) / N
     ```
 
@@ -951,13 +771,7 @@ from mpl_toolkits import mplot3d
 
     ```py
     k = 0.01
-    ```
-
-    ```py
     steps = 100
-    ```
-
-    ```py
     t = np.array([i*k for i in range(steps+1)])
     ```
 
@@ -974,29 +788,11 @@ assert r < 0.5, f"Must have r < 0.5, currently r={r}"
 
     ```py
     from scipy import sparse
-    ```
-
-    ```py
     diag = [1, *(1-2*r for _ in range(N-1)), 1]
-    ```
-
-    ```py
     abv_diag = [0, *(r for _ in range(N-1))]
-    ```
-
-    ```py
     blw_diag = [*(r for _ in range(N-1)), 0]
-    ```
-
-    ```py
     A = sparse.diags([blw_diag, diag, abv_diag], (-1, 0, 1),
-    ```
-
-    ```py
                      shape=(N+1, N+1), dtype=np.float64,
-    ```
-
-    ```py
                      format="csr")
     ```
 
@@ -1010,13 +806,7 @@ assert r < 0.5, f"Must have r < 0.5, currently r={r}"
 
     ```py
     def initial_profile(x):
-    ```
-
-    ```py
         return 3*np.sin(np.pi*x/2)
-    ```
-
-    ```py
     u[0, :] = initial_profile(x)
     ```
 
@@ -1024,9 +814,6 @@ assert r < 0.5, f"Must have r < 0.5, currently r={r}"
 
     ```py
     for i in range(steps):
-    ```
-
-    ```py
         u[i+1, :] = A @ u[i, :]
     ```
 
@@ -1157,13 +944,7 @@ rng = np.random.default_rng(12345)
 
     ```py
     def signal(t, freq_1=4.0, freq_2=7.0):
-    ```
-
-    ```py
         return np.sin(freq_1 * 2 * np.pi * t) + np.sin(
-    ```
-
-    ```py
             freq_2 * 2 * np.pi * t)
     ```
 
@@ -1171,25 +952,10 @@ rng = np.random.default_rng(12345)
 
     ```py
     sample_size = 2**7 # 128
-    ```
-
-    ```py
     sample_t = np.linspace(0, 4, sample_size)
-    ```
-
-    ```py
     sample_y = signal(sample_t) + rng.standard_normal(
-    ```
-
-    ```py
         sample_size)
-    ```
-
-    ```py
     sample_d = 4./(sample_size - 1) # Spacing for linspace array
-    ```
-
-    ```py
     true_signal = signal(sample_t)
     ```
 
@@ -1203,41 +969,14 @@ rng = np.random.default_rng(12345)
 
     ```py
     fig1, ax1 = plt.subplots()
-    ```
-
-    ```py
     fig1, ax1 = plt.subplots()
-    ```
-
-    ```py
     ax1.plot(sample_t, sample_y, "k.",
-    ```
-
-    ```py
              label="Noisy signal")
-    ```
-
-    ```py
     ax1.plot(sample_t, true_signal, "k--",
-    ```
-
-    ```py
              label="True signal")
-    ```
-
-    ```py
     ax1.set_title("Sample signal with noise")
-    ```
-
-    ```py
     ax1.set_xlabel("Time")
-    ```
-
-    ```py
     ax1.set_ylabel("Amplitude")
-    ```
-
-    ```py
     ax1.legend()
     ```
 
@@ -1257,9 +996,6 @@ rng = np.random.default_rng(12345)
 
     ```py
     freq = fft.fftfreq(sample_size, sample_d)
-    ```
-
-    ```py
     pos_freq_i = np.arange(1, sample_size//2, dtype=int)
     ```
 
@@ -1267,9 +1003,6 @@ rng = np.random.default_rng(12345)
 
     ```py
     psd = np.abs(spectrum[pos_freq_i])**2 + np.abs(
-    ```
-
-    ```py
         spectrum[-pos_freq_i])**2
     ```
 
@@ -1277,21 +1010,9 @@ rng = np.random.default_rng(12345)
 
     ```py
     fig2, ax2 = plt.subplots()
-    ```
-
-    ```py
     ax2.plot(freq[pos_freq_i], psd, "k")
-    ```
-
-    ```py
     ax2.set_title("PSD of the noisy signal")
-    ```
-
-    ```py
     ax2.set_xlabel("Frequency")
-    ```
-
-    ```py
     ax2.set_ylabel("Density")
     ```
 
@@ -1311,13 +1032,7 @@ rng = np.random.default_rng(12345)
 
     ```py
     new_spec = np.zeros_like(spectrum)
-    ```
-
-    ```py
     new_spec[filtered] = spectrum[filtered]
-    ```
-
-    ```py
     new_spec[-filtered] = spectrum[-filtered]
     ```
 
@@ -1331,37 +1046,13 @@ rng = np.random.default_rng(12345)
 
     ```py
     fig3, ax3 = plt.subplots()
-    ```
-
-    ```py
     ax3.plot(sample_t, true_signal, color="#8c8c8c",
-    ```
-
-    ```py
              linewidth=1.5, label="True signal")
-    ```
-
-    ```py
     ax3.plot(sample_t, new_sample, "k--",
-    ```
-
-    ```py
              label="Filtered signal")
-    ```
-
-    ```py
     ax3.legend()
-    ```
-
-    ```py
     ax3.set_title("Plot comparing filtered signal and true signal")
-    ```
-
-    ```py
     ax3.set_xlabel("Time")
-    ```
-
-    ```py
     ax3.set_ylabel("Amplitude")
     ```
 

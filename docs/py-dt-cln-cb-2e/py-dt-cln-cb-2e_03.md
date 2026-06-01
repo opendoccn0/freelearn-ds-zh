@@ -107,9 +107,6 @@ nls97.index.nunique()
 
     ```py
     nls97.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Int64Index: 8984 entries, 100061 to 999963
     Data columns (total 88 columns):
@@ -199,9 +196,6 @@ covidtotals.index.nunique()
 
     ```py
     covidtotals.info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 231 entries, AFG to ZWE
     Data columns (total 16 columns):
@@ -231,9 +225,6 @@ covidtotals.index.nunique()
 
     ```py
     covidtotals.sample(2, random_state=1).T 
-    ```
-
-    ```py
     iso_code		GHA		NIU
     lastdate		2023-12-03	2023-12-31
     location		Ghana		Niue
@@ -529,9 +520,6 @@ colenr = ['colenrfeb97','colenroct97','colenrfeb98',
     nls97 = nls97[demoadult + demo + highschoolrecord + \
     ...   govresp + weeksworked + colenr]
     nls97.dtypes 
-    ```
-
-    ```py
     highestgradecompleted	float64
     maritalstatus		category
     childathome			float64
@@ -709,9 +697,6 @@ colenroct17  1\. Not enrolled  1\. Not enrolled  1\. Not enrolled
 
     ```py
     nls97[-3:].T 
-    ```
-
-    ```py
     personid	999543	999698	999963
     gender	Female	Female	Female
     birthmonth	8	5	9
@@ -1025,9 +1010,6 @@ Length: 57, dtype: int64
 
     ```py
     nls97.maritalstatus.value_counts() 
-    ```
-
-    ```py
     Married		3066
     Never-married	2766
     Divorced		663
@@ -1040,9 +1022,6 @@ Length: 57, dtype: int64
 
     ```py
     nls97.maritalstatus.value_counts(sort=False) 
-    ```
-
-    ```py
     Divorced		663
     Married		3066
     Never-married	2766
@@ -1055,9 +1034,6 @@ Length: 57, dtype: int64
 
     ```py
     nls97.maritalstatus.value_counts(sort=False, normalize=True) 
-    ```
-
-    ```py
     Divorced		0.10
     Married		0.46
     Never-married	0.41
@@ -1193,17 +1169,8 @@ pandas 提供了大量工具，我们可以利用它们了解连续变量的分�
 
     ```py
     covidtotals.shape 
-    ```
-
-    ```py
     (231, 16) 
-    ```
-
-    ```py
     covidtotals.sample(1, random_state=1).T 
-    ```
-
-    ```py
     iso_code		GHA  \
     lastdate		2023-12-03 00:00:00  
     location		Ghana  
@@ -1221,13 +1188,7 @@ pandas 提供了大量工具，我们可以利用它们了解连续变量的分�
     life_expectancy	64.07  
     hum_dev_ind		0.61  
     region		West Africa 
-    ```
-
-    ```py
     covidtotals.dtypes 
-    ```
-
-    ```py
     lastdate		datetime64[ns]
     location		object
     total_cases		float64
@@ -1254,9 +1215,6 @@ pandas 提供了大量工具，我们可以利用它们了解连续变量的分�
       'total_deaths','total_cases_pm',
       'total_deaths_pm']
     covidtotals[totvars].describe() 
-    ```
-
-    ```py
      total_cases  total_deaths  total_cases_pm  total_deaths_pm
     count         231.0         231.0           231.0            231.0
     mean    3,351,598.6      30,214.2       206,177.8          1,261.8
@@ -1372,9 +1330,6 @@ covidtotals[totvars].\
 
     ```py
     covidtotalssdf.chat("Show me some information about the data") 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     RangeIndex: 231 entries, 0 to 230
     Data columns (total 17 columns):
@@ -1405,9 +1360,6 @@ covidtotals[totvars].\
 
     ```py
     covidtotalssdf.chat("Show first five rows.") 
-    ```
-
-    ```py
      lastdate	    location  		total_cases       ...  \
     iso_code                                                           ...  
     AFG		2024-02-04	    Afghanistan	231,539           ...  
@@ -1429,9 +1381,6 @@ covidtotals[totvars].\
 
     ```py
     covidtotalssdf.chat("Show total cases for locations with the five most total cases.") 
-    ```
-
-    ```py
      location		total_cases
     iso_code                           
     USA		United States		103,436,829
@@ -1469,17 +1418,8 @@ LUX	  603,439		  1,544			Luxembourg
     ```py
     covidtotalsabb = covidtotalssdf.chat("Select total cases pm, total deaths pm, and location.")
     type(covidtotalsabb) 
-    ```
-
-    ```py
     pandasai.smart_dataframe.SmartDataframe 
-    ```
-
-    ```py
     covidtotalsabb 
-    ```
-
-    ```py
      total_cases_pm	  total_deaths_pm	location
     iso_code                                                   
     AFG		5,630		  194			Afghanistan
@@ -1501,9 +1441,6 @@ LUX	  603,439		  1,544			Luxembourg
     ```py
     covidtotalsabb = covidtotalssdf.chat("Grab total cases pm, total deaths pm, and location.")
     covidtotalsabb 
-    ```
-
-    ```py
      total_cases_pm	total_deaths_pm	location
     iso_code                                                   
     AFG	  5,630			194			Afghanistan
@@ -1524,9 +1461,6 @@ LUX	  603,439		  1,544			Luxembourg
 
     ```py
     covidtotalssdf.chat("Show total cases pm and location where total cases pm greater than 95th percentile.") 
-    ```
-
-    ```py
      location	total_cases_pm
     iso_code                               
     AND		Andorra		601,368
@@ -1547,9 +1481,6 @@ LUX	  603,439		  1,544			Luxembourg
 
     ```py
     covidtotalssdf.chat("Summarize values for total cases pm and total deaths pm.").T 
-    ```
-
-    ```py
      total_cases_pm		total_deaths_pm
     count		231			231
     mean		206,178			1,262
@@ -1565,9 +1496,6 @@ LUX	  603,439		  1,544			Luxembourg
 
     ```py
     covidtotalssdf.chat("Show sum of total cases and total deaths by region.") 
-    ```
-
-    ```py
      region			total_cases	total_deaths
     0	Caribbean		4,258,031	32,584
     1	Central Africa		640,579		8,128

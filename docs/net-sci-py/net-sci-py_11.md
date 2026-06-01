@@ -198,9 +198,6 @@ clf_df.head()
 
     ```py
     from karateclub.community_detection.non_overlapping.scd import SCD
-    ```
-
-    ```py
     import numpy as np
     ```
 
@@ -208,13 +205,7 @@ clf_df.head()
 
     ```py
     model = SCD()
-    ```
-
-    ```py
     model.fit(G)
-    ```
-
-    ```py
     clusters = model.get_memberships()
     ```
 
@@ -224,53 +215,17 @@ clf_df.head()
 
     ```py
     {0: 34,
-    ```
-
-    ```py
      1: 14,
-    ```
-
-    ```py
      2: 14,
-    ```
-
-    ```py
      3: 14,
-    ```
-
-    ```py
      4: 33,
-    ```
-
-    ```py
      5: 32,
-    ```
-
-    ```py
      6: 31,
-    ```
-
-    ```py
      7: 30,
-    ```
-
-    ```py
      8: 29,
-    ```
-
-    ```py
      9: 28,
-    ```
-
-    ```py
      10: 11,
-    ```
-
-    ```py
     …
-    ```
-
-    ```py
     }
     ```
 
@@ -296,9 +251,6 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     cluster_df = pd.DataFrame({'node':nodes, 'cluster':clusters})
-    ```
-
-    ```py
     cluster_df.head(10)
     ```
 
@@ -314,9 +266,6 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     title = 'Clusters by Node Count (SCD)'
-    ```
-
-    ```py
     cluster_df['cluster'].value_counts()[0:10].plot.barh(title=title).invert_yaxis()
     ```
 
@@ -330,17 +279,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 1
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -356,17 +296,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 15
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -382,17 +313,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 7
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -422,25 +344,10 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     from karateclub.community_detection.overlapping.ego_splitter import EgoNetSplitter
-    ```
-
-    ```py
     model = EgoNetSplitter()
-    ```
-
-    ```py
     model.fit(G)
-    ```
-
-    ```py
     clusters = model.get_memberships()
-    ```
-
-    ```py
     clusters = np.array(list(clusters.values()))
-    ```
-
-    ```py
     clusters = [i[0] for i in clusters] # needed because put clusters into an array of arrays
     ```
 
@@ -454,9 +361,6 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     title = 'Clusters by Node Count (EgoNetSplitter)'
-    ```
-
-    ```py
     cluster_df['cluster'].value_counts()[0:10].plot.barh(title=title).invert_yaxis()
     ```
 
@@ -472,17 +376,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 7
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -498,17 +393,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 1
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -524,17 +410,8 @@ array([34, 14, 14, 14, 33, 32, 31, 30, 29, 28, 11, 27, 13, 26, 25, 24,  7,
 
     ```py
     check_cluster = 5
-    ```
-
-    ```py
     community_nodes = cluster_df[cluster_df['cluster']==check_cluster]['node'].to_list()
-    ```
-
-    ```py
     G_comm = G_named.subgraph(community_nodes)
-    ```
-
-    ```py
     draw_graph(G_comm, show_names=True, node_size=5)
     ```
 
@@ -599,17 +476,8 @@ FEATHER 声称能够创建高质量的图形表示，有效地执行迁移学习
 
     ```py
     from karateclub.node_embedding.attributed.feathernode import FeatherNode
-    ```
-
-    ```py
     model = FeatherNode()
-    ```
-
-    ```py
     model.fit(G, clf_df)
-    ```
-
-    ```py
     embeddings = model.get_embedding()
     ```
 
@@ -619,9 +487,6 @@ FEATHER 声称能够创建高质量的图形表示，有效地执行迁移学习
 
     ```py
     title = 'Les Miserables Character Similarity (FeatherNode)'
-    ```
-
-    ```py
     draw_clustering(embeddings, nodes, title)
     ```
 
@@ -643,13 +508,7 @@ FEATHER 声称能够创建高质量的图形表示，有效地执行迁移学习
 
     ```py
     node = 'Feuilly'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -663,13 +522,7 @@ FEATHER 声称能够创建高质量的图形表示，有效地执行迁移学习
 
     ```py
     node = 'Prouvaire'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -691,13 +544,7 @@ FEATHER 声称能够创建高质量的图形表示，有效地执行迁移学习
 
     ```py
     node = 'MotherInnocent'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -727,13 +574,7 @@ draw_graph(G_ego, show_names=True, node_size=3)
 
     ```py
     eb_df = pd.DataFrame(embeddings, index=nodes)
-    ```
-
-    ```py
     eb_df['label'] = clf_df['label']
-    ```
-
-    ```py
     eb_df.head(10)
     ```
 
@@ -751,21 +592,9 @@ draw_graph(G_ego, show_names=True, node_size=3)
 
     ```py
     from sklearn.model_selection import train_test_split
-    ```
-
-    ```py
     X_cols = [c for c in eb_df.columns if c != 'label']
-    ```
-
-    ```py
     X = eb_df[X_cols]
-    ```
-
-    ```py
     y = eb_df['label']
-    ```
-
-    ```py
     X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1337, test_size=0.3)
     ```
 
@@ -775,25 +604,10 @@ draw_graph(G_ego, show_names=True, node_size=3)
 
     ```py
     from sklearn.ensemble import RandomForestClassifier
-    ```
-
-    ```py
     clf = RandomForestClassifier(random_state=1337)
-    ```
-
-    ```py
     clf.fit(X_train, y_train)
-    ```
-
-    ```py
     train_acc = clf.score(X_train, y_train)
-    ```
-
-    ```py
     test_acc = clf.score(X_test, y_test)
-    ```
-
-    ```py
     print('train accuracy: {}\ntest accuracy: {}'.format(train_acc, test_acc))
     ```
 
@@ -843,25 +657,10 @@ importances[0:10].plot.barh(figsize=(10,4)).invert_yaxis()
 
     ```py
     from karateclub.node_embedding.neighbourhood.nodesketch import NodeSketch
-    ```
-
-    ```py
     model = NodeSketch()
-    ```
-
-    ```py
     model.fit(G)
-    ```
-
-    ```py
     embeddings = model.get_embedding()
-    ```
-
-    ```py
     title = 'Les Miserables Character Similarity (NodeSketch)'
-    ```
-
-    ```py
     draw_clustering(embeddings, nodes, title)
     ```
 
@@ -891,13 +690,7 @@ draw_graph(G_ego, show_names=True, node_size=3)
 
     ```py
     node = 'Brujon'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -913,13 +706,7 @@ draw_graph(G_ego, show_names=True, node_size=3)
 
     ```py
     eb_df = pd.DataFrame(embeddings, index=nodes)
-    ```
-
-    ```py
     eb_df['label'] = clf_df['label']
-    ```
-
-    ```py
     eb_df.head(10)
     ```
 
@@ -956,17 +743,8 @@ test accuracy: 1.0
 
     ```py
     importances = pd.DataFrame(clf.feature_importances_, index=X_train.columns)
-    ```
-
-    ```py
     importances.columns = ['importance']
-    ```
-
-    ```py
     importances.sort_values('importance', ascending=False, inplace=True)
-    ```
-
-    ```py
     importances[0:10].plot.barh(figsize=(10,4)).invert_yaxis()
     ```
 
@@ -992,25 +770,10 @@ test accuracy: 1.0
 
     ```py
     from karateclub.node_embedding.neighbourhood.randne import RandNE
-    ```
-
-    ```py
     model = RandNE()
-    ```
-
-    ```py
     model.fit(G)
-    ```
-
-    ```py
     embeddings = model.get_embedding()
-    ```
-
-    ```py
     title = 'Les Miserables Character Similarity (RandNE)'
-    ```
-
-    ```py
     draw_clustering(embeddings, nodes, title)
     ```
 
@@ -1024,13 +787,7 @@ test accuracy: 1.0
 
     ```py
     node = 'Marius'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -1044,13 +801,7 @@ test accuracy: 1.0
 
     ```py
     node = 'MotherPlutarch'
-    ```
-
-    ```py
     G_ego = nx.ego_graph(G_named, node)
-    ```
-
-    ```py
     draw_graph(G_ego, show_names=True, node_size=3)
     ```
 
@@ -1082,37 +833,13 @@ eb_df.head(10)
 
     ```py
     X_cols = [c for c in eb_df.columns if c != 'label']
-    ```
-
-    ```py
     X = eb_df[X_cols]
-    ```
-
-    ```py
     y = eb_df['label']
-    ```
-
-    ```py
     X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1337, test_size=0.3)
-    ```
-
-    ```py
     clf = RandomForestClassifier(random_state=1337)
-    ```
-
-    ```py
     clf.fit(X_train, y_train)
-    ```
-
-    ```py
     train_acc = clf.score(X_train, y_train)
-    ```
-
-    ```py
     test_acc = clf.score(X_test, y_test)
-    ```
-
-    ```py
     print('train accuracy: {}\ntest accuracy: {}'.format(train_acc, test_acc))
     ```
 

@@ -80,9 +80,6 @@ import networkx as nx
 
     ```py
     G.add_node(1)
-    ```
-
-    ```py
     G.add_node(2)
     ```
 
@@ -96,13 +93,7 @@ import networkx as nx
 
     ```py
     G.add_edge(1, 2)  # edge from 1 to 2
-    ```
-
-    ```py
     G.add_edges_from([(2, 3),(3, 4)(3, 5),(3, 6),
-    ```
-
-    ```py
         (4,5),(5,6)])
     ```
 
@@ -110,17 +101,8 @@ import networkx as nx
 
     ```py
     print(G.nodes)
-    ```
-
-    ```py
     print(G.edges)
-    ```
-
-    ```py
     # [1, 2, 3, 4, 5, 6]
-    ```
-
-    ```py
     # [(1, 2), (2, 3), (3, 4), (3, 5), (3, 6), (4, 5), (5, 6)]
     ```
 
@@ -164,25 +146,10 @@ import matplotlib.pyplot as plt
 
     ```py
     G = nx.Graph()
-    ```
-
-    ```py
     G.add_nodes_from(range(1, 7))
-    ```
-
-    ```py
     G.add_edges_from([
-    ```
-
-    ```py
         (1, 2), (2, 3), (3, 4), (3, 5),
-    ```
-
-    ```py
         (3, 6), (4, 5), (5, 6)
-    ```
-
-    ```py
     ])
     ```
 
@@ -202,9 +169,6 @@ import matplotlib.pyplot as plt
 
     ```py
     nx.draw(G, ax=ax, pos=layout, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Simple network drawing")
     ```
 
@@ -248,29 +212,11 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     G = nx.Graph()
-    ```
-
-    ```py
     G.add_nodes_from(range(10))
-    ```
-
-    ```py
     G.add_edges_from([
-    ```
-
-    ```py
         (0, 1), (1, 2), (2, 3), (2, 4),
-    ```
-
-    ```py
         (2, 5), (3, 4), (4, 5), (6, 7),
-    ```
-
-    ```py
         (6, 8), (6, 9), (7, 8), (8, 9)
-    ```
-
-    ```py
     ])
     ```
 
@@ -278,13 +224,7 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     nx.draw_circular(G, ax=ax, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Simple network")
     ```
 
@@ -298,25 +238,10 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     print(G)
-    ```
-
-    ```py
     # Name:
-    ```
-
-    ```py
     # Type: Graph
-    ```
-
-    ```py
     # Number of nodes: 10
-    ```
-
-    ```py
     # Number of edges: 12
-    ```
-
-    ```py
     # Average degree: 2.4000
     ```
 
@@ -324,25 +249,10 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     for i in [0, 2, 7]:
-    ```
-
-    ```py
         degree = G.degree[i]
-    ```
-
-    ```py
         print(f"Degree of {i}: {degree}")
-    ```
-
-    ```py
     # Degree of 0: 1
-    ```
-
-    ```py
     # Degree of 2: 4
-    ```
-
-    ```py
     # Degree of 7: 2
     ```
 
@@ -350,13 +260,7 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     components = list(nx.connected_components(G))
-    ```
-
-    ```py
     print(components)
-    ```
-
-    ```py
     # [{0, 1, 2, 3, 4, 5}, {8, 9, 6, 7}]
     ```
 
@@ -364,13 +268,7 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     density = nx.density(G)
-    ```
-
-    ```py
     print("Density", density)
-    ```
-
-    ```py
     # Density 0.26666666666666666
     ```
 
@@ -378,13 +276,7 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     is_planar, _ = nx.check_planarity(G)
-    ```
-
-    ```py
     print("Is planar", is_planar)
-    ```
-
-    ```py
     # Is planar True
     ```
 
@@ -428,29 +320,11 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     matrix = nx.adjacency_matrix(G).todense()
-    ```
-
-    ```py
     print(matrix)
-    ```
-
-    ```py
     # [[0 0 1 0 0]
-    ```
-
-    ```py
     #  [0 0 1 1 0]
-    ```
-
-    ```py
     #  [1 1 0 0 1]
-    ```
-
-    ```py
     #  [0 1 0 0 1]
-    ```
-
-    ```py
     #  [0 0 1 1 0]]
     ```
 
@@ -458,29 +332,11 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     paths_len_4 = np.linalg.matrix_power(matrix, 4)
-    ```
-
-    ```py
     print(paths_len_4)
-    ```
-
-    ```py
     # [[ 3 5  0  0 5]
-    ```
-
-    ```py
     #  [ 5 9  0  0 9]
-    ```
-
-    ```py
     #  [ 0 0 13 10 0]
-    ```
-
-    ```py
     #  [ 0 0 10  8 0]
-    ```
-
-    ```py
     #  [ 5 9  0  0 9]]
     ```
 
@@ -530,21 +386,9 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     G.add_edge(0, 1, weight=1.0)
-    ```
-
-    ```py
     G.add_weighted_edges_from([
-    ```
-
-    ```py
         (1, 2, 0.5), (1, 3, 2.0), (2, 3, 0.3), (3, 2, 0.3),
-    ```
-
-    ```py
         (2, 4, 1.2), (3, 4, 0.8)
-    ```
-
-    ```py
     ])
     ```
 
@@ -552,21 +396,9 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     pos = {0: (-1, 0), 1: (0, 0), 2: (1, 1), 3: (1, -1),
-    ```
-
-    ```py
         4:(2, 0)}
-    ```
-
-    ```py
     nx.draw(G, ax=ax, pos=pos, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Weighted, directed network")
     ```
 
@@ -580,29 +412,11 @@ NetworkX 包提供了几个布局生成函数，类似于我们在本示例中�
 
     ```py
     adj_mat = nx.adjacency_matrix(G).todense()
-    ```
-
-    ```py
     print(adj_mat)
-    ```
-
-    ```py
     # [[0\. 1\. 0\. 0\. 0\. ]
-    ```
-
-    ```py
     # [0\. 0\. 0.5 2\. 0\. ]
-    ```
-
-    ```py
     # [0\. 0\. 0\. 0.3 1.2]
-    ```
-
-    ```py
     # [0\. 0\. 0.3 0\. 0.8]
-    ```
-
-    ```py
     # [0\. 0\. 0\. 0\. 0\. ]]
     ```
 
@@ -651,13 +465,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     nx.draw_circular(G, ax=ax, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Random network for shortest path finding")
     ```
 
@@ -671,9 +479,6 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     for u, v in G.edges:
-    ```
-
-    ```py
         G.edges[u, v]["weight"] = rng.integers(5, 15)
     ```
 
@@ -681,13 +486,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     path = nx.shortest_path(G, 7, 9, weight="weight")
-    ```
-
-    ```py
     print(path)
-    ```
-
-    ```py
     # [7, 5, 2, 9]
     ```
 
@@ -697,17 +496,8 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     length = nx.shortest_path_length(G, 7, 9,
-    ```
-
-    ```py
         weight="weight")
-    ```
-
-    ```py
     print("Length", length)
-    ```
-
-    ```py
     # Length 32
     ```
 
@@ -757,25 +547,10 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     G = nx.Graph()
-    ```
-
-    ```py
     complete_part = nx.complete_graph(4)
-    ```
-
-    ```py
     cycle_part = nx.cycle_graph(range(4, 9))
-    ```
-
-    ```py
     G.update(complete_part)
-    ```
-
-    ```py
     G.update(cycle_part)
-    ```
-
-    ```py
     G.add_edges_from([(0, 8), (3, 4)])
     ```
 
@@ -783,13 +558,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     nx.draw_circular(G, ax=ax, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Network with different clustering behavior")
     ```
 
@@ -809,21 +578,9 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     for i in [0, 2, 6]:
-    ```
-
-    ```py
         print(f"Node {i}, clustering {cluster_coeffs[i]}")
-    ```
-
-    ```py
     # Node 0, clustering 0.5
-    ```
-
-    ```py
     # Node 2, clustering 1.0
-    ```
-
-    ```py
     # Node 6, clustering 0
     ```
 
@@ -831,13 +588,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     av_clustering = nx.average_clustering(G)
-    ```
-
-    ```py
     print(av_clustering)
-    ```
-
-    ```py
     # 0.3333333333333333
     ```
 
@@ -873,21 +624,9 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     G = nx.complete_graph(3)
-    ```
-
-    ```py
     G.add_nodes_from(range(3, 7))
-    ```
-
-    ```py
     G.add_edges_from([
-    ```
-
-    ```py
         (2, 3), (2, 4), (2, 6), (0, 3), (0, 6), (1, 6),
-    ```
-
-    ```py
         (1, 5), (2, 5), (4, 5) ])
     ```
 
@@ -895,13 +634,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     nx.draw_circular(G, ax=ax, with_labels=True)
-    ```
-
-    ```py
     ax.set_title("Scheduling network")
     ```
 
@@ -917,13 +650,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     coloring = nx.greedy_color(G)
-    ```
-
-    ```py
     print("Coloring", coloring)
-    ```
-
-    ```py
     # Coloring {2: 0, 0: 1, 1: 2, 5: 1, 6: 3, 3: 2, 4: 2}
     ```
 
@@ -931,13 +658,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     different_colors = set(coloring.values())
-    ```
-
-    ```py
     print("Different colors", different_colors)
-    ```
-
-    ```py
     # Different colors {0, 1, 2, 3}
     ```
 
@@ -981,17 +702,8 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     pos = nx.circular_layout(G)
-    ```
-
-    ```py
     nx.draw(G, pos=pos, ax=ax, with_labels=True, style="--")
-    ```
-
-    ```py
     ax.set_title("Network with minimum spanning tree overlaid")
     ```
 
@@ -999,21 +711,9 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     min_span_tree = nx.minimum_spanning_tree(G)
-    ```
-
-    ```py
     print(list(min_span_tree.edges))
-    ```
-
-    ```py
     # [(0, 13), (0, 7), (0, 5), (1, 13), (1, 11),
-    ```
-
-    ```py
     #    (2, 5), (2, 9), (2, 8), (2, 3), (2, 12),
-    ```
-
-    ```py
     #    (3, 4), (4, 6), (5, 14), (8, 10)]
     ```
 
@@ -1021,9 +721,6 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     nx.draw_networkx_edges(min_span_tree, pos=pos,
-    ```
-
-    ```py
                            ax=ax,width=2.)
     ```
 
@@ -1031,13 +728,7 @@ rng = default_rng(12345) # seed for reproducibility
 
     ```py
     dominating_set = nx.dominating_set(G)
-    ```
-
-    ```py
     print("Dominating set", dominating_set)
-    ```
-
-    ```py
     # Dominating set {0, 1, 2, 4, 10, 14}
     ```
 

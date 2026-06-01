@@ -362,9 +362,6 @@
         for j in range(num_tickers):
             dtwdistance, _ = fastdtw(X[i], X[j])
             dtwmatrix[i, j] = float(dtwdistance)
-    ```
-
-    ```py
 
     ```
 

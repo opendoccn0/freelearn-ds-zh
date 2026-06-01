@@ -70,9 +70,6 @@ print(list_a)
 
     ```py
     bin_colors[1] 
-    ```
-
-    ```py
     'Green' 
     ```
 
@@ -82,9 +79,6 @@ print(list_a)
 
     ```py
     bin_colors[0:2] 
-    ```
-
-    ```py
     ['Red', 'Green'] 
     ```
 
@@ -97,17 +91,8 @@ print(list_a)
     ```py
     bin_colors=['Red','Green','Blue','Yellow']
     bin_colors[2:] 
-    ```
-
-    ```py
     ['Blue', 'Yellow'] 
-    ```
-
-    ```py
     bin_colors[:2] 
-    ```
-
-    ```py
     ['Red', 'Green'] 
     ```
 
@@ -118,25 +103,10 @@ print(list_a)
     ```py
     bin_colors=['Red','Green','Blue','Yellow']
     bin_colors[:-1] 
-    ```
-
-    ```py
     ['Red', 'Green', 'Blue'] 
-    ```
-
-    ```py
     bin_colors[:-2] 
-    ```
-
-    ```py
     ['Red', 'Green'] 
-    ```
-
-    ```py
     bin_colors[-2:-1] 
-    ```
-
-    ```py
     ['Blue'] 
     ```
 
@@ -149,17 +119,8 @@ print(list_a)
     ```py
     a = [1,2,[100,200,300],6]
     max(a[2]) 
-    ```
-
-    ```py
     300 
-    ```
-
-    ```py
     a[2][1] 
-    ```
-
-    ```py
     200 
     ```
 
@@ -168,9 +129,6 @@ print(list_a)
     ```py
     for color_a in bin_colors:
         print(color_a + " Square") 
-    ```
-
-    ```py
     Red Square 
     Green Square 
     Blue Square 
@@ -365,17 +323,8 @@ print(bin_colors)
 
     ```py
     bin_colors.get('approved_color') 
-    ```
-
-    ```py
     'Green' 
-    ```
-
-    ```py
     bin_colors['approved_color'] 
-    ```
-
-    ```py
     'Green' 
     ```
 
@@ -384,9 +333,6 @@ print(bin_colors)
     ```py
     bin_colors['approved_color']="Purple"
     print(bin_colors) 
-    ```
-
-    ```py
     {'manual_color': 'Yellow', 'approved_color': 'Purple', 'refused_color': 'Red'} 
     ```
 
@@ -799,17 +745,8 @@ array([[11, 21, 31],
     ```py
     vector_1 = [22,33,44,55]
     print(vector_1) 
-    ```
-
-    ```py
     [22, 33, 44, 55] 
-    ```
-
-    ```py
     print(type(vector_1)) 
-    ```
-
-    ```py
     <class 'list'> 
     ```
 
@@ -820,17 +757,8 @@ array([[11, 21, 31],
     ```py
     vector_2 = np.array([22,33,44,55])
     print(vector_2) 
-    ```
-
-    ```py
     [22 33 44 55] 
-    ```
-
-    ```py
     print(type(vector_2)) 
-    ```
-
-    ```py
     <class 'numpy.ndarray'> 
     ```
 

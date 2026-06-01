@@ -605,21 +605,9 @@ CDC 将成年人的 BMI 分为四个类别：`过轻/正常`、`超重`、`肥�
 
     ```py
     observed = [102, 178, 186, 34]
-    ```
-
-    ```py
     expected = [156, 165.5, 147, 31.5]
-    ```
-
-    ```py
     chi_squared, p_value = stats.chisquare(f_obs= observed, f_exp= expected)
-    ```
-
-    ```py
     chi_squared, p_value
-    ```
-
-    ```py
     #(30.1817679275599, 1.26374310311106e-06)
     ```
 

@@ -67,19 +67,10 @@
 
     ```py
     covidtotals.shape 
-    ```
-
-    ```py
     (231, 16) 
-    ```
-
-    ```py
     demovars = ['pop_density','aged_65_older',
        'gdp_per_capita','life_expectancy','hum_dev_ind']
     covidtotals[demovars].isnull().sum(axis=0) 
-    ```
-
-    ```py
     pop_density        22
     aged_65_older      43
     gdp_per_capita     40
@@ -95,9 +86,6 @@
     ```py
     demovarsmisscnt = covidtotals[demovars].isnull().sum(axis=1)
     demovarsmisscnt.value_counts().sort_index() 
-    ```
-
-    ```py
     0    178
     1      8
     2     14
@@ -112,9 +100,6 @@
     ```py
     covidtotals.loc[demovarsmisscnt>=4, ['location'] + demovars].\
       sample(5, random_state=1).T 
-    ```
-
-    ```py
     iso_code                      FLK                       SPM  \
     location         Falkland Islands  Saint Pierre and Miquelon 
     pop_density                   NaN                        NaN 
@@ -136,9 +121,6 @@
     ```py
     totvars = ['location','total_cases_pm','total_deaths_pm']
     covidtotals[totvars].isnull().sum(axis=0) 
-    ```
-
-    ```py
     location           0
     total_cases_pm     1
     total_deaths_pm    1
@@ -150,9 +132,6 @@
     ```py
     totvarsmisscnt = covidtotals[totvars].isnull().sum(axis=1)
     totvarsmisscnt.value_counts().sort_index() 
-    ```
-
-    ```py
     0    230
     2      1
     Name: count, dtype: int64 
@@ -166,9 +145,6 @@
     nlsparents = nls97.iloc[:,-4:]
     nlsparents.loc[nlsparents.motherhighgrade.between(-5,-1),
        'motherhighgrade'].value_counts() 
-    ```
-
-    ```py
     motherhighgrade
     -3    523
     -4    165
@@ -179,9 +155,6 @@
 
     ```py
     nlsparents.loc[nlsparents.transform(lambda x: x.between(-5,-1)).any(axis=1)] 
-    ```
-
-    ```py
      motherage   parentincome   fatherhighgrade   motherhighgrade
     personid                                                         
     135335             26             -3                16                 8
@@ -202,9 +175,6 @@
 
     ```py
     nlsparents.transform(lambda x: x.between(-5,-1)).sum() 
-    ```
-
-    ```py
     motherage            608
     parentincome        2396
     fatherhighgrade     1856
@@ -217,9 +187,6 @@
     ```py
     nlsparents.replace(list(range(-5,0)), np.nan, inplace=True)
     nlsparents.isnull().sum() 
-    ```
-
-    ```py
     motherage             608
     parentincome         2396
     fatherhighgrade      1856
@@ -252,9 +219,6 @@
       'highestgradecompleted']
     schoolrecord = nls97[schoolrecordlist]
     schoolrecord.shape 
-    ```
-
-    ```py
     (8984, 8) 
     ```
 
@@ -262,9 +226,6 @@
 
     ```py
     schoolrecord.isnull().sum(axis=0) 
-    ```
-
-    ```py
     satverbal			7578
     satmath			7577
     gpaoverall			2980
@@ -281,9 +242,6 @@
     ```py
     misscnt = schoolrecord.isnull().sum(axis=1)
     misscnt.value_counts().sort_index() 
-    ```
-
-    ```py
     0	1087
     1	312
     2	3210
@@ -294,13 +252,7 @@
     7	949
     8	10
     dtype: int64 
-    ```
-
-    ```py
     schoolrecord.loc[misscnt>=7].head(4).T 
-    ```
-
-    ```py
     personid               403743  101705   943703   406679
     satverbal                 NaN     NaN      NaN      NaN
     satmath                   NaN     NaN      NaN      NaN
@@ -317,17 +269,8 @@
     ```py
     schoolrecord = schoolrecord.dropna(thresh=2)
     schoolrecord.shape 
-    ```
-
-    ```py
     (8025, 8) 
-    ```
-
-    ```py
     schoolrecord.isnull().sum(axis=1).value_counts().sort_index() 
-    ```
-
-    ```py
     0	1087
     1	312
     2	3210
@@ -345,31 +288,16 @@
     ```py
     schoolrecord = nls97[schoolrecordlist]
     schoolrecord.gpaoverall.agg(['mean','std','count']) 
-    ```
-
-    ```py
     mean      282
     std        62
     count   6,004
     Name: gpaoverall, dtype: float64 
-    ```
-
-    ```py
     schoolrecord.fillna({"gpaoverall":\
      schoolrecord.gpaoverall.mean()},
      inplace=True)
     schoolrecord.gpaoverall.isnull().sum() 
-    ```
-
-    ```py
     0 
-    ```
-
-    ```py
     schoolrecord.gpaoverall.agg(['mean','std','count']) 
-    ```
-
-    ```py
     mean      282
     std        50
     count   8,984
@@ -383,17 +311,8 @@
     ```py
     wageincome20 = nls97.wageincome20.copy(deep=True)
     wageincome20.isnull().sum() 
-    ```
-
-    ```py
     3783 
-    ```
-
-    ```py
     wageincome20.head().T 
-    ```
-
-    ```py
     personid
     135335       NaN
     999406   115,000
@@ -408,9 +327,6 @@
     ```py
     wageincome20.ffill(inplace=True)
     wageincome20.head().T 
-    ```
-
-    ```py
     personid
     135335       NaN
     999406   115,000
@@ -418,13 +334,7 @@
     750699    45,000
     781297   150,000
     Name: wageincome20, dtype: float64 
-    ```
-
-    ```py
     wageincome20.isnull().sum() 
-    ```
-
-    ```py
     1 
     ```
 
@@ -441,9 +351,6 @@
     ```py
     wageincome20 = nls97.wageincome20.copy(deep=True)
     wageincome20.head().T 
-    ```
-
-    ```py
     personid
     135335       NaN
     999406   115,000
@@ -451,22 +358,10 @@
     750699    45,000
     781297   150,000
     Name: wageincome20, dtype: float64 
-    ```
-
-    ```py
     wageincome20.std() 
-    ```
-
-    ```py
     59616.290306039584 
-    ```
-
-    ```py
     wageincome20.bfill(inplace=True)
     wageincome20.head().T 
-    ```
-
-    ```py
     personid
     135335   115,000
     999406   115,000
@@ -474,13 +369,7 @@
     750699    45,000
     781297   150,000
     Name: wageincome20, dtype: float64 
-    ```
-
-    ```py
     wageincome20.std() 
-    ```
-
-    ```py
     58199.4895818016 
     ```
 
@@ -492,17 +381,8 @@
 
     ```py
     nls97.weeksworked20.mean() 
-    ```
-
-    ```py
     38.35403815808349 
-    ```
-
-    ```py
     nls97.groupby(['highestdegree'])['weeksworked20'].mean() 
-    ```
-
-    ```py
     highestdegree
     0\. None           28
     1\. GED            34
@@ -524,9 +404,6 @@
       transform(lambda x: x.fillna(x.mean()))
     nls97[['weeksworked20imp','weeksworked20','highestdegree']].\
       head(10) 
-    ```
-
-    ```py
      weeksworked20imp  weeksworked20      highestdegree
     personid                                               
     135335                  42            NaN       4\. Bachelors
@@ -580,9 +457,6 @@ NLS 数据集上的`wageincome20`列存在大量缺失值。我们可以使用�
     nls97 = pd.read_csv("data/nls97g.csv", low_memory=False)
     nls97.set_index("personid", inplace=True)
     nls97[['wageincome20','highestdegree','weeksworked20','parentincome']].info() 
-    ```
-
-    ```py
     <class 'pandas.core.frame.DataFrame'>
     Index: 8984 entries, 135335 to 713757
     Data columns (total 4 columns):
@@ -601,9 +475,6 @@ NLS 数据集上的`wageincome20`列存在大量缺失值。我们可以使用�
     ```py
     nls97['hdegnum'] = nls97.highestdegree.str[0:1].astype('float')
     nls97.groupby(['highestdegree','hdegnum']).size() 
-    ```
-
-    ```py
     highestdegree    hdegnum
     0\. None          0                877
     1\. GED           1                1167
@@ -621,9 +492,6 @@ NLS 数据集上的`wageincome20`列存在大量缺失值。我们可以使用�
     ```py
     nls97.parentincome.replace(list(range(-5,0)), np.nan, inplace=True)
     nls97[['wageincome20','hdegnum','weeksworked20','parentincome']].corr() 
-    ```
-
-    ```py
      wageincome20  hdegnum  weeksworked20  parentincome
     wageincome20      1.00     0.38           0.22          0.27
     hdegnum           0.38     1.00           0.22          0.32
@@ -636,21 +504,12 @@ NLS 数据集上的`wageincome20`列存在大量缺失值。我们可以使用�
     ```py
     nls97weeksworked = nls97.loc[nls97.weeksworked20>0]
     nls97weeksworked.shape 
-    ```
-
-    ```py
     (5889, 111) 
-    ```
-
-    ```py
     nls97weeksworked['missingwageincome'] = \
       np.where(nls97weeksworked.wageincome20.isnull(),1,0)
     nls97weeksworked.groupby(['missingwageincome'])[['hdegnum',
       'parentincome','weeksworked20']].\
       agg(['mean','count']) 
-    ```
-
-    ```py
      hdegnum       parentincome        weeksworked20
               mean count         mean count           mean count
     missingwageincome                                          
@@ -695,9 +554,6 @@ nls97weeksworked['degadv'] = \
     ```py
     xvars = ['weeksworked20','parentincome','degcol','degadv']
     coefficients, lm = getlm(nls97weeksworked, 'wageincome20', xvars) 
-    ```
-
-    ```py
     coefficients
                       features     params  pvalues
     0                 constant -22,868.00     0.00
@@ -718,9 +574,6 @@ nls97weeksworked['degadv'] = \
       nls97weeksworked.pred, nls97weeksworked.wageincome20)
     nls97weeksworked[['wageincomeimp','wageincome20'] + xvars].\
       sample(10, random_state=7) 
-    ```
-
-    ```py
      wageincomeimp  wageincome20  weeksworked20  parentincome  \
     personid                                                    
     696721   380,288       380,288             52        81,300 
@@ -752,9 +605,6 @@ nls97weeksworked['degadv'] = \
     ```py
     nls97weeksworked[['wageincomeimp','wageincome20']].\
       agg(['count','mean','std']) 
-    ```
-
-    ```py
      wageincomeimp  wageincome20
     count          5,889         5,012
     mean          59,290        63,424
@@ -784,9 +634,6 @@ nls97weeksworked['stochasticpred'] = \
      nls97weeksworked.stochasticpred, nls97weeksworked.wageincome20)
     nls97weeksworked[['wageincomeimpstoc','wageincome20']].\
      agg(['count','mean','std']) 
-    ```
-
-    ```py
      wageincomeimpstoc wageincome20
     count                      5,889        5,012
     mean                      59,485       63,424
@@ -844,9 +691,6 @@ nls97weeksworked['stochasticpred'] = \
     wagedata = \
      nls97.loc[nls97.weeksworked20>0, wagedatalist]
     wagedata.shape 
-    ```
-
-    ```py
     (5889, 6) 
     ```
 
@@ -869,9 +713,6 @@ wagedataimp = pd.DataFrame(newvalues, columns=wagedatalistimp, index=wagedata.in
      join(wagedataimp[['wageincomeimp','weeksworked20imp']])
     wagedata[['wageincome20','wageincomeimp','weeksworked20',
      'weeksworked20imp']].sample(10, random_state=7) 
-    ```
-
-    ```py
      wageincome20 wageincomeimp weeksworked20 weeksworked20imp
     personid                             
     696721         380,288       380,288            52               52
@@ -891,9 +732,6 @@ wagedataimp = pd.DataFrame(newvalues, columns=wagedatalistimp, index=wagedata.in
     ```py
     wagedata[['wageincome20','wageincomeimp']].\
      agg(['count','mean','std']) 
-    ```
-
-    ```py
      wageincome20       wageincomeimp
     count                5,012               5,889
     mean                63,424              59,467
@@ -982,9 +820,6 @@ MissForest 通过填充缺失值的中位数或众数（分别适用于连续或
     wagedata[['wageincome20','wageincome20imp',
      'weeksworked20','weeksworked20imp']].\
      sample(10, random_state=7) 
-    ```
-
-    ```py
      wageincome20 wageincome20imp weeksworked20 weeksworked20imp
     personid                                                          
     696721       380,288         380,288            52               52
@@ -997,15 +832,9 @@ MissForest 通过填充缺失值的中位数或众数（分别适用于连续或
     882066           NaN          74,498            52               52
     169452       110,000         110,000            52               52
     284731        25,000          25,000            52               52 
-    ```
-
-    ```py
     wagedata[['wageincome20','wageincome20imp',
      'weeksworked20','weeksworked20imp']].\
      agg(['count','mean','std']) 
-    ```
-
-    ```py
      wageincome20 wageincome20imp weeksworked20 weeksworked20imp
     count          5,012           5,889         5,889            5,889
     mean          63,424          59,681            45               45
@@ -1035,17 +864,11 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
      random_state=1
     )
     kernel.mice(3,verbose=True) 
-    ```
-
-    ```py
     Initialized logger with name mice 1-3
     Dataset 0
     1 | degltcol | degcol | degadv | weeksworked20 | parentincome | wageincome20
     2 | degltcol | degcol | degadv | weeksworked20 | parentincome | wageincome20
     3 | degltcol | degcol | degadv | weeksworked20 | parentincome | wageincome20 
-    ```
-
-    ```py
     wagedataimpmice = kernel.complete_data() 
     ```
 
@@ -1063,9 +886,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
     wagedata[['wageincome20','wageincome20impmice',
      'weeksworked20','weeksworked20impmice']].\
      agg(['count','mean','std']) 
-    ```
-
-    ```py
      wageincome20 wageincome20impmice weeksworked20 \
     count        5,012               5,889         5,889
     mean        63,424              59,191            45
@@ -1127,9 +947,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
 
     ```py
     wagedatasdf.chat("Show the counts, means, and standard deviations as table") 
-    ```
-
-    ```py
      count     mean      std
     wageincome20        5,201   62,888   59,616
     weeksworked20       6,971       38       21
@@ -1142,9 +959,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
     wagedatasdf = \
      wagedatasdf.chat("Impute missing values based on average.")
     wagedatasdf.chat("Show the counts, means, and standard deviations as table") 
-    ```
-
-    ```py
      count     mean      std
     wageincome20       8,984   62,888    45,358
     weeksworked20      8,984       38       18
@@ -1155,9 +969,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
 
     ```py
     wagedatasdf.hdegnum.value_counts(dropna=False).sort_index() 
-    ```
-
-    ```py
     hdegnum
     0    877
     1   1167
@@ -1177,9 +988,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
     wagedatasdf = \
      wagedatasdf.chat("Impute missings based on most frequent value")
     wagedatasdf.hdegnum.value_counts(dropna=False).sort_index() 
-    ```
-
-    ```py
     hdegnum
     0   877
     1  1167
@@ -1199,9 +1007,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
     wagedatasdf = \
      wagedatasdf.impute_missing_values()
     wagedatasdf.chat("Show the counts, means, and standard deviations as table") 
-    ```
-
-    ```py
      count     mean       std
     wageincome20         8,983   62,247    59,559
     weeksworked20        8,983       39        21
@@ -1214,9 +1019,6 @@ MissForest 使用随机森林算法生成高精度的预测。与 KNN 不同，�
     wagedatasdf = SmartDataframe(wagedata, config={"llm": llm})
     wagedatasdf = wagedatasdf.chat("Impute missings for float variables based on knn with 47 neighbors")
     wagedatasdf.chat("Show the counts, means, and standard deviations as table") 
-    ```
-
-    ```py
      Counts     Means    Std Devs
     hdegnum          8952       NaN         NaN
     parentincome     8984    44,805      36,344

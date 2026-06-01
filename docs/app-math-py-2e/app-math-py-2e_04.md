@@ -62,9 +62,6 @@ Python 标准库包含一个用于生成（伪）随机数的模块，叫做 `ra
 
     ```py
     rng = np.random.default_rng(12345) 
-    ```
-
-    ```py
     # changing seed for repeatability
     ```
 
@@ -72,21 +69,9 @@ Python 标准库包含一个用于生成（伪）随机数的模块，叫做 `ra
 
     ```py
     data = np.arange(15)
-    ```
-
-    ```py
     probabilities = np.array(
-    ```
-
-    ```py
          [0.3, 0.2, 0.1, 0.05, 0.05, 0.05, 0.05, 0.025,
-    ```
-
-    ```py
          0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025]
-    ```
-
-    ```py
     )
     ```
 
@@ -160,25 +145,10 @@ rng = default_rng(12345) # changing seed for reproducibility
 
     ```py
     random_floats = rng.random(size=(5, 5))
-    ```
-
-    ```py
     # array([[0.22733602, 0.31675834, 0.79736546, 0.67625467, 0.39110955],
-    ```
-
-    ```py
     #           [0.33281393, 0.59830875, 0.18673419, 0.67275604, 0.94180287],
-    ```
-
-    ```py
     #           [0.24824571, 0.94888115, 0.66723745, 0.09589794, 0.44183967],
-    ```
-
-    ```py
     #           [0.88647992, 0.6974535 , 0.32647286, 0.73392816, 0.22013496],
-    ```
-
-    ```py
     #           [0.08159457, 0.1598956 , 0.34010018, 0.46519315, 0.26642103]])
     ```
 
@@ -186,9 +156,6 @@ rng = default_rng(12345) # changing seed for reproducibility
 
     ```py
     random_ints = rng.integers(1, 20, endpoint=True, size=10)
-    ```
-
-    ```py
     # array([12, 17, 10, 4, 1, 3, 2, 2, 3, 12])
     ```
 
@@ -202,21 +169,9 @@ rng = default_rng(12345) # changing seed for reproducibility
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.hist(dist, color="k", alpha=0.6)
-    ```
-
-    ```py
     ax.set_title("Histogram of random numbers")
-    ```
-
-    ```py
     ax.set_xlabel("Value")
-    ```
-
-    ```py
     ax.set_ylabel("Density")
     ```
 
@@ -278,9 +233,6 @@ from numpy import random
 
     ```py
     print(seed_seq.entropy)
-    ```
-
-    ```py
     # 9219863422733683567749127389169034574
     ```
 
@@ -341,13 +293,7 @@ rng = default_rng(12345)
 
     ```py
     mu = 5.0 # mean value
-    ```
-
-    ```py
     sigma = 3.0 # standard deviation
-    ```
-
-    ```py
     rands = rng.normal(loc=mu, scale=sigma, size=10000)
     ```
 
@@ -355,21 +301,9 @@ rng = default_rng(12345)
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.hist(rands, bins=20, color="k", alpha=0.6)
-    ```
-
-    ```py
     ax.set_title("Histogram of normally distributed data")
-    ```
-
-    ```py
     ax.set_xlabel("Value")
-    ```
-
-    ```py
     ax.set_ylabel("Density")
     ```
 
@@ -377,13 +311,7 @@ rng = default_rng(12345)
 
     ```py
     def normal_dist_curve(x):
-    ```
-
-    ```py
         return 10000*np.exp(
-    ```
-
-    ```py
             -0.5*((x-mu)/sigma)**2)/(sigma*np.sqrt(2*np.pi))
     ```
 
@@ -391,13 +319,7 @@ rng = default_rng(12345)
 
     ```py
     x_range = np.linspace(-5, 15)
-    ```
-
-    ```py
     y = normal_dist_curve(x_range)
-    ```
-
-    ```py
     ax.plot(x_range, y, "k--")
     ```
 
@@ -466,13 +388,7 @@ rng = default_rng(12345)
 
     ```py
     rate = 4.0
-    ```
-
-    ```py
     inter_arrival_times = rng.exponential(
-    ```
-
-    ```py
         scale=1./rate, size=50)
     ```
 
@@ -480,9 +396,6 @@ rng = default_rng(12345)
 
     ```py
     arrivals = np.add.accumulate(inter_arrival_times)
-    ```
-
-    ```py
     count = np.arange(50)
     ```
 
@@ -490,21 +403,9 @@ rng = default_rng(12345)
 
     ```py
     fig1, ax1 = plt.subplots()
-    ```
-
-    ```py
     ax1.step(arrivals, count, where="post")
-    ```
-
-    ```py
     ax1.set_xlabel("Time")
-    ```
-
-    ```py
     ax1.set_ylabel("Number of arrivals")
-    ```
-
-    ```py
     ax1.set_title("Arrivals over time")
     ```
 
@@ -518,13 +419,7 @@ rng = default_rng(12345)
 
     ```py
     def probability(events, time=1, param=rate):
-    ```
-
-    ```py
         return ((param*time)**events/factorial(
-    ```
-
-    ```py
             events))*np.exp(- param*time)
     ```
 
@@ -532,21 +427,9 @@ rng = default_rng(12345)
 
     ```py
     fig2, ax2 = plt.subplots()
-    ```
-
-    ```py
     ax2.plot(N, probability(N), "k", label="True distribution")
-    ```
-
-    ```py
     ax2.set_xlabel("Number of arrivals in 1 time unit")
-    ```
-
-    ```py
     ax2.set_ylabel("Probability")
-    ```
-
-    ```py
     ax2.set_title("Probability distribution")
     ```
 
@@ -554,9 +437,6 @@ rng = default_rng(12345)
 
     ```py
     estimated_scale = np.mean(inter_arrival_times)
-    ```
-
-    ```py
     estimated_rate = 1.0/estimated_scale
     ```
 
@@ -564,17 +444,8 @@ rng = default_rng(12345)
 
     ```py
     ax2.plot(N, probability(
-    ```
-
-    ```py
         N, param=estimated_rate),
-    ```
-
-    ```py
         "k--",label="Estimated distribution")
-    ```
-
-    ```py
     ax2.legend()
     ```
 
@@ -640,9 +511,6 @@ rng = default_rng(12345)
 
     ```py
     from scipy.stats import beta as beta_dist
-    ```
-
-    ```py
     beta_pdf = beta_dist.pdf
     ```
 
@@ -650,29 +518,11 @@ rng = default_rng(12345)
 
     ```py
     prior_alpha = 25
-    ```
-
-    ```py
     prior_beta = 75
-    ```
-
-    ```py
     args = (prior_alpha, prior_beta)
-    ```
-
-    ```py
     prior_over_33, err = sp.integrate.quad(
-    ```
-
-    ```py
         beta_pdf, 0.33, 1, args=args)
-    ```
-
-    ```py
     print("Prior probability", prior_over_33)
-    ```
-
-    ```py
     # 0.037830787030165056
     ```
 
@@ -680,9 +530,6 @@ rng = default_rng(12345)
 
     ```py
     observed_successes = 122
-    ```
-
-    ```py
     observed_failures = 257
     ```
 
@@ -690,9 +537,6 @@ rng = default_rng(12345)
 
     ```py
     posterior_alpha = prior_alpha + observed_successes
-    ```
-
-    ```py
     posterior_beta = prior_beta + observed_failures
     ```
 
@@ -700,21 +544,9 @@ rng = default_rng(12345)
 
     ```py
     args = (posterior_alpha, posterior_beta)
-    ```
-
-    ```py
     posterior_over_33, err2 = sp.integrate.quad(
-    ```
-
-    ```py
         beta_pdf, 0.33, 1, args=args)
-    ```
-
-    ```py
     print("Posterior probability", posterior_over_33)
-    ```
-
-    ```py
     # 0.13686193416281017
     ```
 
@@ -722,17 +554,8 @@ rng = default_rng(12345)
 
     ```py
     p = np.linspace(0, 1, 500)
-    ```
-
-    ```py
     prior_dist = beta_pdf(p, prior_alpha, prior_beta)
-    ```
-
-    ```py
     posterior_dist = beta_pdf(
-    ```
-
-    ```py
         p, posterior_alpha, posterior_beta)
     ```
 
@@ -740,29 +563,11 @@ rng = default_rng(12345)
 
     ```py
     fig, ax = plt.subplots()
-    ```
-
-    ```py
     ax.plot(p, prior_dist, "k--", label="Prior")
-    ```
-
-    ```py
     ax.plot(p, posterior_dist, "k", label="Posterior")
-    ```
-
-    ```py
     ax.legend()
-    ```
-
-    ```py
     ax.set_xlabel("Success rate")
-    ```
-
-    ```py
     ax.set_ylabel("Density")
-    ```
-
-    ```py
     ax.set_title("Prior and posterior distributions for success rate")
     ```
 
@@ -845,9 +650,6 @@ import pymc as pm
 
     ```py
     def underlying(x, params):
-    ```
-
-    ```py
          return params[0]*x**2 + params[1]*x + params[2]
     ```
 
@@ -855,9 +657,6 @@ import pymc as pm
 
     ```py
     size = 100
-    ```
-
-    ```py
     true_params = [2, -7, 6]
     ```
 
@@ -865,17 +664,8 @@ import pymc as pm
 
     ```py
     x_vals = np.linspace(-5, 5, size)
-    ```
-
-    ```py
     raw_model = underlying(x_vals, true_params)
-    ```
-
-    ```py
     noise = rng.normal(loc=0.0, scale=10.0, size=size)
-    ```
-
-    ```py
     sample = raw_model + noise
     ```
 
@@ -883,37 +673,13 @@ import pymc as pm
 
     ```py
     fig1, ax1 = plt.subplots()
-    ```
-
-    ```py
     ax1.scatter(x_vals, sample,
-    ```
-
-    ```py
         label="Sampled data", color="k", 
-    ```
-
-    ```py
         alpha=0.6)
-    ```
-
-    ```py
     ax1.plot(x_vals, raw_model,
-    ```
-
-    ```py
         "k--", label="Underlying model")
-    ```
-
-    ```py
     ax1.set_title("Sampled data")
-    ```
-
-    ```py
     ax1.set_xlabel("x")
-    ```
-
-    ```py
     ax1.set_ylabel("y")
     ```
 
@@ -927,13 +693,7 @@ import pymc as pm
 
     ```py
     with pm.Model() as model:
-    ```
-
-    ```py
         params = pm.Normal(
-    ```
-
-    ```py
             "params", mu=1, sigma=1, shape=3)
     ```
 
@@ -941,13 +701,7 @@ import pymc as pm
 
     ```py
     y = underlying(x_vals, params)
-    ```
-
-    ```py
     y_obs = pm.Normal("y_obs",
-    ```
-
-    ```py
         mu=y, sigma=2, observed=sample)
     ```
 
@@ -963,9 +717,6 @@ import pymc as pm
 
     ```py
     fig2, axs2 = plt.subplots(1, 3, tight_layout=True)
-    ```
-
-    ```py
     pm.plot_posterior(trace, ax=axs2, color="k")
     ```
 
@@ -979,17 +730,8 @@ import pymc as pm
 
     ```py
     estimated_params = trace.posterior["params"].mean(
-    ```
-
-    ```py
         axis=(0, 1)). to_numpy()
-    ```
-
-    ```py
     print("Estimated parameters", estimated_params)
-    ```
-
-    ```py
     # Estimated parameters [ 2.03220667 -7.09727509  5.27548983]
     ```
 
@@ -997,33 +739,12 @@ import pymc as pm
 
     ```py
     estimated = underlying(x_vals, estimated_params)
-    ```
-
-    ```py
     fig3, ax3 = plt.subplots()
-    ```
-
-    ```py
     ax3.plot(x_vals, raw_model, "k", label="True model")
-    ```
-
-    ```py
     ax3.plot(x_vals, estimated, "k--", label="Estimated model")
-    ```
-
-    ```py
     ax3.set_title("Plot of true and estimated models")
-    ```
-
-    ```py
     ax3.set_xlabel("x")
-    ```
-
-    ```py
     ax3.set_ylabel("y")
-    ```
-
-    ```py
     ax3.legend()
     ```
 

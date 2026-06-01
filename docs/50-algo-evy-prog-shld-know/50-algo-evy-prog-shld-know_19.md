@@ -131,9 +131,6 @@ LIME 通过对每个实例的输入进行小幅度变化来解释决策。它可
     # Load the data using pickle
     housing = pickle.loads(data)
     housing['feature_names'] 
-    ```
-
-    ```py
     array(['crime_per_capita', 'zoning_prop', 'industrial_prop', 
            'nitrogen oxide', 'number_of_rooms', 'old_home_prop', 
            'distance_from_city_center', 'high_way_access', 
@@ -151,9 +148,6 @@ LIME 通过对每个实例的输入进行小幅度变化来解释决策。它可
     X_train, X_test, y_train, y_test = sklearn.model_selection.train_test_split(housing.data, housing.target)
     regressor = RandomForestRegressor()
     regressor.fit(X_train, y_train) 
-    ```
-
-    ```py
     RandomForestRegressor() 
     ```
 

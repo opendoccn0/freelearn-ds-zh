@@ -44,13 +44,7 @@
 
     ```py
     !pip install --upgrade openpyxl scikit-surprise
-    ```
-
-    ```py
     import pandas as pd
-    ```
-
-    ```py
     import numpy as np
     ```
 
@@ -58,13 +52,7 @@
 
     ```py
     pd.options.display.max_rows = 20
-    ```
-
-    ```py
     pd.options.display.max_columns = 50
-    ```
-
-    ```py
     pd.options.display.precision = 2
     ```
 
@@ -72,9 +60,6 @@
 
     ```py
     df = pd.read_csv('/content/distributed_products.csv')
-    ```
-
-    ```py
     df.head()
     ```
 
@@ -90,9 +75,6 @@
 
     ```py
     df.columns.tolist()
-    ```
-
-    ```py
     >>> ['period', 'sub_market', 'client_class', 'division', 'brand','cat', 'product', 'client_code', 'client_name', 'kgs_sold']
     ```
 
@@ -100,9 +82,6 @@
 
     ```py
     len(df.client_name.unique())
-    ```
-
-    ```py
     >>> 11493
     ```
 
@@ -112,17 +91,8 @@
 
     ```py
     kgs_by_period = df[['period','client_name','kgs_sold']]
-    ```
-
-    ```py
     kgs_by_period = kgs_by_period.groupby(['
-    ```
-
-    ```py
           period','client_name']).sum().reset_index()
-    ```
-
-    ```py
     kgs_by_period.head()
     ```
 
@@ -136,13 +106,7 @@
 
     ```py
     unique_clients = kgs_by_period.client_name.value_counts().reset_index()
-    ```
-
-    ```py
     unique_clients.columns = ['client_name','purchases']
-    ```
-
-    ```py
     unique_clients.head()
     ```
 
@@ -162,9 +126,6 @@
 
     ```py
     unique_clients.shape
-    ```
-
-    ```py
     >>> (7550, 2)
     ```
 
@@ -174,9 +135,6 @@
 
     ```py
     kgs_by_client = df[['client_name','kgs_sold']]
-    ```
-
-    ```py
     kgs_by_client = kgs_by_client[kgs_by_client.client_name.isin(unique_clients.client_name)]
     ```
 
@@ -184,17 +142,8 @@
 
     ```py
     kgs_by_client = kgs_by_client.groupby(['client_name']).sum().reset_index()
-    ```
-
-    ```py
     kgs_by_client.columns = ['client','total_kgs']
-    ```
-
-    ```py
     kgs_by_client = kgs_by_client.sort_values([
-    ```
-
-    ```py
           'total_kgs'],ascending= False)
     ```
 
@@ -202,9 +151,6 @@
 
     ```py
     kgs_by_client = kgs_by_client.head(25)
-    ```
-
-    ```py
     kgs_by_client.head()
     ```
 
@@ -230,21 +176,9 @@
 
     ```py
     mask = kgs_by_period.client_name.isin(kgs_by_client.client)
-    ```
-
-    ```py
     kgs_by_period = kgs_by_period[mask]
-    ```
-
-    ```py
     kgs_by_period = kgs_by_period.sort_values([
-    ```
-
-    ```py
           'kgs_sold'],ascending=False)
-    ```
-
-    ```py
     kgs_by_period
     ```
 
@@ -258,21 +192,9 @@
 
     ```py
     dfx = kgs_by_period.pivot(index='period',columns=
-    ```
-
-    ```py
           'client_name',values='kgs_sold').reset_index()
-    ```
-
-    ```py
     dfx.columns.name = ''
-    ```
-
-    ```py
     dfx = dfx.fillna(0)
-    ```
-
-    ```py
     dfx
     ```
 
@@ -286,29 +208,11 @@
 
     ```py
     import seaborn as sns
-    ```
-
-    ```py
     import matplotlib.pyplot as plt # visualization
-    ```
-
-    ```py
     f, ax = plt.subplots(figsize=(20, 6))
-    ```
-
-    ```py
     # Load the long-form example gammas dataset
-    ```
-
-    ```py
     g = sns.lineplot(data=dfx.drop(['period'],axis=1))
-    ```
-
-    ```py
     # Put the legend out of the figure
-    ```
-
-    ```py
     g.legend(loc='center left', bbox_to_anchor=(1, 0.5))
     ```
 
@@ -322,29 +226,11 @@
 
     ```py
     from scipy import stats
-    ```
-
-    ```py
     results = []
-    ```
-
-    ```py
     for i in range(1,dfx.shape[1]):
-    ```
-
-    ```py
       client = dfx.columns[i]
-    ```
-
-    ```py
       slope, intercept, r_value, p_value, std_err = stats.linregress(dfx.index,dfx.iloc[0:,i])
-    ```
-
-    ```py
       results.append([client,slope,std_err])
-    ```
-
-    ```py
       print('Client Name:',client,'; Buy Tendency (Slope):',round(slope,3),'; Common Standard deviation:',round(std_err,3))
     ```
 
@@ -360,21 +246,9 @@
 
     ```py
     results_df = pd.DataFrame(results).dropna()
-    ```
-
-    ```py
     results_df.columns = ['client','slope','std']
-    ```
-
-    ```py
     results_df.index = results_df.client
-    ```
-
-    ```py
     results_df = results_df.drop(['client'],axis=1)
-    ```
-
-    ```py
     results_df.head()
     ```
 
@@ -388,9 +262,6 @@ DataFrame 显示了客户以及回归模型估算的参数：
 
     ```py
     f, ax = plt.subplots(figsize=(12, 12))
-    ```
-
-    ```py
     sns.heatmap(results_df, annot=True)
     ```
 
@@ -471,13 +342,7 @@ SVD 的通用公式是：
 
     ```py
     from surprise import SVDpp
-    ```
-
-    ```py
     from surprise.model_selection import cross_validate
-    ```
-
-    ```py
     from surprise import Reader, Dataset
     ```
 
@@ -497,9 +362,6 @@ SVD 的通用公式是：
 
     ```py
     algo = SVDpp()
-    ```
-
-    ```py
     algo.fit(data.build_full_trainset())
     ```
 
@@ -509,21 +371,9 @@ SVD 的通用公式是：
 
     ```py
     usr = 'LA TROYA'
-    ```
-
-    ```py
     # Filter the products that the client is already buying
-    ```
-
-    ```py
     user_prods = dfs[dfs.client_name==usr]['product'].unique().tolist()
-    ```
-
-    ```py
     prods = dfs[dfs.client_name!=usr]['product'].unique().tolist()
-    ```
-
-    ```py
     prods = [p for p in prods if p not in user_prods]
     ```
 
@@ -531,13 +381,7 @@ SVD 的通用公式是：
 
     ```py
     my_recs = []
-    ```
-
-    ```py
     for iid in prods:
-    ```
-
-    ```py
         my_recs.append((iid, algo.predict(uid=usr,iid=iid).est))
     ```
 
@@ -545,17 +389,8 @@ SVD 的通用公式是：
 
     ```py
     dk = pd.DataFrame(my_recs)
-    ```
-
-    ```py
     dk.columns = ['product', 'rating']
-    ```
-
-    ```py
     dk = dk.sort_values('rating',ascending= False).reset_index(drop=True)
-    ```
-
-    ```py
     dk.head()
     ```
 
@@ -569,65 +404,20 @@ SVD 的通用公式是：
 
     ```py
     dki_full = pd.DataFrame()
-    ```
-
-    ```py
     # For top 25 clients
-    ```
-
-    ```py
     users = kgs_by_period.client_name.unique()
-    ```
-
-    ```py
     for usr in users:
-    ```
-
-    ```py
       print(usr)
-    ```
-
-    ```py
       user_prods = dfs[dfs.client_name==usr]['product'].unique().tolist()
-    ```
-
-    ```py
       prods = dfs[dfs.client_name!=usr]['product'].unique().tolist()
-    ```
-
-    ```py
       prods = [p for p in prods if p not in user_prods]
-    ```
-
-    ```py
       my_recs = []
-    ```
-
-    ```py
       for iid in prods:
-    ```
-
-    ```py
           my_recs.append((iid, algo.predict(uid=usr,iid=iid).est))
-    ```
-
-    ```py
       dk = pd.DataFrame(my_recs)
-    ```
-
-    ```py
       dk.columns = ['product', 'rating']
-    ```
-
-    ```py
       dk = dk.sort_values('rating',ascending= False).reset_index(drop=True)
-    ```
-
-    ```py
       dk['client'] = usr
-    ```
-
-    ```py
       dki_full = pd.concat([dki_full, dk.head(20)])
     ```
 
@@ -653,13 +443,7 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     from mlxtend.frequent_patterns import apriori, association_rules
-    ```
-
-    ```py
     data = pd.read_csv('/content/Online Retail.csv',encoding='iso-8859-1')
-    ```
-
-    ```py
     data.head()
     ```
 
@@ -673,9 +457,6 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     data.columns
-    ```
-
-    ```py
     >>> Index(['InvoiceNo', 'StockCode', 'Description', 'Quantity', 'InvoiceDate','UnitPrice', 'CustomerID', 'Country'],dtype='object')
     ```
 
@@ -725,9 +506,6 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     data = data[~data['InvoiceNo'].isna()]
-    ```
-
-    ```py
     data['InvoiceNo'] = data['InvoiceNo'].astype('str')
     ```
 
@@ -741,21 +519,9 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     data_uk = data[data['Country'] =="United Kingdom"]
-    ```
-
-    ```py
     basket_uk = data_uk.groupby(['InvoiceNo', 'Description'])['Quantity'].sum()
-    ```
-
-    ```py
     basket_uk = basket_uk.unstack().reset_index().fillna(0)
-    ```
-
-    ```py
     basket_uk = basket_uk.set_index('InvoiceNo')
-    ```
-
-    ```py
     basket_uk.head()
     ```
 
@@ -769,17 +535,8 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     basket_fr = data[data['Country'] =="France"]
-    ```
-
-    ```py
     basket_fr = basket_fr.groupby(['InvoiceNo', 'Description'])['Quantity'].sum()
-    ```
-
-    ```py
     basket_fr = basket_fr.unstack().reset_index().fillna(0)
-    ```
-
-    ```py
     basket_fr = basket_fr.set_index('InvoiceNo')
     ```
 
@@ -787,17 +544,8 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     basket_de = data[data['Country'] =="Germany"]
-    ```
-
-    ```py
     basket_de = basket_de.groupby(['InvoiceNo', 'Description'])['Quantity'].sum()
-    ```
-
-    ```py
     basket_de = basket_de.unstack().reset_index().fillna(0)
-    ```
-
-    ```py
     basket_de = basket_de.set_index('InvoiceNo')
     ```
 
@@ -805,13 +553,7 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     basket_uk = (basket_uk>0).astype(int)
-    ```
-
-    ```py
     basket_fr = (basket_fr>0).astype(int)
-    ```
-
-    ```py
     basket_de = (basket_de>0).astype(int)
     ```
 
@@ -825,17 +567,8 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     # Collecting the inferred rules in a dataframe
-    ```
-
-    ```py
     rules_uk = association_rules(frq_items_uk, metric ="lift", min_threshold = 1)
-    ```
-
-    ```py
     # rules_uk = rules_uk.sort_values(['confidence', 'lift'], ascending =[False, False])
-    ```
-
-    ```py
     rules_uk.head()
     ```
 
@@ -849,21 +582,9 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     frq_items_fr = apriori(basket_fr, min_support = 0.05, use_colnames = True)
-    ```
-
-    ```py
     # Collecting the inferred rules in a dataframe
-    ```
-
-    ```py
     rules_fr = association_rules(frq_items_fr, metric ="lift", min_threshold = 1)
-    ```
-
-    ```py
     rules_fr = rules_fr.sort_values(['confidence', 'lift'], ascending =[False, False])
-    ```
-
-    ```py
     rules_fr.head()
     ```
 
@@ -877,21 +598,9 @@ Apriori 方法是市场购物篮分析中常用的算法，它是一种广泛使
 
     ```py
     frq_items_de = apriori(basket_de, min_support = 0.05, use_colnames = True)
-    ```
-
-    ```py
     # Collecting the inferred rules in a dataframe
-    ```
-
-    ```py
     rules_de = association_rules(frq_items_de, metric ="lift", min_threshold = 1)
-    ```
-
-    ```py
     rules_de = rules_de.sort_values(['confidence', 'lift'], ascending =[False, False])
-    ```
-
-    ```py
     rules_de.head()
     ```
 

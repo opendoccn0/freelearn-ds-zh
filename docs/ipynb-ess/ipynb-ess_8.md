@@ -110,10 +110,6 @@ print a
         ```py
         e = np.ones(shape=(3,2), dtype=np.float64)
         print e
-
-        ```
-
-        ```py
         a_like = np.zeros_like(a)
         print a_like
 

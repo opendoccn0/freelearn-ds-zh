@@ -374,9 +374,6 @@ plt.show()
 
     ```py
     print("Degree Centrality:", nx.degree_centrality(graph)) 
-    ```
-
-    ```py
     Degree Centrality: {1: 0.25, 2: 0.5, 3: 0.25, 4: 0.25, 5: 0.25, 6: 0.125, 7: 0.625, 8: 0.125, 9: 0.125} 
     ```
 
@@ -384,9 +381,6 @@ plt.show()
 
     ```py
     print("Betweenness Centrality:", nx.betweenness_centrality(graph)) 
-    ```
-
-    ```py
     Betweenness Centrality: {1: 0.25, 2: 0.46428571428571425, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.7142857142857142, 8: 0.0, 9: 0.0} 
     ```
 
@@ -394,9 +388,6 @@ plt.show()
 
     ```py
     print("Closeness Centrality:", nx.closeness_centrality(graph)) 
-    ```
-
-    ```py
     Closeness Centrality: {1: 0.5, 2: 0.6153846153846154, 3: 0.5333333333333333, 4: 0.47058823529411764, 5: 0.47058823529411764, 6: 0.34782608695652173, 7: 0.7272727272727273, 8: 0.4, 9: 0.4} 
     ```
 
@@ -407,9 +398,6 @@ plt.show()
     sorted_centrality = sorted((vertex, '{:0.2f}'.format(centrality_val)) 
                                for vertex, centrality_val in eigenvector_centrality.items())
     print("Eigenvector Centrality:", sorted_centrality) 
-    ```
-
-    ```py
     Eigenvector Centrality: [(1, '0.24'), (2, '0.45'), (3, '0.36'), (4, '0.32'), (5, '0.32'), (6, '0.08'), (7, '0.59'), (8, '0.16'), (9, '0.16')] 
     ```
 

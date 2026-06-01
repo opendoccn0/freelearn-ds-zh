@@ -680,9 +680,6 @@ X_test = sc.transform(X_test)
 
     ```py
     classifier = sklearn.tree.DecisionTreeClassifier(criterion = 'entropy', random_state = 100, max_depth=2) 
-    ```
-
-    ```py
     DecisionTreeClassifier(criterion = 'entropy', random_state = 100, max_depth=2) 
     ```
 
@@ -697,9 +694,6 @@ X_test = sc.transform(X_test)
 
     ```py
     cm 
-    ```
-
-    ```py
     array([[64, 4],
            [2, 30]]) 
     ```
@@ -787,9 +781,6 @@ XGBoost 的设计使其非常适合分布式计算环境。这种兼容性扩展
     from xgboost import XGBClassifier
     classifier = XGBClassifier()
     classifier.fit(X_train, y_train) 
-    ```
-
-    ```py
     XGBClassifier(base_score=None, booster=None, callbacks=None,
                   colsample_bylevel=None, colsample_bynode=None,
                   colsample_bytree=None, early_stopping_rounds=None,
@@ -814,9 +805,6 @@ XGBoost 的设计使其非常适合分布式计算环境。这种兼容性扩展
 
     ```py
     cm 
-    ```
-
-    ```py
     array([[64, 4],
            [4, 28]]) 
     ```
@@ -1201,9 +1189,6 @@ classifier.fit(X_train, y_train)
     from sklearn.naive_bayes import GaussianNB
     classifier = GaussianNB()
     classifier.fit(X_train, y_train) 
-    ```
-
-    ```py
     GaussianNB() 
     ```
 
@@ -1219,9 +1204,6 @@ classifier.fit(X_train, y_train)
 
     ```py
     cm 
-    ```
-
-    ```py
     array([[66, 2],
     [6, 26]]) 
     ```
@@ -1469,9 +1451,6 @@ classifier.fit(X_train, y_train)
     ```py
     regressor = LinearRegression()
     regressor.fit(X_train, y_train) 
-    ```
-
-    ```py
     LinearRegression() 
     ```
 
@@ -1537,9 +1516,6 @@ classifier.fit(X_train, y_train)
     from sklearn.tree import DecisionTreeRegressor
     regressor = DecisionTreeRegressor(max_depth=3)
     regressor.fit(X_train, y_train) 
-    ```
-
-    ```py
     DecisionTreeRegressor(max_depth=3) 
     ```
 
@@ -1591,13 +1567,7 @@ classifier.fit(X_train, y_train)
     params = {'n_estimators': 500, 'max_depth': 4,          'min_samples_split': 2, 'learning_rate': 0.01,          'loss': 'squared_error'}
     regressor = ensemble.GradientBoostingRegressor(**params)
     regressor.fit(X_train, y_train) 
-    ```
-
-    ```py
     GradientBoostingRegressor(learning_rate=0.01, max_depth=4, n_estimators=500) 
-    ```
-
-    ```py
     y_pred = regressor.predict(X_test) 
     ```
 
@@ -1651,9 +1621,6 @@ classifier.fit(X_train, y_train)
 
     ```py
     df.columns 
-    ```
-
-    ```py
     Index(['Date', 'MinTemp', 'MaxTemp', 'Rainfall', 
            'Evaporation', 'Sunshine', 'WindGustDir', 
            'WindGustSpeed', 'WindDir9am', 'WindDir3pm', 
@@ -1728,9 +1695,6 @@ classifier.fit(X_train, y_train)
     predict = model.predict(train_y)
     from sklearn.metrics import accuracy_score
     accuracy_score(predict , test_y) 
-    ```
-
-    ```py
     0.9696969696969697 
     ```
 

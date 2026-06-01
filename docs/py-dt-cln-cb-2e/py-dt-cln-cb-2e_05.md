@@ -336,9 +336,6 @@ plt.show()
     weeksworked = nls97.loc[:, ['highestdegree',
       'weeksworked20','weeksworked21']]
     weeksworked.describe() 
-    ```
-
-    ```py
      weeksworked20  weeksworked21
     count          6,971          6,627
     mean              38             36
@@ -586,18 +583,9 @@ plt.show()
     ```py
     highvalue = covidtotals.total_cases_pm.quantile(0.9)
     highvalue 
-    ```
-
-    ```py
     512388.401 
-    ```
-
-    ```py
     covidtotals.loc[covidtotals.total_cases_pm>=highvalue,\
       ['location','total_cases_pm']] 
-    ```
-
-    ```py
      location  total_cases_pm
     iso_code                                          
     AND                         Andorra       601,367.7
@@ -726,9 +714,6 @@ nls97.groupby(['highestdegree'])['weeksworked21'].apply(gettots).unstack()
 
     ```py
     nls97.loc[:, ['weeksworked20','weeksworked21']].describe() 
-    ```
-
-    ```py
      weeksworked20  weeksworked21
     count          6,971          6,627
     mean              38             36
@@ -963,22 +948,13 @@ plt.show()
     ...   (high.avgtemp>=18),
     ...   ['station','country','latabs',
     ...   'elevation','avgtemp']] 
-    ```
-
-    ```py
      station   country  latabs  elevation  avgtemp
     82     YEREVAN   Armenia      40      1,113       19
     3968  LAJES_AB  Portugal      39      1,016       19 
-    ```
-
-    ```py
     low.loc[(low.latabs>47) & \
     ...   (low.avgtemp>=14),
     ...   ['station','country','latabs',
     ...   'elevation','avgtemp']] 
-    ```
-
-    ```py
      station        country  latabs  elevation  avgtemp
     1026    COURTENAY_PUNTLEDGE         Canada      50         40       16
     1055    HOWE_SOUNDPAM_ROCKS         Canada      49          5       14
@@ -1041,9 +1017,6 @@ plt.show()
 
     ```py
     coviddaily.sample(2, random_state=1).T 
-    ```
-
-    ```py
      628             26980
     iso_code                    AND             PRT
     casedate             2020-03-15      2022-12-04
@@ -1125,9 +1098,6 @@ plt.show()
       sum().\
       reset_index()
     regiontotals.sample(7, random_state=1) 
-    ```
-
-    ```py
      casedate         region  new_cases  new_deaths
     110 2023-08-13      West Asia      2,313          25
     147 2023-09-03   Central Asia        600           7
